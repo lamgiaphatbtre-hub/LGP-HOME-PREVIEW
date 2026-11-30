@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Khám phá ngôi nhà | LGP HOME PREVIEW</title>
+
+<style>
+
+/* =====================================================
+   1. THIẾT LẬP CHUNG
+===================================================== */
+
+:root {
+    --gold: #D6A33D;
+    --gold2: #F2C969;
+    --dark: #090C10;
+    --dark2: #10151B;
+    --white: #FFFFFF;
+    --muted: rgba(255,255,255,.62);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Times New Roman", Times, serif;
+    color: var(--white);
+    background: var(--dark);
+}
+
+button {
+    font-family: inherit;
+}
+
+.page {
+    position: relative;
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(5,8,12,.97),
+            rgba(7,11,16,.91) 45%,
+            rgba(9,13,18,.88)
+        ),
+        url("images/background-home.png")
+        center / cover fixed no-repeat;
+}
+
+.page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 70% 35%,
+            rgba(214,163,61,.09),
+            transparent 30%
+        );
+}
+
+/* =====================================================
+   2. HEADER
+===================================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    height: 78px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding:
+        0 max(28px, calc((100vw - 1480px)/2));
+
+    border-bottom:
+        1px solid rgba(255,255,255,.10);
+
+    background: rgba(7,10,14,.90);
+
+    backdrop-filter: blur(18px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.brand img {
+    width: 47px;
+    height: 47px;
+    object-fit: contain;
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.brand-sub {
+    margin-top: 4px;
+    color: var(--gold2);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.system-name {
+    color: rgba(255,255,255,.55);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.current-package {
+    padding: 10px 16px;
+
+    border:
+        1px solid rgba(214,163,61,.45);
+
+    border-radius: 999px;
+
+    background:
+        rgba(214,163,61,.08);
+}
+
+.current-package small {
+    display: block;
+
+    color:
+        rgba(255,255,255,.55);
+
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.current-package strong {
+    display: block;
+    margin-top: 3px;
+
+    color: var(--gold2);
+
+    font-size: 13px;
+}
+
+/* =====================================================
+   3. NỘI DUNG CHÍNH
+===================================================== */
+
+main {
+    position: relative;
+
+    width:
+        min(1480px, calc(100% - 56px));
+
+    margin: 0 auto;
+
+    padding: 42px 0 70px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 24px;
+    margin-bottom: 26px;
+}
+
+.eyebrow {
+    margin-bottom: 12px;
+
+    color: var(--gold2);
+
+    font-size: 13px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(30px, 3.5vw, 46px);
+    line-height: 1.15;
+}
+
+.subtitle {
+    max-width: 680px;
+
+    margin-top: 14px;
+
+    color:
+        rgba(255,255,255,.70);
+
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.back-home {
+    min-height: 42px;
+
+    padding: 0 18px;
+
+    border:
+        1px solid rgba(255,255,255,.20);
+
+    border-radius: 999px;
+
+    background:
+        rgba(255,255,255,.05);
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.back-home:hover {
+    border-color: var(--gold);
+    color: var(--gold2);
+}
+
+/* =====================================================
+   4. KHUNG TRẢI NGHIỆM
+===================================================== */
+
+.experience {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.42fr)
+        minmax(320px, .58fr);
+
+    gap: 22px;
+}
+
+.viewer {
+    position: relative;
+
+    min-height: 650px;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    border-radius: 22px;
+
+    background: #111;
+
+    box-shadow:
+        0 30px 90px rgba(0,0,0,.42);
+}
+
+.viewer img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        opacity .25s ease,
+        transform .55s ease;
+}
+
+.viewer:hover img {
+    transform: scale(1.025);
+}
+
+.viewer::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.78),
+            rgba(0,0,0,.16) 45%,
+            rgba(0,0,0,.20)
+        );
+
+    pointer-events: none;
+}
+
+.viewer-label {
+    position: absolute;
+
+    top: 22px;
+    left: 22px;
+
+    z-index: 3;
+
+    padding: 13px 18px;
+
+    border-radius: 999px;
+
+    background:
+        rgba(5,8,11,.78);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+}
+
+.viewer-label span {
+    color: var(--gold2);
+}
+
+/* =====================================================
+   5. THANH CHỌN 6 NHÓM HẠNG MỤC
+===================================================== */
+
+.category-nav {
+    position: absolute;
+
+    left: 22px;
+    right: 22px;
+    bottom: 22px;
+
+    z-index: 4;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0,1fr));
+
+    gap: 10px;
+
+    padding: 12px;
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    border-radius: 18px;
+
+    background:
+        rgba(5,8,11,.82);
+
+    backdrop-filter: blur(18px);
+}
+
+.category-btn {
+    min-height: 74px;
+
+    padding: 8px 4px;
+
+    border:
+        1px solid transparent;
+
+    border-radius: 13px;
+
+    background: transparent;
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    border-color:
+        rgba(214,163,61,.80);
+
+    background:
+        rgba(214,163,61,.13);
+}
+
+.category-icon {
+    display: block;
+
+    font-size: 22px;
+
+    margin-bottom: 8px;
+}
+
+.category-name {
+    display: block;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    line-height: 1.3;
+}
+
+/* =====================================================
+   6. BẢNG THÔNG TIN HẠNG MỤC
+===================================================== */
+
+.panel {
+    min-height: 650px;
+
+    padding: 30px;
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    border-radius: 22px;
+
+    background:
+        rgba(9,13,18,.88);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 30px 90px rgba(0,0,0,.32);
+}
+
+.panel-number {
+    width: 54px;
+    height: 54px;
+
+    display: grid;
+    place-items: center;
+
+    border:
+        1px solid rgba(214,163,61,.60);
+
+    border-radius: 50%;
+
+    color: var(--gold2);
+
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.panel-category {
+    margin-top: 28px;
+
+    color: var(--gold2);
+
+    font-size: 13px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+.panel h2 {
+    margin-top: 12px;
+
+    font-size: 30px;
+    line-height: 1.15;
+}
+
+.panel-description {
+    margin-top: 16px;
+
+    color:
+        rgba(255,255,255,.68);
+
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* =====================================================
+   7. DANH SÁCH HẠNG MỤC
+===================================================== */
+
+.modules {
+    margin-top: 26px;
+
+    display: grid;
+    gap: 10px;
+}
+
+.module {
+    width: 100%;
+    min-height: 74px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 14px;
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    border-radius: 14px;
+
+    background:
+        rgba(255,255,255,.04);
+
+    color: white;
+
+    text-align: left;
+
+    cursor: not-allowed;
+
+    transition: .2s;
+}
+
+.module.available {
+    cursor: pointer;
+}
+
+.module.available:hover {
+    border-color:
+        rgba(214,163,61,.75);
+
+    background:
+        rgba(214,163,61,.12);
+
+    transform: translateX(3px);
+}
+
+.module-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+
+    background:
+        rgba(214,163,61,.12);
+
+    font-size: 21px;
+}
+
+.module-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.module-name {
+    display: block;
+
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.module-status {
+    display: block;
+
+    margin-top: 5px;
+
+    color:
+        rgba(255,255,255,.50);
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+}
+
+.module-arrow {
+    color: var(--gold2);
+    font-size: 21px;
+}
+
+.panel-bottom {
+    margin-top: 24px;
+    padding-top: 18px;
+
+    border-top:
+        1px solid rgba(255,255,255,.12);
+}
+
+.panel-bottom small {
+    color:
+        rgba(255,255,255,.60);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   8. CHUYỂN ĐỔI GÓI XÂY DỰNG
+===================================================== */
+
+.package-section {
+    margin-top: 22px;
+
+    display: grid;
+
+    grid-template-columns:
+        .8fr 1.2fr;
+
+    gap: 18px;
+}
+
+.package-copy {
+    padding: 18px;
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    border-radius: 16px;
+
+    background:
+        rgba(11,15,20,.82);
+}
+
+.package-copy strong {
+    display: block;
+
+    font-size: 15px;
+}
+
+.package-copy span {
+    display: block;
+
+    margin-top: 7px;
+
+    color:
+        rgba(255,255,255,.55);
+
+    font-size: 13px;
+}
+
+.package-switcher {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 8px;
+}
+
+.package-option {
+    padding: 13px 16px;
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    border-radius: 10px;
+
+    background:
+        rgba(255,255,255,.03);
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.package-option:hover,
+.package-option.active {
+    border-color: var(--gold);
+
+    background:
+        rgba(214,163,61,.14);
+}
+
+.package-option small {
+    display: block;
+
+    color:
+        rgba(255,255,255,.65);
+
+    font-size: 12px;
+}
+
+.package-option strong {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--gold2);
+
+    font-size: 17px;
+}
+
+/* =====================================================
+   9. RESPONSIVE
+===================================================== */
+
+@media (max-width: 1050px) {
+
+    .experience {
+        grid-template-columns: 1fr;
+    }
+
+    .viewer {
+        min-height: 550px;
+    }
+
+    .panel {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 760px) {
+
+    header {
+        height: 70px;
+        padding: 0 15px;
+    }
+
+    .brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand-name {
+        font-size: 12px;
+    }
+
+    .brand-sub,
+    .system-name,
+    .current-package small {
+        display: none;
+    }
+
+    .current-package {
+        padding: 8px 10px;
+    }
+
+    .current-package strong {
+        font-size: 11px;
+    }
+
+    main {
+        width: calc(100% - 30px);
+        padding: 30px 0 50px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .viewer {
+        min-height: 460px;
+        border-radius: 16px;
+    }
+
+    .category-nav {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+
+        grid-template-columns:
+            repeat(3,1fr);
+
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .category-btn {
+        min-height: 65px;
+    }
+
+    .category-icon {
+        font-size: 19px;
+        margin-bottom: 5px;
+    }
+
+    .category-name {
+        font-size: 10px;
+    }
+
+    .panel {
+        border-radius: 16px;
+        padding: 22px;
+    }
+
+    .package-section {
+        grid-template-columns: 1fr;
+    }
+
+    .package-switcher {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+    <link rel="stylesheet" href="lgp-responsive.css">
+
+</head>
+
+<body>
+
+<div class="page">
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+    <div class="brand" onclick="goHome()">
+
+        <img
+            src="images/logo-lgp.png"
+            alt="Logo Lâm Gia Phát"
+        >
+
+        <div>
+
+            <div class="brand-name">
+                LÂM GIA PHÁT
+            </div>
+
+            <div class="brand-sub">
+                KIẾN TẠO ƯỚC MƠ THÀNH HIỆN THỰC
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="header-right">
+
+        <div class="system-name">
+            LGP HOME PREVIEW
+        </div>
+
+        <div class="current-package">
+
+            <small>ĐANG XEM</small>
+
+            <strong id="currentPackageText">
+                TRUNG CẤP · 9,5 TRIỆU/M²
+            </strong>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- =====================================================
+     NỘI DUNG
+===================================================== -->
+
+<main>
+
+    <div class="topbar">
+
+        <div>
+
+            <div class="eyebrow">
+                TRẢI NGHIỆM NGÔI NHÀ
+            </div>
+
+            <h1>
+                KHÁM PHÁ TỪNG HẠNG MỤC
+            </h1>
+
+            <p class="subtitle">
+                Chọn từng nhóm kỹ thuật và hoàn thiện
+                để xem sự khác biệt giữa các gói xây dựng
+                Lâm Gia Phát.
+            </p>
+
+        </div>
+
+        <button
+            class="back-home"
+            onclick="goHome()"
+        >
+            ← TRỞ VỀ NGÔI NHÀ
+        </button>
+
+    </div>
+
+    <!-- KHUNG TRẢI NGHIỆM -->
+
+    <section class="experience">
+
+        <div class="viewer">
+
+            <img
+                id="viewerImage"
+                src="images/preview/tien-nghi.jpg"
+                alt="Khám phá hạng mục Lâm Gia Phát"
+            >
+
+            <div
+                class="viewer-label"
+                id="viewerLabel"
+            >
+                <span>●</span>
+                TIỆN NGHI
+            </div>
+
+            <!-- THANH CHỌN 6 NHÓM -->
+
+            <div class="category-nav">
+
+                <!-- 01: KẾT CẤU -->
+
+                <button
+                    class="category-btn"
+                    data-category="structure"
+                    onclick="openCategory('structure')"
+                >
+
+                    <span class="category-icon">
+                        🏗️
+                    </span>
+
+                    <span class="category-name">
+                        KẾT CẤU
+                    </span>
+
+                </button>
+
+                <!-- 02: CHỐNG THẤM -->
+
+                <button
+                    class="category-btn"
+                    data-category="waterproof"
+                    onclick="openCategory('waterproof')"
+                >
+
+                    <span class="category-icon">
+                        💧
+                    </span>
+
+                    <span class="category-name">
+                        CHỐNG THẤM
+                    </span>
+
+                </button>
+
+                <!-- 03: ĐIỆN NƯỚC -->
+
+                <button
+                    class="category-btn"
+                    data-category="electric"
+                    onclick="openCategory('electric')"
+                >
+
+                    <span class="category-icon">
+                        ⚡
+                    </span>
+
+                    <span class="category-name">
+                        ĐIỆN – NƯỚC
+                    </span>
+
+                </button>
+
+                <!-- 04: HOÀN THIỆN -->
+
+                <button
+                    class="category-btn"
+                    data-category="finish"
+                    onclick="openCategory('finish')"
+                >
+
+                    <span class="category-icon">
+                        ✨
+                    </span>
+
+                    <span class="category-name">
+                        HOÀN THIỆN
+                    </span>
+
+                </button>
+
+                <!-- 05: TIỆN NGHI -->
+
+                <button
+                    class="category-btn"
+                    data-category="comfort"
+                    onclick="openCategory('comfort')"
+                >
+
+                    <span class="category-icon">
+                        🛋️
+                    </span>
+
+                    <span class="category-name">
+                        TIỆN NGHI
+                    </span>
+
+                </button>
+
+                <!-- 06: BẢO HÀNH -->
+
+                <button
+                    class="category-btn"
+                    data-category="warranty"
+                    onclick="openCategory('warranty')"
+                >
+
+                    <span class="category-icon">
+                        🛡️
+                    </span>
+
+                    <span class="category-name">
+                        BẢO HÀNH
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- BẢNG THÔNG TIN BÊN PHẢI -->
+
+        <aside class="panel">
+
+            <div
+                class="panel-number"
+                id="panelNumber"
+            >
+                05
+            </div>
+
+            <div
+                class="panel-category"
+                id="panelCategory"
+            >
+                TIỆN NGHI
+            </div>
+
+            <h2 id="panelTitle">
+                TIỆN NGHI & THẨM MỸ
+            </h2>
+
+            <p
+                class="panel-description"
+                id="panelDescription"
+            ></p>
+
+            <div
+                class="modules"
+                id="moduleList"
+            ></div>
+
+            <div class="panel-bottom">
+
+                <small>
+                    Chọn một hạng mục để xem chi tiết
+                    cấu hình theo gói xây dựng hiện tại.
+                </small>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+    <!-- =================================================
+         CHỌN GÓI XÂY DỰNG
+    ================================================= -->
+
+    <section class="package-section">
+
+        <div class="package-copy">
+
+            <strong>
+                SO SÁNH GÓI XÂY DỰNG
+            </strong>
+
+            <span>
+                Đổi gói và tiếp tục xem cùng hạng mục.
+            </span>
+
+        </div>
+
+        <div class="package-switcher">
+
+            <button
+                class="package-option"
+                data-package="standard"
+                onclick="changePackage('standard')"
+            >
+
+                <small>TIÊU CHUẨN</small>
+
+                <strong>8 TRIỆU/M²</strong>
+
+            </button>
+
+            <button
+                class="package-option"
+                data-package="plus"
+                onclick="changePackage('plus')"
+            >
+
+                <small>TRUNG CẤP</small>
+
+                <strong>9,5 TRIỆU/M²</strong>
+
+            </button>
+
+            <button
+                class="package-option"
+                data-package="premium"
+                onclick="changePackage('premium')"
+            >
+
+                <small>CAO CẤP</small>
+
+                <strong>11,5 TRIỆU/M²</strong>
+
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+</div>
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+/* =====================================================
+   1. DỮ LIỆU 3 GÓI
+===================================================== */
+
+const packageData = {
+
+    standard: {
+        name: "TIÊU CHUẨN",
+        price: "8 TRIỆU/M²"
+    },
+
+    plus: {
+        name: "TRUNG CẤP",
+        price: "9,5 TRIỆU/M²"
+    },
+
+    premium: {
+        name: "CAO CẤP",
+        price: "11,5 TRIỆU/M²"
+    }
+
+};
+
+/* =====================================================
+   2. DỮ LIỆU 6 NHÓM HẠNG MỤC
+
+   ĐÃ CHUYỂN:
+   - XỊT CHỐNG MỐI SANG KẾT CẤU
+   - BỂ TỰ HOẠI SANG TIỆN NGHI
+   - XÓA NHÓM BẢO VỆ
+===================================================== */
+
+const categories = {
+
+    /* =================================================
+       01. KẾT CẤU
+    ================================================= */
+
+    structure: {
+
+        number: "01",
+
+        name: "KẾT CẤU",
+
+        title: "KẾT CẤU NGÔI NHÀ",
+
+        image: "images/preview/ket-cau.jpg",
+
+        description:
+            "Khám phá những hạng mục tạo nên độ ổn định, chắc chắn và độ bền lâu dài của công trình.",
+
+        items: [
+
+            {
+                icon: "🧱",
+                name: "Tường xây",
+                available: true,
+                page: "wall.html"
+            },
+
+            {
+                icon: "🏗️",
+                name: "Móng – Cọc – Thép",
+                available: true,
+                page: "foundation.html"
+            },
+
+            {
+                icon: "🏠",
+                name: "Hệ mái",
+                available: true,
+                page: "roof.html"
+            },
+
+            {
+                icon: "🪜",
+                name: "Cầu thang",
+                available: true,
+                page: "staircase.html"
+            },
+
+            /* HẠNG MỤC ĐÃ CHUYỂN SANG KẾT CẤU */
+
+            {
+                icon: "🐜",
+                name: "Xịt chống mối",
+                available: true,
+                page: "moimot.html"
+            }
+
+        ]
+
+    },
+
+    /* =================================================
+       02. CHỐNG THẤM
+    ================================================= */
+
+    waterproof: {
+
+        number: "02",
+
+        name: "CHỐNG THẤM",
+
+        title: "GIẢI PHÁP CHỐNG THẤM",
+
+        image: "images/preview/chong-tham.jpg",
+
+        description:
+            "Khám phá các vị trí nhạy cảm với nước và giải pháp xử lý nhằm hạn chế rạn nứt, thấm dột trong quá trình sử dụng.",
+
+        items: [
+
+            {
+                icon: "🚿",
+                name: "WC – Khu vực ướt",
+                available: true,
+                page: "wckhuvucuot.html"
+            },
+
+            {
+                icon: "🌧️",
+                name: "Ban công – Sân thượng",
+                available: true,
+                page: "bancongsanthuong.html"
+            },
+
+            {
+                icon: "💧",
+                name: "Cổ ống thoát nước",
+                available: true,
+                page: "vitricoong.html"
+            },
+
+            {
+                icon: "🧱",
+                name: "Chân tường",
+                available: true,
+                page: "chantuong.html"
+            }
+
+        ]
+
+    },
+
+    /* =================================================
+       03. ĐIỆN – NƯỚC
+    ================================================= */
+
+    electric: {
+
+        number: "03",
+
+        name: "ĐIỆN – NƯỚC",
+
+        title: "HỆ THỐNG ĐIỆN – NƯỚC",
+
+        image: "images/preview/dien-nuoc.jpg",
+
+        description:
+            "Khám phá hệ thống kỹ thuật phục vụ sinh hoạt hằng ngày và các thiết bị được sử dụng trong từng gói.",
+
+        items: [
+
+            {
+                icon: "💡",
+                name: "Đèn chiếu sáng",
+                available: true,
+                page: "lighting.html"
+            },
+
+            {
+                icon: "⚡",
+                name: "Công tắc – Ổ cắm",
+                available: true,
+                page: "congtacocam.html"
+            },
+
+            {
+                icon: "🔌",
+                name: "Hệ thống điện",
+                available: true,
+                page: "hethongdien.html"
+            },
+
+            {
+                icon: "🚰",
+                name: "Hệ thống cấp thoát nước",
+                available: true,
+                page: "hethongcapthoatnuoc.html"
+            }
+
+        ]
+
+    },
+
+    /* =================================================
+       04. HOÀN THIỆN
+    ================================================= */
+
+    finish: {
+
+        number: "04",
+
+        name: "HOÀN THIỆN",
+
+        title: "VẬT LIỆU HOÀN THIỆN",
+
+        image: "images/preview/hoan-thien.jpg",
+
+        description:
+            "Đây là những vật liệu khách hàng nhìn thấy và sử dụng mỗi ngày, ảnh hưởng trực tiếp đến thẩm mỹ và trải nghiệm ngôi nhà.",
+
+        items: [
+
+            {
+                icon: "⬜",
+                name: "Gạch ốp lát",
+                available: true,
+                page: "tiles.html"
+            },
+
+            {
+                icon: "✨",
+                name: "Ron gạch",
+                available: true,
+                page: "grout.html"
+            },
+
+            {
+                icon: "🎨",
+                name: "Sơn",
+                available: true,
+                page: "paint.html"
+            },
+
+            {
+                icon: "🚪",
+                name: "Cửa",
+                available: true,
+                page: "door.html"
+            }
+
+        ]
+
+    },
+
+    /* =================================================
+       05. TIỆN NGHI
+    ================================================= */
+
+    comfort: {
+
+        number: "05",
+
+        name: "TIỆN NGHI",
+
+        title: "TIỆN NGHI & THẨM MỸ",
+
+        image: "images/preview/tien-nghi.jpg",
+
+        description:
+            "Khám phá những hạng mục tạo nên trải nghiệm sống, sự tiện nghi và mức độ hoàn thiện thẩm mỹ của ngôi nhà.",
+
+        items: [
+
+            {
+                icon: "🍳",
+                name: "Tủ bếp",
+                available: true,
+                page: "kitchen.html"
+            },
+
+            {
+                icon: "🚿",
+                name: "Thiết bị vệ sinh",
+                available: true,
+                page: "bathroom.html"
+            },
+
+            {
+                icon: "🛋️",
+                name: "Nội thất",
+                available: true,
+                page: "interior.html"
+            },
+
+            /* HẠNG MỤC ĐÃ CHUYỂN SANG TIỆN NGHI */
+
+            {
+                icon: "🚽",
+                name: "Bể tự hoại",
+                available: true,
+                page: "betuhoai.html"
+            }
+
+        ]
+
+    },
+
+    /* =================================================
+       06. BẢO HÀNH
+    ================================================= */
+
+    warranty: {
+
+        number: "06",
+
+        name: "BẢO HÀNH",
+
+        title: "CAM KẾT SAU BÀN GIAO",
+
+        image: "images/preview/bao-ve.jpg",
+
+        description:
+            "Không chỉ xem vật liệu và kỹ thuật thi công, khách hàng còn có thể tìm hiểu chính sách đồng hành sau khi công trình hoàn thành.",
+
+        items: [
+
+            {
+                icon: "🛡️",
+                name: "Bảo hành kỹ thuật xây dựng",
+                available: true,
+                page: "baohanhkythuat.html"
+            },
+
+            {
+                icon: "⚡",
+                name: "Bảo hành điện – nước",
+                available: true,
+                page: "kythuatdiennuoc.html"
+            },
+
+            {
+                icon: "📷",
+                name: "Nhật ký thi công",
+                available: true,
+                page: "nhatkythicong.html"
+            },
+
+            {
+                icon: "👷",
+                name: "Theo dõi & giám sát",
+                available: true,
+                page: "theodoigiamsat.html"
+            }
+
+        ]
+
+    }
+
+};
+
+/* =====================================================
+   3. ĐỌC GÓI VÀ HẠNG MỤC HIỆN TẠI
+===================================================== */
+
+const params = new URLSearchParams(
+    window.location.search
+);
+
+let currentPackage =
+    params.get("package") ||
+    localStorage.getItem("lgpPackage") ||
+    "plus";
+
+if (!packageData[currentPackage]) {
+    currentPackage = "plus";
+}
+
+let currentCategory =
+    params.get("category") ||
+    "comfort";
+
+if (!categories[currentCategory]) {
+    currentCategory = "comfort";
+}
+
+/* =====================================================
+   4. CẬP NHẬT ĐƯỜNG DẪN
+===================================================== */
+
+function updateURL() {
+
+    const url = new URL(
+        window.location.href
+    );
+
+    url.searchParams.set(
+        "package",
+        currentPackage
+    );
+
+    url.searchParams.set(
+        "category",
+        currentCategory
+    );
+
+    history.replaceState(
+        {},
+        "",
+        url
+    );
+
+}
+
+/* =====================================================
+   5. CHUYỂN NHÓM HẠNG MỤC
+===================================================== */
+
+function openCategory(categoryName) {
+
+    if (!categories[categoryName]) {
+        return;
+    }
+
+    currentCategory = categoryName;
+
+    const category = categories[currentCategory];
+
+    /* CẬP NHẬT NÚT ĐANG CHỌN */
+
+    document.querySelectorAll(
+        ".category-btn"
+    ).forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.category === currentCategory
+        );
+
+    });
+
+    /* CẬP NHẬT HÌNH ẢNH */
+
+    const viewerImage = document.getElementById(
+        "viewerImage"
+    );
+
+    const viewerLabel = document.getElementById(
+        "viewerLabel"
+    );
+
+    if (viewerImage && category.image) {
+
+        viewerImage.style.opacity = "0";
+
+        setTimeout(() => {
+
+            viewerImage.src = category.image;
+
+            viewerImage.alt = category.title;
+
+            viewerImage.style.opacity = "1";
+
+        }, 180);
+
+    }
+
+    /* CẬP NHẬT TÊN NHÓM TRÊN ẢNH */
+
+    if (viewerLabel) {
+
+        viewerLabel.innerHTML =
+            "<span>●</span>&nbsp; " +
+            category.name;
+
+    }
+
+    /* CẬP NHẬT THÔNG TIN BÊN PHẢI */
+
+    document.getElementById(
+        "panelNumber"
+    ).textContent = category.number;
+
+    document.getElementById(
+        "panelCategory"
+    ).textContent = category.name;
+
+    document.getElementById(
+        "panelTitle"
+    ).textContent = category.title;
+
+    document.getElementById(
+        "panelDescription"
+    ).textContent = category.description;
+
+    /* XÓA DANH SÁCH CŨ */
+
+    const list = document.getElementById(
+        "moduleList"
+    );
+
+    list.innerHTML = "";
+
+    /* TẠO DANH SÁCH HẠNG MỤC MỚI */
+
+    category.items.forEach(item => {
+
+        const button = document.createElement(
+            "button"
+        );
+
+        button.className =
+            "module " +
+            (item.available ? "available" : "");
+
+        button.innerHTML = `
+
+            <span class="module-icon">
+                ${item.icon}
+            </span>
+
+            <span class="module-info">
+
+                <span class="module-name">
+                    ${item.name}
+                </span>
+
+                <span class="module-status">
+
+                    ${
+                        item.available
+                        ? "XEM CHI TIẾT"
+                        : "ĐANG HOÀN THIỆN"
+                    }
+
+                </span>
+
+            </span>
+
+            ${
+                item.available
+                ? '<span class="module-arrow">→</span>'
+                : ''
+            }
+
+        `;
+
+        if (item.available) {
+
+            button.onclick = () => {
+                openModule(item.page);
+            };
+
+        }
+
+        list.appendChild(button);
+
+    });
+
+    updateURL();
+
+}
+
+/* =====================================================
+   6. MỞ TRANG CHI TIẾT
+
+   GIỮ NGUYÊN GÓI ĐANG XEM
+===================================================== */
+
+function openModule(page) {
+
+    const url = new URL(
+        page,
+        window.location.href
+    );
+
+    url.searchParams.set(
+        "package",
+        currentPackage
+    );
+
+    localStorage.setItem(
+        "lgpPackage",
+        currentPackage
+    );
+
+    window.location.href = url.href;
+
+}
+
+/* =====================================================
+   7. THAY ĐỔI GÓI XÂY DỰNG
+===================================================== */
+
+function changePackage(packageName) {
+
+    if (!packageData[packageName]) {
+        return;
+    }
+
+    currentPackage = packageName;
+
+    localStorage.setItem(
+        "lgpPackage",
+        currentPackage
+    );
+
+    updatePackageUI();
+
+    updateURL();
+
+}
+
+/* =====================================================
+   8. CẬP NHẬT GIAO DIỆN GÓI
+===================================================== */
+
+function updatePackageUI() {
+
+    const data = packageData[currentPackage];
+
+    document.getElementById(
+        "currentPackageText"
+    ).textContent =
+        data.name + " · " + data.price;
+
+    document.querySelectorAll(
+        ".package-option"
+    ).forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.package === currentPackage
+        );
+
+    });
+
+}
+
+/* =====================================================
+   9. QUAY VỀ TRANG CHỌN GÓI
+===================================================== */
+
+function goHome() {
+
+    localStorage.setItem(
+        "lgpPackage",
+        currentPackage
+    );
+
+    window.location.href = "index.html";
+
+}
+
+/* =====================================================
+   10. KHỞI ĐỘNG WEBSITE
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        updatePackageUI();
+
+        openCategory(currentCategory);
+
+    }
+);
+
+</script>
+
+<!-- MẠNG XÃ HỘI DÙNG CHUNG -->
+<script src="social-footer.js"></script>
+
+</body>
+</html>

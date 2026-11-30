@@ -1,0 +1,1391 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LGP HOME PREVIEW | Lâm Gia Phát</title>
+
+<style>
+
+/* 01. THIẾT LẬP CHUNG */
+
+:root {
+    --navy: #081320;
+    --navy-light: #142437;
+    --gold: #d6aa60;
+    --gold-light: #f4dbac;
+    --white: #ffffff;
+    --muted: #c5cbd3;
+    --border: rgba(255,255,255,.16);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--navy);
+    color: var(--white);
+    font-family: "Times New Roman", Times, serif;
+}
+
+button, a {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* 02. NỀN WEBSITE */
+
+.page {
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            105deg,
+            rgba(5,12,21,.97),
+            rgba(5,12,21,.80) 55%,
+            rgba(5,12,21,.72)
+        ),
+        url("images/background-home.png")
+        center / cover no-repeat fixed;
+}
+
+/* 03. HEADER */
+
+.header {
+    max-width: 1560px;
+    margin: auto;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.brand-name {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.brand-slogan {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--gold-light);
+}
+
+.system-name {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #e4d4b6;
+}
+
+/* 04. BỐ CỤC HAI CỘT */
+
+.main {
+    max-width: 1560px;
+    margin: auto;
+    padding: 52px 30px 65px;
+    display: grid;
+    grid-template-columns:
+        minmax(300px, 30%)
+        minmax(0, 1fr);
+    gap: 44px;
+    align-items: center;
+}
+
+/* 05. CỘT TRÁI */
+
+.intro h1 {
+    margin: 0;
+    font-size: clamp(45px, 4.5vw, 78px);
+    line-height: .98;
+    letter-spacing: -1px;
+}
+
+.intro h1 span {
+    color: var(--gold);
+}
+
+.intro p {
+    margin: 28px 0 36px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.package-heading {
+    margin-bottom: 15px;
+    color: var(--gold-light);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* 06. GÓI XÂY DỰNG */
+
+.packages {
+    display: grid;
+    gap: 12px;
+}
+
+.package {
+    width: 100%;
+    min-height: 72px;
+    padding: 17px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: rgba(18,30,45,.88);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: white;
+    text-align: left;
+    transition: .25s;
+}
+
+.package:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.package.active {
+    border-color: var(--gold);
+    background: linear-gradient(
+        110deg,
+        rgba(115,82,37,.62),
+        rgba(19,30,44,.96)
+    );
+}
+
+.package-name {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.package-price {
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--gold-light);
+    white-space: nowrap;
+}
+
+/* 07. CỘT PHẢI */
+
+.gallery {
+    min-width: 0;
+    width: 100%;
+}
+
+.gallery-title {
+    margin: 0 0 20px;
+    font-size: 27px;
+    letter-spacing: .6px;
+}
+
+/* 08. KHUNG ẢNH */
+
+.slider {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.25);
+    background: #101c2b;
+    box-shadow: 0 28px 75px rgba(0,0,0,.55);
+}
+
+/* 09. ẢNH TRƯỢT */
+
+.slider-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-wrap: nowrap;
+    transform: translate3d(0,0,0);
+    transition: transform 900ms
+                cubic-bezier(.22,1,.36,1);
+    will-change: transform;
+}
+
+.slide {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+}
+
+.slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* LỚP PHỦ ẢNH */
+
+.slider-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+        to top,
+        rgba(4,10,18,.75) 0%,
+        rgba(4,10,18,.20) 40%,
+        transparent 68%
+    );
+}
+
+/* 10. NÚT ẨN / HIỆN MENU */
+
+.menu-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 19px;
+    border: 1px solid rgba(228,188,119,.78);
+    border-radius: 30px;
+    background: rgba(8,19,32,.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.25);
+    transition: .25s;
+}
+
+.menu-toggle:hover {
+    background: var(--gold);
+    color: #101820;
+}
+
+.menu-toggle svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+/* 11. MENU NỔI TRÊN ẢNH */
+
+.floating-menu {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    z-index: 15;
+    padding: 18px;
+    background: rgba(8,19,32,.84);
+    border: 1px solid rgba(225,184,111,.40);
+    border-radius: 16px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 15px 40px rgba(0,0,0,.42);
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition:
+        opacity .38s ease,
+        transform .38s ease,
+        visibility .38s;
+}
+
+.floating-menu.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(35px);
+    pointer-events: none;
+}
+
+.menu-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.menu-heading::before {
+    content: "";
+    display: block;
+    width: 25px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.menu-heading span {
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* 12. SÁU Ô MENU */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 10px;
+}
+
+.menu-item {
+    position: relative;
+    min-height: 60px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(231,196,134,.25);
+    border-radius: 9px;
+    color: white;
+    transition:
+        background .25s,
+        border-color .25s,
+        transform .25s;
+}
+
+.menu-item:hover {
+    background: rgba(216,170,96,.20);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.menu-number {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+.menu-text {
+    flex: 1;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: .3px;
+}
+
+.menu-arrow {
+    color: var(--gold-light);
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* 13. CAM KẾT */
+
+.warranty {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 18px;
+    background: rgba(13,25,39,.92);
+    border: 1px solid rgba(216,170,96,.8);
+    border-radius: 11px;
+    color: var(--gold-light);
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: center;
+    transition: .25s;
+}
+
+.warranty:hover {
+    background: rgba(106,77,35,.45);
+}
+
+/* 14. TABLET */
+
+@media(max-width:1100px) {
+
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .intro {
+        max-width: 850px;
+    }
+
+    .packages {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .package {
+        display: block;
+    }
+
+    .package-price {
+        display: block;
+        margin-top: 8px;
+    }
+
+}
+
+/* 15. ĐIỆN THOẠI */
+
+@media(max-width:650px) {
+
+    .header {
+        padding: 13px;
+    }
+
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .brand-slogan,
+    .system-name {
+        display: none;
+    }
+
+    .main {
+        padding: 30px 12px;
+        gap: 32px;
+    }
+
+    .intro h1 {
+        font-size: 47px;
+    }
+
+    .intro p {
+        font-size: 15px;
+    }
+
+    .packages {
+        grid-template-columns: 1fr;
+    }
+
+    .package {
+        display: flex;
+        min-height: 65px;
+    }
+
+    .package-price {
+        display: inline;
+        margin-top: 0;
+        font-size: 15px;
+    }
+
+    .gallery-title {
+        font-size: 21px;
+    }
+
+    .slider {
+        aspect-ratio: 4 / 5;
+        border-radius: 13px;
+    }
+
+    .menu-toggle {
+        top: 12px;
+        right: 12px;
+        padding: 10px 13px;
+        font-size: 11px;
+    }
+
+    .floating-menu {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        padding: 11px;
+    }
+
+    .menu-heading {
+        margin-bottom: 9px;
+    }
+
+    .menu-heading span {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 7px;
+    }
+
+    .menu-item {
+        min-height: 51px;
+        padding: 9px;
+        gap: 6px;
+    }
+
+    .menu-number {
+        font-size: 10px;
+    }
+
+    .menu-text {
+        font-size: 11px;
+    }
+
+    .menu-arrow {
+        font-size: 13px;
+    }
+
+    .warranty {
+        font-size: 12px;
+    }
+
+}
+
+@media(max-width:360px) {
+
+    .menu-item {
+        padding: 7px;
+    }
+
+    .menu-text {
+        font-size: 10px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .floating-menu {
+        transition-duration: .01ms;
+    }
+
+}
+
+</style>
+
+<link rel="stylesheet" href="lgp-responsive.css">
+
+</head>
+
+<body>
+
+<div class="page">
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="brand">
+
+        <img
+            src="images/logo-lgp.png"
+            alt="Logo Lâm Gia Phát"
+        >
+
+        <div>
+
+            <div class="brand-name">
+                LÂM GIA PHÁT
+            </div>
+
+            <small class="brand-slogan">
+                KIẾN TẠO ƯỚC MƠ THÀNH HIỆN THỰC
+            </small>
+
+        </div>
+
+    </div>
+
+    <div class="system-name">
+        LGP HOME PREVIEW
+    </div>
+
+</header>
+
+<!-- NỘI DUNG CHÍNH -->
+
+<main class="main">
+
+    <!-- CỘT TRÁI -->
+
+    <section class="intro">
+
+        <h1>
+            XEM TRƯỚC<br>
+            NHÀ.<br>
+
+            <span>
+                RỒI MỚI<br>
+                CHỌN.
+            </span>
+        </h1>
+
+        <p>
+            Trải nghiệm không gian kiến trúc,
+            khám phá giải pháp xây dựng
+            và lựa chọn gói thi công
+            phù hợp với ngôi nhà mơ ước
+            của bạn.
+        </p>
+
+        <div class="package-heading">
+            LỰA CHỌN GÓI XÂY DỰNG
+        </div>
+
+        <div class="packages">
+
+            <button
+                class="package"
+                data-package="standard"
+                onclick="selectPackage('standard')"
+            >
+
+                <span class="package-name">
+                    TIÊU CHUẨN
+                </span>
+
+                <span class="package-price">
+                    8 TRIỆU/M²
+                </span>
+
+            </button>
+
+            <button
+                class="package"
+                data-package="plus"
+                onclick="selectPackage('plus')"
+            >
+
+                <span class="package-name">
+                    TRUNG CẤP
+                </span>
+
+                <span class="package-price">
+                    9,5 TRIỆU/M²
+                </span>
+
+            </button>
+
+            <button
+                class="package"
+                data-package="premium"
+                onclick="selectPackage('premium')"
+            >
+
+                <span class="package-name">
+                    CAO CẤP
+                </span>
+
+                <span class="package-price">
+                    11,5 TRIỆU/M²
+                </span>
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- CỘT PHẢI -->
+
+    <section class="gallery">
+
+        <div class="gallery-header">
+
+            <h2 class="gallery-title">
+                PHỐI CẢNH NGOẠI THẤT NGÔI NHÀ
+            </h2>
+
+            <div class="gallery-actions">
+
+                <a
+                    href="ykienkhachhang.html"
+                    class="gallery-action"
+                >
+                    ▶ Ý KIẾN KHÁCH HÀNG
+                </a>
+
+                <a
+                    href="khaitoan.html"
+                    class="gallery-action"
+                >
+                    ▤ TÍNH KHÁI TOÁN
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- KHUNG ẢNH -->
+
+        <div class="slider" id="slider">
+
+            <div
+                class="slider-track"
+                id="sliderTrack"
+            >
+
+                <div class="slide">
+                    <img
+                        src="images/slider/house-01.jpg"
+                        alt="Phối cảnh 1"
+                        fetchpriority="high"
+                    >
+                </div>
+
+                <div class="slide">
+                    <img
+                        src="images/slider/house-02.jpg"
+                        alt="Phối cảnh 2"
+                    >
+                </div>
+
+                <div class="slide">
+                    <img
+                        src="images/slider/house-03.jpg"
+                        alt="Phối cảnh 3"
+                    >
+                </div>
+
+                <div class="slide">
+                    <img
+                        src="images/slider/house-04.jpg"
+                        alt="Phối cảnh 4"
+                    >
+                </div>
+
+                <div class="slide">
+                    <img
+                        src="images/slider/house-05.jpg"
+                        alt="Phối cảnh 5"
+                    >
+                </div>
+
+                <!-- ẢNH SAO CHÉP ĐỂ TRƯỢT VÒNG -->
+
+                <div class="slide" aria-hidden="true">
+                    <img
+                        src="images/slider/house-01.jpg"
+                        alt=""
+                    >
+                </div>
+
+            </div>
+
+            <!-- LỚP PHỦ -->
+
+            <div class="slider-shade"></div>
+
+            <!-- NÚT ẨN / HIỆN MENU -->
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                onclick="toggleMenu()"
+                aria-controls="floatingMenu"
+                aria-expanded="true"
+            >
+
+                <svg
+                    id="toggleIcon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+
+                    <path d="M3 3l18 18"></path>
+
+                    <path
+                        d="M10.6 5.1A11 11 0 0 1 12 5c5 0 9 4 10 7a15 15 0 0 1-4 5"
+                    ></path>
+
+                    <path
+                        d="M6.2 6.2A15 15 0 0 0 2 12c1 3 5 7 10 7 1.7 0 3.2-.4 4.6-1.2"
+                    ></path>
+
+                </svg>
+
+                <span id="toggleText">
+                    ẨN MENU
+                </span>
+
+            </button>
+
+            <!-- MENU HẠNG MỤC -->
+
+            <nav
+                class="floating-menu"
+                id="floatingMenu"
+                aria-label="Khám phá hạng mục xây dựng"
+            >
+
+                <div class="menu-heading">
+
+                    <span>
+                        KHÁM PHÁ GIẢI PHÁP XÂY DỰNG
+                    </span>
+
+                </div>
+
+                <div class="menu-grid">
+
+                    <!-- 01. MÓNG & KẾT CẤU -->
+
+                    <a
+                        class="menu-item"
+                        href="preview.html?category=structure"
+                        data-category="structure"
+                    >
+
+                        <span class="menu-number">
+                            01
+                        </span>
+
+                        <span class="menu-text">
+                            MÓNG & KẾT CẤU
+                        </span>
+
+                        <span class="menu-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+                    <!-- 02. CHỐNG THẤM -->
+
+                    <a
+                        class="menu-item"
+                        href="preview.html?category=waterproof"
+                        data-category="waterproof"
+                    >
+
+                        <span class="menu-number">
+                            02
+                        </span>
+
+                        <span class="menu-text">
+                            CHỐNG THẤM
+                        </span>
+
+                        <span class="menu-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+                    <!-- 03. ĐIỆN NƯỚC -->
+
+                    <a
+                        class="menu-item"
+                        href="preview.html?category=electric"
+                        data-category="electric"
+                    >
+
+                        <span class="menu-number">
+                            03
+                        </span>
+
+                        <span class="menu-text">
+                            ĐIỆN NƯỚC
+                        </span>
+
+                        <span class="menu-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+                    <!-- 04. HOÀN THIỆN -->
+
+                    <a
+                        class="menu-item"
+                        href="preview.html?category=finish"
+                        data-category="finish"
+                    >
+
+                        <span class="menu-number">
+                            04
+                        </span>
+
+                        <span class="menu-text">
+                            HOÀN THIỆN
+                        </span>
+
+                        <span class="menu-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+                    <!-- 05. TIỆN NGHI -->
+
+                    <a
+                        class="menu-item"
+                        href="preview.html?category=comfort"
+                        data-category="comfort"
+                    >
+
+                        <span class="menu-number">
+                            05
+                        </span>
+
+                        <span class="menu-text">
+                            TIỆN NGHI
+                        </span>
+
+                        <span class="menu-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+                    <!-- 06. BẢO HÀNH -->
+
+                    <a
+                        class="menu-item"
+                        href="preview.html?category=warranty"
+                        data-category="warranty"
+                    >
+
+                        <span class="menu-number">
+                            06
+                        </span>
+
+                        <span class="menu-text">
+                            BẢO HÀNH
+                        </span>
+
+                        <span class="menu-arrow">
+                            →
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </nav>
+
+        </div>
+
+    </section>
+
+</main>
+
+</div>
+
+<script>
+
+/* ==========================================
+   01. QUẢN LÝ GÓI XÂY DỰNG
+========================================== */
+
+const validPackages = [
+    "standard",
+    "plus",
+    "premium"
+];
+
+let currentPackage = "plus";
+
+try {
+
+    currentPackage =
+        localStorage.getItem("lgpPackage") || "plus";
+
+} catch (error) {
+
+    currentPackage = "plus";
+
+}
+
+if (!validPackages.includes(currentPackage)) {
+    currentPackage = "plus";
+}
+
+/* CẬP NHẬT GIAO DIỆN GÓI */
+
+function updatePackages() {
+
+    document.querySelectorAll(".package").forEach(button => {
+
+        const active =
+            button.dataset.package === currentPackage;
+
+        button.classList.toggle("active", active);
+
+        button.setAttribute(
+            "aria-pressed",
+            String(active)
+        );
+
+    });
+
+}
+
+/* CHỌN GÓI */
+
+function selectPackage(value) {
+
+    if (!validPackages.includes(value)) {
+        return;
+    }
+
+    currentPackage = value;
+
+    try {
+
+        localStorage.setItem(
+            "lgpPackage",
+            value
+        );
+
+    } catch (error) {
+
+        // Không ảnh hưởng thao tác chọn gói.
+
+    }
+
+    updatePackages();
+    updateMenuLinks();
+
+}
+
+/* ==========================================
+   02. CẬP NHẬT LIÊN KẾT MENU
+========================================== */
+
+function updateMenuLinks() {
+
+    document.querySelectorAll(
+        ".menu-item[data-category]"
+    ).forEach(link => {
+
+        const category = link.dataset.category;
+
+        const url = new URL(
+            "preview.html",
+            window.location.href
+        );
+
+        url.searchParams.set(
+            "package",
+            currentPackage
+        );
+
+        url.searchParams.set(
+            "category",
+            category
+        );
+
+        link.href = url.toString();
+
+    });
+
+    /* KIỂM TRA NÚT BẢO HÀNH TRƯỚC KHI GỌI */
+
+    const warrantyLink =
+        document.getElementById("warrantyLink");
+
+    if (warrantyLink) {
+
+        const warrantyUrl = new URL(
+            "preview.html",
+            window.location.href
+        );
+
+        warrantyUrl.searchParams.set(
+            "package",
+            currentPackage
+        );
+
+        warrantyUrl.searchParams.set(
+            "category",
+            "warranty"
+        );
+
+        warrantyLink.href =
+            warrantyUrl.toString();
+
+    }
+
+}
+
+/* ==========================================
+   03. NÚT ẨN / HIỆN MENU
+========================================== */
+
+const floatingMenu =
+    document.getElementById("floatingMenu");
+
+const menuToggle =
+    document.getElementById("menuToggle");
+
+const toggleText =
+    document.getElementById("toggleText");
+
+const toggleIcon =
+    document.getElementById("toggleIcon");
+
+let menuVisible = true;
+
+function toggleMenu() {
+
+    menuVisible = !menuVisible;
+
+    floatingMenu.classList.toggle(
+        "hidden",
+        !menuVisible
+    );
+
+    floatingMenu.inert = !menuVisible;
+
+    floatingMenu.setAttribute(
+        "aria-hidden",
+        String(!menuVisible)
+    );
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(menuVisible)
+    );
+
+    if (menuVisible) {
+
+        toggleText.textContent = "ẨN MENU";
+
+        toggleIcon.innerHTML = `
+            <path d="M3 3l18 18"></path>
+            <path d="M10.6 5.1A11 11 0 0 1 12 5c5 0 9 4 10 7a15 15 0 0 1-4 5"></path>
+            <path d="M6.2 6.2A15 15 0 0 0 2 12c1 3 5 7 10 7 1.7 0 3.2-.4 4.6-1.2"></path>
+        `;
+
+    } else {
+
+        toggleText.textContent = "HIỆN MENU";
+
+        toggleIcon.innerHTML = `
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+        `;
+
+    }
+
+}
+
+/* ==========================================
+   04. SLIDER TỰ ĐỘNG 5 ẢNH
+========================================== */
+
+const sliderTrack =
+    document.getElementById("sliderTrack");
+
+const TOTAL_IMAGES = 5;
+
+const SLIDE_TIME = 5000;
+
+const TRANSITION_TIME = 900;
+
+let currentSlide = 0;
+
+let slideTimer = null;
+
+let transitionTimer = null;
+
+let isTransitioning = false;
+
+/* CẬP NHẬT VỊ TRÍ ẢNH */
+
+function setSlidePosition(animated = true) {
+
+    if (!sliderTrack) {
+        return;
+    }
+
+    sliderTrack.style.transition = animated
+        ? `transform ${TRANSITION_TIME}ms cubic-bezier(.22,1,.36,1)`
+        : "none";
+
+    sliderTrack.style.transform =
+        `translate3d(-${currentSlide * 100}%,0,0)`;
+
+}
+
+/* HOÀN TẤT CHUYỂN ẢNH */
+
+function finishTransition() {
+
+    clearTimeout(transitionTimer);
+
+    transitionTimer = null;
+
+    if (currentSlide >= TOTAL_IMAGES) {
+
+        currentSlide = 0;
+
+        setSlidePosition(false);
+
+        void sliderTrack.offsetWidth;
+
+    }
+
+    isTransitioning = false;
+
+}
+
+/* CHUYỂN SANG ẢNH TIẾP THEO */
+
+function nextSlide() {
+
+    if (!sliderTrack || isTransitioning) {
+        return;
+    }
+
+    isTransitioning = true;
+
+    currentSlide++;
+
+    setSlidePosition(true);
+
+    /* DỰ PHÒNG NẾU TRANSITIONEND KHÔNG CHẠY */
+
+    clearTimeout(transitionTimer);
+
+    transitionTimer = setTimeout(
+        finishTransition,
+        TRANSITION_TIME + 100
+    );
+
+}
+
+/* XỬ LÝ KHI KẾT THÚC TRƯỢT */
+
+if (sliderTrack) {
+
+    sliderTrack.addEventListener(
+        "transitionend",
+        function(event) {
+
+            if (
+                event.target !== sliderTrack ||
+                event.propertyName !== "transform"
+            ) {
+                return;
+            }
+
+            finishTransition();
+
+        }
+    );
+
+}
+
+/* TỰ ĐỘNG TRƯỢT */
+
+function startAutoSlider() {
+
+    if (!sliderTrack) {
+        return;
+    }
+
+    clearInterval(slideTimer);
+
+    slideTimer = setInterval(
+        nextSlide,
+        SLIDE_TIME
+    );
+
+}
+
+/* TẠM DỪNG KHI TAB BỊ ẨN */
+
+document.addEventListener(
+    "visibilitychange",
+    function() {
+
+        if (document.hidden) {
+
+            clearInterval(slideTimer);
+
+            slideTimer = null;
+
+        } else {
+
+            if (isTransitioning) {
+
+                finishTransition();
+
+                setSlidePosition(false);
+
+            }
+
+            startAutoSlider();
+
+        }
+
+    }
+);
+
+/* ==========================================
+   05. KHỞI ĐỘNG WEBSITE
+========================================== */
+
+function initializeWebsite() {
+
+    updatePackages();
+
+    updateMenuLinks();
+
+    setSlidePosition(false);
+
+    startAutoSlider();
+
+}
+
+initializeWebsite();
+
+</script>
+
+<script src="social-footer.js"></script>
+
+<script src="lgp-category-menu.js"></script>
+
+</body>
+</html>

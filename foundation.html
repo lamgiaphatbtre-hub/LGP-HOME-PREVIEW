@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Móng - Cọc - Thép | LGP HOME PREVIEW</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f3f3;color:#222}
+.header{min-height:82px;padding:10px 35px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.97);box-shadow:0 4px 18px rgba(0,0,0,.08);position:sticky;top:0;z-index:100}
+.brand{display:flex;align-items:center;gap:13px;cursor:pointer}
+.logo{width:72px;height:auto}
+.company{font-size:18px;font-weight:900;letter-spacing:3px}
+.system-name{margin-top:4px;font-size:11px;color:#888;letter-spacing:1px}
+.header-location{padding:11px 19px;background:#222;color:white;border-radius:30px;font-size:13px;font-weight:800}
+.header-location strong{color:#e0b75f}
+.main{max-width:1400px;margin:auto;padding:28px}
+.intro{text-align:center;margin-bottom:24px}
+.intro h1{margin:0;font-size:38px;font-weight:900}
+.gold-line{width:75px;height:4px;margin:15px auto;background:#b98a32;border-radius:20px}
+.intro p{max-width:850px;margin:auto;color:#666;font-size:17px;line-height:1.6}
+.viewer{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(330px,.8fr);gap:20px}
+.image-panel{position:relative;min-height:560px;overflow:hidden;background:#ddd;border-radius:24px;box-shadow:0 15px 45px rgba(0,0,0,.14)}
+.foundation-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s ease}
+.placeholder{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:35px;text-align:center;background:linear-gradient(135deg,#ececec,#d7d7d7)}
+.placeholder-icon{font-size:60px}
+.placeholder h3{margin:15px 0 7px}
+.placeholder p{margin:0;color:#666;line-height:1.6}
+.package-label{position:absolute;z-index:5;top:20px;left:20px;padding:12px 20px;background:rgba(20,20,20,.88);color:white;border-radius:30px;font-size:14px;font-weight:800}
+.package-label strong{color:#e0b75f}
+.image-caption{position:absolute;z-index:5;left:20px;right:20px;bottom:20px;padding:16px 20px;background:rgba(255,255,255,.92);border-radius:17px;box-shadow:0 8px 25px rgba(0,0,0,.16)}
+.image-caption strong{display:block;margin-bottom:5px;color:#a77822;font-size:17px}
+.image-caption span{color:#555;font-size:14px;line-height:1.5}
+.info-panel{padding:26px;background:white;border-radius:24px;box-shadow:0 12px 35px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.small-title{color:#999;font-size:11px;font-weight:900;letter-spacing:1.5px}
+.info-panel h2{margin:8px 0 0;font-size:27px;font-weight:900}
+.price{margin-top:8px;color:#a77822;font-size:22px;font-weight:900}
+.divider{height:1px;margin:20px 0;background:#e8e8e8}
+.info-heading{margin-bottom:12px;font-size:15px;font-weight:900}
+.feature-list{list-style:none;margin:0;padding:0}
+.feature-list li{position:relative;margin-bottom:12px;padding-left:28px;color:#555;font-size:14px;line-height:1.5}
+.feature-list li::before{content:"✓";position:absolute;left:0;top:0;width:19px;height:19px;display:flex;align-items:center;justify-content:center;background:#b98a32;color:white;border-radius:50%;font-size:11px;font-weight:900}
+.upgrade-box{margin-top:auto;padding:17px;background:#f5f1e8;border:1px solid #e8d7b2;border-radius:15px}
+.upgrade-box strong{display:block;margin-bottom:7px;color:#8c641d;font-size:14px}
+.upgrade-box p{margin:0;color:#555;font-size:13px;line-height:1.55}
+.switch-area{margin-top:22px;padding:23px;background:#222;border-radius:22px}
+.switch-title{margin-bottom:15px;color:white;text-align:center;font-size:14px;font-weight:900;letter-spacing:1px}
+.package-switcher{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.package-button{padding:18px 12px;border:2px solid rgba(255,255,255,.18);border-radius:15px;background:rgba(255,255,255,.08);color:white;cursor:pointer;transition:.25s}
+.package-button:hover{transform:translateY(-3px);border-color:#b98a32}
+.package-button.active{background:#b98a32;border-color:#b98a32}
+.package-button strong{display:block;margin-bottom:5px;font-size:17px}
+.package-button span{font-size:13px;opacity:.9}
+.navigation{margin-top:23px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.nav-button{padding:13px 25px;border:none;border-radius:30px;background:white;color:#333;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.08);transition:.2s}
+.nav-button:hover{color:#a77822;transform:translateY(-2px)}
+.footer{margin-top:30px;padding:20px;text-align:center;color:#999;font-size:12px}
+@media(max-width:1000px){.viewer{grid-template-columns:1fr}.image-panel{min-height:500px}}
+@media(max-width:650px){.header{flex-direction:column;gap:10px;padding:12px 15px}.logo{width:60px}.company{font-size:15px}.main{padding:18px 14px}.intro h1{font-size:27px}.intro p{font-size:15px}.image-panel{min-height:480px}.package-switcher{grid-template-columns:1fr}.info-panel{padding:21px}}
+</style>
+<link rel="stylesheet" href="lgp-dark-theme.css">
+<link rel="stylesheet" href="lgp-responsive.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand" onclick="goHome()">
+        <img class="logo" src="images/logo-lgp.png" alt="Lâm Gia Phát">
+        <div>
+            <div class="company">LÂM GIA PHÁT</div>
+            <div class="system-name">LGP HOME PREVIEW</div>
+        </div>
+    </div>
+
+    <div class="header-location">
+        <div class="lgp-category-wrapper">
+
+    <button
+        type="button"
+        class="lgp-category-trigger"
+        id="lgp-category-trigger"
+        aria-expanded="false"
+        aria-controls="lgp-category-dropdown"
+    >
+        HẠNG MỤC: MÓNG – CỌC – THÉP
+        <span class="lgp-category-chevron">▼</span>
+    </button>
+
+    <nav
+        id="lgp-category-dropdown"
+        class="lgp-category-dropdown"
+        hidden
+    >
+        <a href="foundation.html" data-package-link>
+            🏗 Móng – Cọc – Thép
+        </a>
+
+        <a href="wall.html" data-package-link>
+            ▤ Tường xây
+        </a>
+
+        <a href="roof.html" data-package-link>
+            ⌂ Hệ mái
+        </a>
+
+        <a href="stairs.html" data-package-link>
+            ▥ Cầu thang
+        </a>
+    </nav>
+
+</div>
+    </div>
+</header>
+
+<main class="main">
+
+<section class="intro">
+    <h1>TRẢI NGHIỆM MÓNG - CỌC - THÉP</h1>
+    <div class="gold-line"></div>
+</section>
+
+<section class="viewer">
+
+    <div class="image-panel">
+        <img id="foundationImage" class="foundation-image" src="" alt="Móng cọc thép Lâm Gia Phát">
+
+        <div class="placeholder" id="placeholder">
+            <div class="placeholder-icon">🏗️</div>
+            <h3 id="placeholderTitle">MÓNG - CỌC - THÉP</h3>
+            <p>Chưa tìm thấy ảnh của gói này.</p>
+        </div>
+
+        <div class="package-label" id="packageLabel"></div>
+
+        <div class="image-caption">
+            <strong id="captionTitle"></strong>
+            <span id="captionText"></span>
+        </div>
+    </div>
+
+    <aside class="info-panel">
+        <div class="small-title">CẤU HÌNH ĐANG XEM</div>
+        <h2 id="packageName"></h2>
+        <div class="price" id="packagePrice"></div>
+
+        <div class="divider"></div>
+
+        <div class="info-heading">GIẢI PHÁP MÓNG - CỌC - THÉP</div>
+        <ul class="feature-list" id="featureList"></ul>
+
+        <div class="divider"></div>
+
+        <div class="upgrade-box">
+            <strong id="upgradeTitle"></strong>
+            <p id="upgradeText"></p>
+        </div>
+    </aside>
+
+</section>
+
+<section class="switch-area">
+    <div class="switch-title">CHUYỂN GÓI ĐỂ SO SÁNH TRỰC QUAN</div>
+
+    <div class="package-switcher">
+        <button class="package-button" data-package="standard" onclick="changeFoundation('standard')">
+            <strong>TIÊU CHUẨN</strong>
+            <span>8 TRIỆU/M²</span>
+        </button>
+
+        <button class="package-button" data-package="plus" onclick="changeFoundation('plus')">
+            <strong>TRUNG CẤP</strong>
+            <span>9,5 TRIỆU/M²</span>
+        </button>
+
+        <button class="package-button" data-package="premium" onclick="changeFoundation('premium')">
+            <strong>CAO CẤP</strong>
+            <span>11,5 TRIỆU/M²</span>
+        </button>
+    </div>
+</section>
+
+<div class="navigation">
+    <button class="nav-button" onclick="goBackToPreview()">← QUAY LẠI KẾT CẤU</button>
+    <button class="nav-button" onclick="goHome()">⌂ TRANG CHỌN GÓI</button>
+</div>
+
+<footer class="footer">
+    © 2026 Lâm Gia Phát • LGP HOME PREVIEW
+</footer>
+
+</main>
+
+<script>
+const foundationData = {
+    standard:{
+        name:"TIÊU CHUẨN",
+        price:"8 TRIỆU/M²",
+        image:"images/foundation/foundation-standard.jpg",
+        caption:"Cấu hình móng - cọc - thép theo gói Tiêu chuẩn, đáp ứng nhu cầu sử dụng cơ bản.",
+        features:[
+            "Thi công móng theo đúng tiêu chuẩn kỹ thuật.",
+            "Sử dụng móng đơn gia cố cọc cừ tràm: Phù hợp cho nền đất yếu, chịu tải tốt cho nhà dân dụng quy mô nhỏ đến vừa.",
+            "Hệ dầm móng (đà kiềng) liên kết chặt chẽ: Đỡ toàn bộ hệ tường bao và phân bổ đều tải trọng xuống các đầu móng.",
+            "Bố trí thép móng và cổ cột tiêu chuẩn: Khung thép đan 2 lớp chắc chắn, đổ bê tông nguyên khối bảo vệ cốt thép khỏi sụt lún."
+        ],
+        upgradeTitle:"NÂNG LÊN TRUNG CẤP",
+        upgrade:"Gói Trung cấp tăng mức độ chắc chắn, kiểm soát kỹ hơn phần cọc, thép móng và các vị trí chịu lực."
+    },
+
+    plus:{
+        name:"TRUNG CẤP",
+        price:"9,5 TRIỆU/M²",
+        image:"images/foundation/foundation-plus.jpg",
+        caption:"Cấu hình móng - cọc - thép cân bằng giữa độ bền, an toàn và chi phí.",
+        features:[
+            "Thi công móng theo đúng tiêu chuẩn kỹ thuật.",
+            "Giải pháp móng băng chạy suốt: Chạy dọc theo hàng cột và tường chịu lực, giúp phân bổ đều tải trọng và hạn chế lún lệch tối đa.",
+            "Hệ dầm móng và cổ cột thép lớn: Lồng thép đai dày kết hợp thép chủ đường kính lớn, tăng cường độ cứng vững cho toàn bộ khung nhà.",
+            "Lớp bê tông lót đáy móng tiêu chuẩn: Đổ bê tông lót sạch sẽ bên dưới trước khi đặt thép, chống mất nước xi măng và bảo vệ cốt thép khỏi độ ẩm đất."
+        ],
+        upgradeTitle:"NÂNG LÊN CAO CẤP",
+        upgrade:"Gói Cao cấp tăng độ an tâm lâu dài, phù hợp nền đất yếu, công trình yêu cầu chất lượng cao hoặc nhà nhiều tầng."
+    },
+
+    premium:{
+        name:"CAO CẤP",
+        price:"11,5 TRIỆU/M²",
+        image:"images/foundation/foundation-premium.jpg",
+        caption:"Cấu hình móng - cọc - thép ưu tiên độ chắc chắn, độ ổn định và sự an tâm lâu dài.",
+        features:[
+            "Thi công móng theo đúng tiêu chuẩn kỹ thuật.",
+            "Hệ cọc ép tải sâu: Tổ hợp nhiều trụ cọc bê tông cốt thép đúc sẵn cắm sâu vào lớp địa chất vững chắc, truyền tải trọng lớn xuống nền đất khỏe.",
+            "Đài cọc và dầm móng quy mô lớn: Khung đài cọc dày dặn kết hợp hệ đà kiềng đan xen vững chãi, khóa chặt các đầu cọc và chân cột thành một khối thống nhất.",
+            "Bố trí cốt thép dày đặc chịu lực cao: Lưới thép chủ và đai cường độ cao được gia cố tối đa tại các nút giao chịu lực, chống lún lệch tuyệt đối cho công trình nhiều tầng."
+        ],
+        upgradeTitle:"CẤU HÌNH CAO CẤP",
+        upgrade:"Đây là cấu hình móng - cọc - thép cao nhất trong ba gói, tập trung vào độ bền và sự an tâm sau nhiều năm sử dụng."
+    }
+};
+
+let currentFoundationPackage = "standard";
+
+const foundationParams = new URLSearchParams(window.location.search);
+const packageFromPreview = foundationParams.get("package");
+
+if(packageFromPreview && foundationData[packageFromPreview]){
+    currentFoundationPackage = packageFromPreview;
+}
+
+function changeFoundation(packageName){
+    if(!foundationData[packageName]) return;
+
+    currentFoundationPackage = packageName;
+    const data = foundationData[packageName];
+
+    document.getElementById("packageName").textContent = data.name;
+    document.getElementById("packagePrice").textContent = data.price;
+
+    document.getElementById("packageLabel").innerHTML =
+        "GÓI: <strong>" + data.name + "</strong> • " + data.price;
+
+    document.getElementById("captionTitle").textContent =
+        "MÓNG - CỌC - THÉP – " + data.name;
+
+    document.getElementById("captionText").textContent = data.caption;
+
+    const featureList = document.getElementById("featureList");
+    featureList.innerHTML = "";
+
+    data.features.forEach(function(feature){
+        const li = document.createElement("li");
+        li.textContent = feature;
+        featureList.appendChild(li);
+    });
+
+    document.getElementById("upgradeTitle").textContent = data.upgradeTitle;
+    document.getElementById("upgradeText").textContent = data.upgrade;
+
+    document.querySelectorAll(".package-button").forEach(function(button){
+        button.classList.remove("active");
+        if(button.dataset.package === packageName){
+            button.classList.add("active");
+        }
+    });
+
+    window.history.replaceState({},"","foundation.html?package=" + packageName);
+
+    loadFoundationImage(data.image,data.name);
+}
+
+function loadFoundationImage(imagePath,packageName){
+    const image = document.getElementById("foundationImage");
+    const placeholder = document.getElementById("placeholder");
+
+    image.style.opacity = "0";
+
+    const testImage = new Image();
+
+    testImage.onload = function(){
+        image.src = imagePath;
+        image.style.display = "block";
+        placeholder.style.display = "none";
+
+        setTimeout(function(){
+            image.style.opacity = "1";
+        },50);
+    };
+
+    testImage.onerror = function(){
+        image.style.display = "none";
+        placeholder.style.display = "flex";
+
+        document.getElementById("placeholderTitle").textContent =
+            "MÓNG - CỌC - THÉP – " + packageName;
+    };
+
+    testImage.src = imagePath;
+}
+
+function goBackToPreview(){
+    window.location.href =
+        "preview.html?package=" +
+        currentFoundationPackage +
+        "&category=structure";
+}
+
+function goHome(){
+    window.location.href = "index.html";
+}
+
+document.addEventListener("DOMContentLoaded",function(){
+    changeFoundation(currentFoundationPackage);
+});
+</script>
+<script src="social-footer.js"></script>
+<script src="ketcau-menu.js"></script>
+<script src="lgp-category-menu.js"></script>
+</body>
+</html>

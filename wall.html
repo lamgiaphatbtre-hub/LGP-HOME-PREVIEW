@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tường xây | LGP HOME PREVIEW</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f3f3;
+            color: #222;
+        }
+
+        /* HEADER */
+
+        .header {
+            min-height: 82px;
+            padding: 10px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.97);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .logo {
+            width: 72px;
+        }
+
+        .company {
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        .system-name {
+            margin-top: 4px;
+            font-size: 11px;
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+        .header-location {
+            padding: 11px 19px;
+            background: #222;
+            color: white;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .header-location strong {
+            color: #e0b75f;
+        }
+
+        /* MAIN */
+
+        .main {
+            max-width: 1400px;
+            margin: auto;
+            padding: 28px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .intro h1 {
+            margin: 0;
+            font-size: 38px;
+            font-weight: 900;
+        }
+
+        .gold-line {
+            width: 75px;
+            height: 4px;
+            margin: 15px auto;
+            background: #b98a32;
+            border-radius: 20px;
+        }
+
+        .intro p {
+            max-width: 850px;
+            margin: auto;
+            color: #666;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        /* VIEWER */
+
+        .viewer {
+            display: grid;
+            grid-template-columns: minmax(0,1.7fr) minmax(330px,0.8fr);
+            gap: 20px;
+        }
+
+        .image-panel {
+            position: relative;
+            min-height: 560px;
+            overflow: hidden;
+            background: #ddd;
+            border-radius: 24px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.14);
+        }
+
+        .wall-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+
+        /* PLACEHOLDER */
+
+        .placeholder {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 35px;
+            text-align: center;
+            background: linear-gradient(135deg,#ececec,#d7d7d7);
+        }
+
+        .placeholder-icon {
+            font-size: 60px;
+        }
+
+        .placeholder h3 {
+            margin: 15px 0 7px;
+        }
+
+        .placeholder p {
+            margin: 0;
+            color: #666;
+        }
+
+        /* PACKAGE LABEL */
+
+        .package-label {
+            position: absolute;
+            z-index: 5;
+            top: 20px;
+            left: 20px;
+            padding: 12px 20px;
+            background: rgba(20,20,20,0.88);
+            color: white;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .package-label strong {
+            color: #e0b75f;
+        }
+
+        /* CAPTION */
+
+        .image-caption {
+            position: absolute;
+            z-index: 5;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.93);
+            border-radius: 17px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.16);
+        }
+
+        .image-caption strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #a77822;
+            font-size: 17px;
+        }
+
+        .image-caption span {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* INFO */
+
+        .info-panel {
+            padding: 26px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .small-title {
+            color: #999;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+        }
+
+        .info-panel h2 {
+            margin: 8px 0 0;
+            font-size: 27px;
+            font-weight: 900;
+        }
+
+        .price {
+            margin-top: 8px;
+            color: #a77822;
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .divider {
+            height: 1px;
+            margin: 20px 0;
+            background: #e8e8e8;
+        }
+
+        .info-heading {
+            margin-bottom: 12px;
+            font-size: 15px;
+            font-weight: 900;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .feature-list li {
+            position: relative;
+            margin-bottom: 12px;
+            padding-left: 28px;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 19px;
+            height: 19px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #b98a32;
+            color: white;
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        /* TECH BOX */
+
+        .tech-box {
+            margin-top: auto;
+            padding: 17px;
+            background: #f5f1e8;
+            border: 1px solid #e8d7b2;
+            border-radius: 15px;
+        }
+
+        .tech-box strong {
+            display: block;
+            margin-bottom: 7px;
+            color: #8c641d;
+            font-size: 14px;
+        }
+
+        .tech-box p {
+            margin: 0;
+            color: #555;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        /* SWITCH */
+
+        .switch-area {
+            margin-top: 22px;
+            padding: 23px;
+            background: #222;
+            border-radius: 22px;
+        }
+
+        .switch-title {
+            margin-bottom: 15px;
+            color: white;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .package-switcher {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 15px;
+        }
+
+        .package-button {
+            padding: 18px 12px;
+            border: 2px solid rgba(255,255,255,0.18);
+            border-radius: 15px;
+            background: rgba(255,255,255,0.08);
+            color: white;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .package-button:hover {
+            transform: translateY(-3px);
+            border-color: #b98a32;
+        }
+
+        .package-button.active {
+            background: #b98a32;
+            border-color: #b98a32;
+        }
+
+        .package-button strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 17px;
+        }
+
+        .package-button span {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        /* NAV */
+
+        .navigation {
+            margin-top: 23px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-button {
+            padding: 13px 25px;
+            border: none;
+            border-radius: 30px;
+            background: white;
+            color: #333;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: 0.2s;
+        }
+
+        .nav-button:hover {
+            color: #a77822;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding: 20px;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+        }
+
+        @media (max-width:1000px) {
+            .viewer {
+                grid-template-columns: 1fr;
+            }
+
+            .image-panel {
+                min-height: 500px;
+            }
+        }
+
+        @media (max-width:650px) {
+            .header {
+                flex-direction: column;
+                gap: 10px;
+                padding: 12px 15px;
+            }
+
+            .logo {
+                width: 60px;
+            }
+
+            .company {
+                font-size: 15px;
+            }
+
+            .main {
+                padding: 18px 14px;
+            }
+
+            .intro h1 {
+                font-size: 27px;
+            }
+
+            .intro p {
+                font-size: 15px;
+            }
+
+            .image-panel {
+                min-height: 480px;
+            }
+
+            .package-switcher {
+                grid-template-columns: 1fr;
+            }
+
+            .info-panel {
+                padding: 21px;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="lgp-dark-theme.css">
+    <link rel="stylesheet" href="lgp-responsive.css">
+
+</head>
+
+<body>
+
+
+<header class="header">
+
+    <div class="brand">
+
+        <img
+            src="images/logo-lgp.png"
+            class="logo"
+            alt="Logo Lâm Gia Phát"
+        >
+
+        <div>
+            <div class="company">
+                LÂM GIA PHÁT
+            </div>
+
+            <div class="system-name">
+                LGP HOME PREVIEW
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="header-location">
+        KẾT CẤU
+        &nbsp;→&nbsp;
+        <strong>TƯỜNG XÂY</strong>
+    </div>
+
+</header>
+
+
+<main class="main">
+
+
+    <section class="intro">
+
+        <h1>
+            KHÁM PHÁ CẤU TẠO TƯỜNG
+        </h1>
+
+        <div class="gold-line"></div>
+
+
+    </section>
+
+
+    <section class="viewer">
+
+
+        <div class="image-panel">
+
+            <img
+                id="wallImage"
+                class="wall-image"
+                src=""
+                alt="Cấu tạo tường xây Lâm Gia Phát"
+            >
+
+
+            <div
+                class="placeholder"
+                id="placeholder"
+            >
+
+                <div class="placeholder-icon">
+                    🧱
+                </div>
+
+                <h3 id="placeholderTitle">
+                    TƯỜNG XÂY
+                </h3>
+
+                <p>
+                    Chưa tìm thấy ảnh kỹ thuật của gói này.
+                </p>
+
+            </div>
+
+
+            <div
+                class="package-label"
+                id="packageLabel"
+            ></div>
+
+
+            <div class="image-caption">
+
+                <strong id="captionTitle"></strong>
+
+                <span id="captionText"></span>
+
+            </div>
+
+        </div>
+
+
+        <aside class="info-panel">
+
+            <div class="small-title">
+                CẤU HÌNH ĐANG XEM
+            </div>
+
+            <h2 id="packageName"></h2>
+
+            <div
+                class="price"
+                id="packagePrice"
+            ></div>
+
+
+            <div class="divider"></div>
+
+
+            <div class="info-heading">
+                CẤU TẠO TƯỜNG
+            </div>
+
+
+            <ul
+                class="feature-list"
+                id="featureList"
+            ></ul>
+
+
+            <div class="divider"></div>
+
+
+            <div class="tech-box">
+
+                <strong id="techTitle"></strong>
+
+                <p id="techText"></p>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+
+    <section class="switch-area">
+
+        <div class="switch-title">
+            CHUYỂN GÓI ĐỂ SO SÁNH CẤU TẠO
+        </div>
+
+
+        <div class="package-switcher">
+
+            <button
+                class="package-button"
+                data-package="standard"
+                onclick="changeWall('standard')"
+            >
+                <strong>TIÊU CHUẨN</strong>
+                <span>8 TRIỆU/M²</span>
+            </button>
+
+
+            <button
+                class="package-button"
+                data-package="plus"
+                onclick="changeWall('plus')"
+            >
+                <strong>TRUNG CẤP</strong>
+                <span>9,5 TRIỆU/M²</span>
+            </button>
+
+
+            <button
+                class="package-button"
+                data-package="premium"
+                onclick="changeWall('premium')"
+            >
+                <strong>CAO CẤP</strong>
+                <span>11,5 TRIỆU/M²</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <div class="navigation">
+
+        <button
+            class="nav-button"
+            onclick="goBackToPreview()"
+        >
+            ← QUAY LẠI KẾT CẤU
+        </button>
+
+
+        <button
+            class="nav-button"
+            onclick="goHome()"
+        >
+            ⌂ TRANG CHỌN GÓI
+        </button>
+
+    </div>
+
+
+    <footer class="footer">
+        © 2026 Lâm Gia Phát • LGP HOME PREVIEW
+    </footer>
+
+
+</main>
+
+
+<script>
+
+
+/* ==========================================
+   DỮ LIỆU TƯỜNG XÂY
+========================================== */
+
+const wallData = {
+
+
+    standard: {
+
+        name:
+            "TIÊU CHUẨN",
+
+        price:
+            "8 TRIỆU/M²",
+
+        image:
+            "images/wall/wall-standard.jpg",
+
+        caption:
+            "Cấu tạo tường theo tiêu chuẩn kỹ thuật của gói Tiêu chuẩn.",
+
+        features: [
+            "Thi công tường theo đúng tiêu chuẩn kỹ thuật.",
+            "Xây tường 100 cho tất cả các vị trí ,nội thất và ngoại thất.",
+            "Tối ưu theo mức đầu tư của gói Tiêu chuẩn."
+        ],
+
+        techTitle:
+            "ĐIỂM CẦN QUAN SÁT",
+
+        tech:
+            "Hãy quan sát trực tiếp cấu tạo, chiều dày và cách tổ chức các lớp tường trên hình mô phỏng."
+    },
+
+
+    plus: {
+
+        name:
+            "TRUNG CẤP",
+
+        price:
+            "9,5 TRIỆU/M²",
+
+        image:
+            "images/wall/wall-plus.jpg",
+
+        caption:
+            "Giải pháp tường được nâng cấp theo cấu hình kỹ thuật của gói Trung cấp.",
+
+        features: [
+            "Thi công tường theo đúng tiêu chuẩn kỹ thuật.",
+            "Xây tường 200, bao gồm tường bao và tường nội thất - giúp cách nhiệt, chống ồn , chống thấm từ bên ngoài  rút vào.",         
+            "Chân nền xây 5 lớp gạch thẻ, chống hút ẩm từ cát nền làm bong tróc  chân tường.",
+            "Xây 5 lớp gạch ống sẽ  có 1 lớp gạch thẻ đặc xây ngang để làm chắc tường và chống thấm từ ngoài thấm vào theo  lổ gạch xoay ngang."
+        ],
+
+        techTitle:
+            "KHÁC BIỆT NẰM BÊN TRONG",
+
+        tech:
+            "Không chỉ nhìn bề mặt sau hoàn thiện, LGP HOME PREVIEW giúp khách hàng xem phần cấu tạo trước khi lựa chọn gói."
+    },
+
+
+    premium: {
+
+        name:
+            "CAO CẤP",
+
+        price:
+            "11,5 TRIỆU/M²",
+
+        image:
+            "images/wall/wall-premium.jpg",
+
+        caption:
+            "Cấu tạo tường theo cấu hình cao nhất trong ba gói đang so sánh.",
+
+        features: [
+            "Thi công tường theo đúng tiêu chuẩn kỹ thuật.",
+            "Xây tường 200, bao gồm tường bao và tường nội thất - giúp cách nhiệt, chống ồn , chống thấm từ bên ngoài  rút vào.",
+            "Chân nền xây 5 lớp gạch thẻ, chống hút ẩm từ cát nền làm bong tróc  chân tường.",
+            "Một số vị trí nội thất  xây tường  100  theo thiết kế.",
+            "Xây 5 lớp gạch ống sẽ  có 1 lớp gạch thẻ đặc xây ngang để làm chắc tường và chống thấm từ ngoài thấm vào theo  lổ gạch xoay ngang ."
+        ],
+
+        techTitle:
+            "CẤU HÌNH CAO CẤP",
+
+        tech:
+            "Hình ảnh giúp khách hàng nhìn thấy phần kỹ thuật trước khi các lớp hoàn thiện che phủ."
+    }
+
+};
+
+
+/* ==========================================
+   GÓI HIỆN TẠI
+========================================== */
+
+let currentWallPackage =
+    "standard";
+
+
+/* ==========================================
+   NHẬN GÓI TỪ PREVIEW
+========================================== */
+
+const wallParams =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const packageFromPreview =
+    wallParams.get("package");
+
+
+if (
+    packageFromPreview &&
+    wallData[packageFromPreview]
+) {
+
+    currentWallPackage =
+        packageFromPreview;
+
+}
+
+
+/* ==========================================
+   ĐỔI GÓI
+========================================== */
+
+function changeWall(packageName) {
+
+
+    if (!wallData[packageName]) {
+        return;
+    }
+
+
+    currentWallPackage =
+        packageName;
+
+
+    const data =
+        wallData[packageName];
+
+
+    document.getElementById(
+        "packageName"
+    ).textContent =
+        data.name;
+
+
+    document.getElementById(
+        "packagePrice"
+    ).textContent =
+        data.price;
+
+
+    document.getElementById(
+        "packageLabel"
+    ).innerHTML =
+
+        "GÓI: <strong>" +
+        data.name +
+        "</strong> • " +
+        data.price;
+
+
+    document.getElementById(
+        "captionTitle"
+    ).textContent =
+
+        "TƯỜNG XÂY – " +
+        data.name;
+
+
+    document.getElementById(
+        "captionText"
+    ).textContent =
+        data.caption;
+
+
+    /* FEATURE LIST */
+
+    const featureList =
+        document.getElementById(
+            "featureList"
+        );
+
+
+    featureList.innerHTML =
+        "";
+
+
+    data.features.forEach(
+
+        function(feature) {
+
+
+            const li =
+                document.createElement(
+                    "li"
+                );
+
+
+            li.textContent =
+                feature;
+
+
+            featureList.appendChild(
+                li
+            );
+
+        }
+
+    );
+
+
+    /* TECH */
+
+    document.getElementById(
+        "techTitle"
+    ).textContent =
+        data.techTitle;
+
+
+    document.getElementById(
+        "techText"
+    ).textContent =
+        data.tech;
+
+
+    /* ACTIVE BUTTON */
+
+    document
+        .querySelectorAll(
+            ".package-button"
+        )
+        .forEach(
+
+            function(button) {
+
+
+                button.classList.remove(
+                    "active"
+                );
+
+
+                if (
+                    button.dataset.package ===
+                    packageName
+                ) {
+
+                    button.classList.add(
+                        "active"
+                    );
+
+                }
+
+            }
+
+        );
+
+
+    /* URL */
+
+    window.history.replaceState(
+
+        {},
+
+        "",
+
+        "wall.html?package=" +
+        packageName
+
+    );
+
+
+    /* IMAGE */
+
+    loadWallImage(
+        data.image,
+        data.name
+    );
+
+}
+
+
+/* ==========================================
+   LOAD IMAGE
+========================================== */
+
+function loadWallImage(
+    imagePath,
+    packageName
+) {
+
+
+    const image =
+        document.getElementById(
+            "wallImage"
+        );
+
+
+    const placeholder =
+        document.getElementById(
+            "placeholder"
+        );
+
+
+    image.style.opacity =
+        "0";
+
+
+    const testImage =
+        new Image();
+
+
+    testImage.onload =
+        function() {
+
+
+            image.src =
+                imagePath;
+
+
+            image.style.display =
+                "block";
+
+
+            placeholder.style.display =
+                "none";
+
+
+            setTimeout(
+
+                function() {
+
+                    image.style.opacity =
+                        "1";
+
+                },
+
+                50
+
+            );
+
+        };
+
+
+    testImage.onerror =
+        function() {
+
+
+            image.style.display =
+                "none";
+
+
+            placeholder.style.display =
+                "flex";
+
+
+            document.getElementById(
+                "placeholderTitle"
+            ).textContent =
+
+                "TƯỜNG XÂY – " +
+                packageName;
+
+        };
+
+
+    testImage.src =
+        imagePath;
+
+}
+
+
+/* ==========================================
+   QUAY LẠI PREVIEW
+========================================== */
+
+function goBackToPreview() {
+
+
+    window.location.href =
+
+        "preview.html?package=" +
+
+        currentWallPackage;
+
+}
+
+
+/* ==========================================
+   TRANG CHỦ
+========================================== */
+
+function goHome() {
+
+
+    window.location.href =
+        "index.html";
+
+}
+
+
+/* ==========================================
+   KHỞI ĐỘNG
+========================================== */
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    function() {
+
+
+        changeWall(
+            currentWallPackage
+        );
+
+
+    }
+
+);
+
+
+</script>
+<script src="social-footer.js"></script>
+<script src="ketcau-menu.js"></script>
+<script src="lgp-category-menu.js"></script>
+</body>
+
+</html>

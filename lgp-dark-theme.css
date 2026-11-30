@@ -1,0 +1,261 @@
+
+/* ==========================================
+   LÂM GIA PHÁT - DARK LUXURY THEME
+   Đồng bộ giao diện với preview.html
+   Font: Times New Roman
+========================================== */
+
+:root {
+    --lgp-bg: #0b1119;
+    --lgp-panel: #111820;
+    --lgp-panel-light: #19212b;
+    --lgp-gold: #d6aa60;
+    --lgp-gold-light: #f0d098;
+    --lgp-white: #ffffff;
+    --lgp-muted: #b9c1cc;
+    --lgp-border: rgba(255,255,255,.13);
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: "Times New Roman", Times, serif !important;
+    color: var(--lgp-white) !important;
+
+    background:
+        linear-gradient(
+            rgba(7,13,21,.92),
+            rgba(7,13,21,.94)
+        ),
+        url("images/background-home.png")
+        center / cover fixed no-repeat !important;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: "Times New Roman", Times, serif !important;
+}
+
+/* HEADER */
+
+.header {
+    background: rgba(9,15,23,.96) !important;
+    border-bottom: 1px solid var(--lgp-border);
+    box-shadow: 0 5px 25px rgba(0,0,0,.35) !important;
+}
+
+.company {
+    color: var(--lgp-white) !important;
+}
+
+.system-name {
+    color: var(--lgp-gold-light) !important;
+}
+
+.header-location {
+    background: rgba(25,33,43,.96) !important;
+    border: 1px solid rgba(214,170,96,.45);
+    color: var(--lgp-white) !important;
+}
+
+.header-location strong {
+    color: var(--lgp-gold-light) !important;
+}
+
+/* TIÊU ĐỀ */
+
+.intro h1 {
+    color: var(--lgp-white) !important;
+}
+
+.intro p {
+    color: var(--lgp-muted) !important;
+}
+
+.gold-line {
+    background: var(--lgp-gold) !important;
+}
+
+/* KHUNG ẢNH */
+
+.image-panel {
+    background: #17212d !important;
+    border: 1px solid var(--lgp-border);
+    box-shadow: 0 20px 55px rgba(0,0,0,.38) !important;
+}
+
+.package-label {
+    background: rgba(9,16,25,.91) !important;
+    border: 1px solid rgba(214,170,96,.35);
+}
+
+.package-label strong {
+    color: var(--lgp-gold-light) !important;
+}
+
+/* CHÚ THÍCH TRÊN ẢNH */
+
+.image-caption {
+    background: rgba(12,20,30,.91) !important;
+    border: 1px solid rgba(214,170,96,.24);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.image-caption strong {
+    color: var(--lgp-gold-light) !important;
+}
+
+.image-caption span {
+    color: #d2d9e2 !important;
+}
+
+/* THÔNG BÁO KHI THIẾU ẢNH */
+
+.placeholder {
+    background:
+        linear-gradient(
+            135deg,
+            #172433,
+            #0d1723
+        ) !important;
+}
+
+.placeholder h3 {
+    color: var(--lgp-white) !important;
+}
+
+.placeholder p {
+    color: var(--lgp-muted) !important;
+}
+
+/* BẢNG THÔNG TIN BÊN PHẢI */
+
+.info-panel {
+    background: rgba(12,18,26,.96) !important;
+    border: 1px solid var(--lgp-border);
+    box-shadow: 0 20px 55px rgba(0,0,0,.32) !important;
+}
+
+.small-title {
+    color: #aeb8c4 !important;
+}
+
+.info-panel h2 {
+    color: var(--lgp-white) !important;
+}
+
+.price {
+    color: var(--lgp-gold-light) !important;
+}
+
+.divider {
+    background: rgba(255,255,255,.12) !important;
+}
+
+.info-heading {
+    color: var(--lgp-white) !important;
+}
+
+.feature-list li {
+    color: #c9d1dc !important;
+}
+
+.feature-list li::before {
+    background: #ad843a !important;
+    color: #ffffff !important;
+}
+
+/* KHUNG NÂNG CẤP */
+
+.upgrade-box {
+    background: rgba(214,170,96,.09) !important;
+    border: 1px solid rgba(214,170,96,.40) !important;
+}
+
+.upgrade-box strong {
+    color: var(--lgp-gold-light) !important;
+}
+
+.upgrade-box p {
+    color: #cbd3dc !important;
+}
+
+/* KHUNG CHUYỂN 3 GÓI */
+
+.switch-area {
+    background: rgba(11,17,25,.96) !important;
+    border: 1px solid var(--lgp-border);
+    box-shadow: 0 12px 35px rgba(0,0,0,.20);
+}
+
+.switch-title {
+    color: var(--lgp-white) !important;
+}
+
+.package-button {
+    background: rgba(255,255,255,.045) !important;
+    border: 1px solid rgba(255,255,255,.20) !important;
+    color: var(--lgp-white) !important;
+}
+
+.package-button:hover {
+    border-color: var(--lgp-gold) !important;
+    background: rgba(214,170,96,.12) !important;
+}
+
+.package-button.active {
+    background: rgba(151,108,42,.28) !important;
+    border: 1px solid var(--lgp-gold) !important;
+    box-shadow: inset 0 0 20px rgba(214,170,96,.07);
+}
+
+.package-button.active strong {
+    color: var(--lgp-gold-light) !important;
+}
+
+/* NÚT ĐIỀU HƯỚNG */
+
+.nav-button {
+    background: rgba(22,32,44,.96) !important;
+    border: 1px solid rgba(214,170,96,.42) !important;
+    color: var(--lgp-white) !important;
+}
+
+.nav-button:hover {
+    background: rgba(214,170,96,.18) !important;
+    color: var(--lgp-gold-light) !important;
+    border-color: var(--lgp-gold) !important;
+}
+
+/* FOOTER */
+
+.footer {
+    color: #a0aab7 !important;
+}
+
+/* TƯƠNG THÍCH ĐIỆN THOẠI */
+
+@media(max-width:650px) {
+    body {
+        background-attachment: scroll !important;
+    }
+
+    .header {
+        background: #0c141e !important;
+    }
+
+    .info-panel {
+        background: #111a25 !important;
+    }
+
+    .image-caption {
+        background: rgba(12,20,30,.94) !important;
+    }
+}
