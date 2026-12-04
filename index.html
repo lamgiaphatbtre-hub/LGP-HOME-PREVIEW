@@ -9,7 +9,9 @@
 
 <style>
 
-/* 01. THIẾT LẬP CHUNG */
+/* ==========================================
+   01. THIẾT LẬP CHUNG
+========================================== */
 
 :root {
     --navy: #081320;
@@ -37,7 +39,7 @@ body {
     font-family: "Times New Roman", Times, serif;
 }
 
-button, a {
+button, a, select {
     font-family: inherit;
 }
 
@@ -46,7 +48,8 @@ button {
 }
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+select:focus-visible {
     outline: 2px solid var(--gold-light);
     outline-offset: 3px;
 }
@@ -55,7 +58,9 @@ a {
     text-decoration: none;
 }
 
-/* 02. NỀN WEBSITE */
+/* ==========================================
+   02. NỀN WEBSITE
+========================================== */
 
 .page {
     min-height: 100vh;
@@ -70,7 +75,9 @@ a {
         center / cover no-repeat fixed;
 }
 
-/* 03. HEADER */
+/* ==========================================
+   03. HEADER
+========================================== */
 
 .header {
     max-width: 1560px;
@@ -114,7 +121,9 @@ a {
     color: #e4d4b6;
 }
 
-/* 04. BỐ CỤC HAI CỘT */
+/* ==========================================
+   04. BỐ CỤC HAI CỘT
+========================================== */
 
 .main {
     max-width: 1560px;
@@ -128,7 +137,9 @@ a {
     align-items: center;
 }
 
-/* 05. CỘT TRÁI */
+/* ==========================================
+   05. CỘT TRÁI
+========================================== */
 
 .intro h1 {
     margin: 0;
@@ -155,7 +166,74 @@ a {
     letter-spacing: 2px;
 }
 
-/* 06. GÓI XÂY DỰNG */
+/* ==========================================
+   06. CHỌN LOẠI MÁI NHÀ
+========================================== */
+
+.roof-selector {
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.roof-selector label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.roof-select-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.roof-select-wrap::after {
+    content: "▼";
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);
+    color: var(--gold-light);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.roof-select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 42px 14px 18px;
+    background: linear-gradient(
+        110deg,
+        #263142,
+        #101c2b
+    );
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    color: var(--gold-light);
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.roof-select:hover {
+    border-color: var(--gold-light);
+    box-shadow: 0 0 15px rgba(214,170,96,.15);
+}
+
+.roof-select option {
+    background: #142437;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+/* ==========================================
+   07. GÓI XÂY DỰNG
+========================================== */
 
 .packages {
     display: grid;
@@ -204,7 +282,9 @@ a {
     white-space: nowrap;
 }
 
-/* 07. CỘT PHẢI */
+/* ==========================================
+   08. CỘT PHẢI
+========================================== */
 
 .gallery {
     min-width: 0;
@@ -217,7 +297,9 @@ a {
     letter-spacing: .6px;
 }
 
-/* 08. KHUNG ẢNH */
+/* ==========================================
+   09. KHUNG ẢNH
+========================================== */
 
 .slider {
     position: relative;
@@ -230,7 +312,9 @@ a {
     box-shadow: 0 28px 75px rgba(0,0,0,.55);
 }
 
-/* 09. ẢNH TRƯỢT */
+/* ==========================================
+   10. ẢNH TRƯỢT
+========================================== */
 
 .slider-track {
     display: flex;
@@ -275,7 +359,9 @@ a {
     );
 }
 
-/* 10. NÚT ẨN / HIỆN MENU */
+/* ==========================================
+   11. NÚT ẨN / HIỆN MENU
+========================================== */
 
 .menu-toggle {
     position: absolute;
@@ -311,7 +397,9 @@ a {
     flex-shrink: 0;
 }
 
-/* 11. MENU NỔI TRÊN ẢNH */
+/* ==========================================
+   12. MENU NỔI TRÊN ẢNH
+========================================== */
 
 .floating-menu {
     position: absolute;
@@ -364,7 +452,9 @@ a {
     letter-spacing: 2px;
 }
 
-/* 12. SÁU Ô MENU */
+/* ==========================================
+   13. SÁU Ô MENU
+========================================== */
 
 .menu-grid {
     display: grid;
@@ -415,7 +505,9 @@ a {
     flex-shrink: 0;
 }
 
-/* 13. CAM KẾT */
+/* ==========================================
+   14. CAM KẾT
+========================================== */
 
 .warranty {
     display: block;
@@ -437,7 +529,9 @@ a {
     background: rgba(106,77,35,.45);
 }
 
-/* 14. TABLET */
+/* ==========================================
+   15. TABLET
+========================================== */
 
 @media(max-width:1100px) {
 
@@ -464,7 +558,9 @@ a {
 
 }
 
-/* 15. ĐIỆN THOẠI */
+/* ==========================================
+   16. ĐIỆN THOẠI
+========================================== */
 
 @media(max-width:650px) {
 
@@ -497,6 +593,15 @@ a {
 
     .intro p {
         font-size: 15px;
+    }
+
+    .roof-selector {
+        margin-bottom: 12px;
+    }
+
+    .roof-select {
+        min-height: 50px;
+        font-size: 16px;
     }
 
     .packages {
@@ -605,7 +710,9 @@ a {
 
 <div class="page">
 
-<!-- HEADER -->
+<!-- ==========================================
+     HEADER
+========================================== -->
 
 <header class="header">
 
@@ -636,7 +743,9 @@ a {
 
 </header>
 
-<!-- NỘI DUNG CHÍNH -->
+<!-- ==========================================
+     NỘI DUNG CHÍNH
+========================================== -->
 
 <main class="main">
 
@@ -666,9 +775,42 @@ a {
             LỰA CHỌN GÓI XÂY DỰNG
         </div>
 
+        <!-- CHỌN LOẠI MÁI NHÀ -->
+
+        <div class="roof-selector">
+
+
+
+            <div class="roof-select-wrap">
+
+                <select
+                    id="roofType"
+                    class="roof-select"
+                    onchange="selectRoof(this.value)"
+                >
+
+                    <option value="flat">
+                        NHÀ MÁI BẰNG
+                    </option>
+
+                    <option value="thai">
+                        NHÀ MÁI THÁI
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- BA GÓI XÂY DỰNG -->
+
         <div class="packages">
 
+            <!-- GÓI TIÊU CHUẨN -->
+
             <button
+                type="button"
                 class="package"
                 data-package="standard"
                 onclick="selectPackage('standard')"
@@ -679,12 +821,15 @@ a {
                 </span>
 
                 <span class="package-price">
-                    8 TRIỆU/M²
+                    8,5 TRIỆU/M²
                 </span>
 
             </button>
 
+            <!-- GÓI TRUNG CẤP -->
+
             <button
+                type="button"
                 class="package"
                 data-package="plus"
                 onclick="selectPackage('plus')"
@@ -695,12 +840,15 @@ a {
                 </span>
 
                 <span class="package-price">
-                    9,5 TRIỆU/M²
+                    10 TRIỆU/M²
                 </span>
 
             </button>
 
+            <!-- GÓI CAO CẤP -->
+
             <button
+                type="button"
                 class="package"
                 data-package="premium"
                 onclick="selectPackage('premium')"
@@ -711,7 +859,7 @@ a {
                 </span>
 
                 <span class="package-price">
-                    11,5 TRIỆU/M²
+                    12 TRIỆU/M²
                 </span>
 
             </button>
@@ -720,7 +868,9 @@ a {
 
     </section>
 
-    <!-- CỘT PHẢI -->
+    <!-- ======================================
+         CỘT PHẢI
+    ======================================= -->
 
     <section class="gallery">
 
@@ -1014,7 +1164,59 @@ a {
 <script>
 
 /* ==========================================
-   01. QUẢN LÝ GÓI XÂY DỰNG
+   01. BẢNG ĐƠN GIÁ XÂY DỰNG
+========================================== */
+
+const roofPrices = {
+
+    /* NHÀ MÁI BẰNG */
+
+    flat: {
+        standard: "8,5",
+        plus: "10",
+        premium: "12"
+    },
+
+    /* NHÀ MÁI THÁI */
+
+    thai: {
+        standard: "9,5",
+        plus: "11",
+        premium: "13"
+    }
+
+};
+
+/* ==========================================
+   02. QUẢN LÝ LOẠI MÁI NHÀ
+========================================== */
+
+const validRoofs = [
+    "flat",
+    "thai"
+];
+
+let currentRoof = "flat";
+
+try {
+
+    const savedRoof =
+        localStorage.getItem("lgpRoof");
+
+    if (validRoofs.includes(savedRoof)) {
+
+        currentRoof = savedRoof;
+
+    }
+
+} catch (error) {
+
+    currentRoof = "flat";
+
+}
+
+/* ==========================================
+   03. QUẢN LÝ GÓI XÂY DỰNG
 ========================================== */
 
 const validPackages = [
@@ -1037,19 +1239,54 @@ try {
 }
 
 if (!validPackages.includes(currentPackage)) {
+
     currentPackage = "plus";
+
 }
 
-/* CẬP NHẬT GIAO DIỆN GÓI */
+/* ==========================================
+   04. CẬP NHẬT GIAO DIỆN VÀ ĐƠN GIÁ
+========================================== */
 
 function updatePackages() {
 
-    document.querySelectorAll(".package").forEach(button => {
+    const roofSelect =
+        document.getElementById("roofType");
+
+    if (roofSelect) {
+
+        roofSelect.value = currentRoof;
+
+    }
+
+    document.querySelectorAll(
+        ".package[data-package]"
+    ).forEach(button => {
+
+        const packageType =
+            button.dataset.package;
 
         const active =
-            button.dataset.package === currentPackage;
+            packageType === currentPackage;
 
-        button.classList.toggle("active", active);
+        const priceElement =
+            button.querySelector(".package-price");
+
+        if (
+            priceElement &&
+            validPackages.includes(packageType)
+        ) {
+
+            priceElement.textContent =
+                roofPrices[currentRoof][packageType]
+                + " TRIỆU/M²";
+
+        }
+
+        button.classList.toggle(
+            "active",
+            active
+        );
 
         button.setAttribute(
             "aria-pressed",
@@ -1060,12 +1297,49 @@ function updatePackages() {
 
 }
 
-/* CHỌN GÓI */
+/* ==========================================
+   05. CHỌN LOẠI MÁI
+========================================== */
+
+function selectRoof(value) {
+
+    if (!validRoofs.includes(value)) {
+
+        return;
+
+    }
+
+    currentRoof = value;
+
+    try {
+
+        localStorage.setItem(
+            "lgpRoof",
+            value
+        );
+
+    } catch (error) {
+
+        // Không ảnh hưởng thao tác chọn mái.
+
+    }
+
+    updatePackages();
+
+    updateMenuLinks();
+
+}
+
+/* ==========================================
+   06. CHỌN GÓI XÂY DỰNG
+========================================== */
 
 function selectPackage(value) {
 
     if (!validPackages.includes(value)) {
+
         return;
+
     }
 
     currentPackage = value;
@@ -1084,12 +1358,13 @@ function selectPackage(value) {
     }
 
     updatePackages();
+
     updateMenuLinks();
 
 }
 
 /* ==========================================
-   02. CẬP NHẬT LIÊN KẾT MENU
+   07. CẬP NHẬT LIÊN KẾT MENU
 ========================================== */
 
 function updateMenuLinks() {
@@ -1098,7 +1373,8 @@ function updateMenuLinks() {
         ".menu-item[data-category]"
     ).forEach(link => {
 
-        const category = link.dataset.category;
+        const category =
+            link.dataset.category;
 
         const url = new URL(
             "preview.html",
@@ -1115,11 +1391,32 @@ function updateMenuLinks() {
             category
         );
 
+        url.searchParams.set(
+            "roof",
+            currentRoof
+        );
+
         link.href = url.toString();
 
     });
 
-    /* KIỂM TRA NÚT BẢO HÀNH TRƯỚC KHI GỌI */
+    /* CẬP NHẬT LIÊN KẾT TÍNH KHÁI TOÁN */
+
+    const calculator = document.querySelector(
+        'a.gallery-action[href^="khaitoan.html"]'
+    );
+
+    if (calculator) {
+
+        calculator.href =
+            "khaitoan.html?roof="
+            + currentRoof
+            + "&package="
+            + currentPackage;
+
+    }
+
+    /* KIỂM TRA NÚT BẢO HÀNH */
 
     const warrantyLink =
         document.getElementById("warrantyLink");
@@ -1141,6 +1438,11 @@ function updateMenuLinks() {
             "warranty"
         );
 
+        warrantyUrl.searchParams.set(
+            "roof",
+            currentRoof
+        );
+
         warrantyLink.href =
             warrantyUrl.toString();
 
@@ -1149,7 +1451,7 @@ function updateMenuLinks() {
 }
 
 /* ==========================================
-   03. NÚT ẨN / HIỆN MENU
+   08. NÚT ẨN / HIỆN MENU
 ========================================== */
 
 const floatingMenu =
@@ -1211,7 +1513,7 @@ function toggleMenu() {
 }
 
 /* ==========================================
-   04. SLIDER TỰ ĐỘNG 5 ẢNH
+   09. SLIDER TỰ ĐỘNG 5 ẢNH
 ========================================== */
 
 const sliderTrack =
@@ -1236,7 +1538,9 @@ let isTransitioning = false;
 function setSlidePosition(animated = true) {
 
     if (!sliderTrack) {
+
         return;
+
     }
 
     sliderTrack.style.transition = animated
@@ -1275,7 +1579,9 @@ function finishTransition() {
 function nextSlide() {
 
     if (!sliderTrack || isTransitioning) {
+
         return;
+
     }
 
     isTransitioning = true;
@@ -1283,8 +1589,6 @@ function nextSlide() {
     currentSlide++;
 
     setSlidePosition(true);
-
-    /* DỰ PHÒNG NẾU TRANSITIONEND KHÔNG CHẠY */
 
     clearTimeout(transitionTimer);
 
@@ -1300,19 +1604,24 @@ function nextSlide() {
 if (sliderTrack) {
 
     sliderTrack.addEventListener(
+
         "transitionend",
+
         function(event) {
 
             if (
                 event.target !== sliderTrack ||
                 event.propertyName !== "transform"
             ) {
+
                 return;
+
             }
 
             finishTransition();
 
         }
+
     );
 
 }
@@ -1322,7 +1631,9 @@ if (sliderTrack) {
 function startAutoSlider() {
 
     if (!sliderTrack) {
+
         return;
+
     }
 
     clearInterval(slideTimer);
@@ -1337,7 +1648,9 @@ function startAutoSlider() {
 /* TẠM DỪNG KHI TAB BỊ ẨN */
 
 document.addEventListener(
+
     "visibilitychange",
+
     function() {
 
         if (document.hidden) {
@@ -1361,10 +1674,11 @@ document.addEventListener(
         }
 
     }
+
 );
 
 /* ==========================================
-   05. KHỞI ĐỘNG WEBSITE
+   10. KHỞI ĐỘNG WEBSITE
 ========================================== */
 
 function initializeWebsite() {
