@@ -624,3 +624,21 @@ body.lgp-cat .footer {
 body.lgp-cat .header-location,
 body.lgp-cat #lgp-category-menu-wrapper,
 body.lgp-cat #lgp-category-menu-dropdown { display: none !important; }
+
+/* ==========================================
+   GỌN MẮT: chỉ giữ tên gói, danh sách vật tư và phần nâng cấp
+   (giá đã hiện trên nút chọn gói phía trên)
+========================================== */
+body.lgp-cat .image-caption,
+body.lgp-cat .info-panel .small-title,
+body.lgp-cat .info-panel .price,
+body.lgp-cat .info-panel .divider,
+body.lgp-cat .info-panel .info-heading { display: none !important; }
+
+body.lgp-cat .info-panel h2#packageName { margin: 0 0 14px !important; font-size: 20px !important; }
+body.lgp-cat .info-panel h2#packageName::before { content: "Gói "; }
+body.lgp-cat .info-panel h2#packageName::after { content: " gồm:"; font-weight: 600; color: var(--lgp-muted); }
+
+body.lgp-cat .upgrade-box { margin-top: 16px !important; padding: 12px 14px !important; }
+body.lgp-cat .upgrade-box strong { font-size: 12px !important; }
+body.lgp-cat .upgrade-box p { font-size: 13.5px !important; line-height: 1.55 !important; }
