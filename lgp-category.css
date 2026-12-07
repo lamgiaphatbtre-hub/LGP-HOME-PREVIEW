@@ -618,3 +618,9 @@ body.lgp-cat .footer {
     .cat-cta-actions, .cat-cta-actions .cat-btn { width: 100%; }
     .cat-cta-actions { display: grid; grid-template-columns: 1fr; }
 }
+
+/* ---------- BỎ NÚT "HẠNG MỤC: ..." TRÊN THANH ĐẦU TRANG ----------
+   (đã có đường dẫn và danh sách hạng mục bên dưới) */
+body.lgp-cat .header-location,
+body.lgp-cat #lgp-category-menu-wrapper,
+body.lgp-cat #lgp-category-menu-dropdown { display: none !important; }
