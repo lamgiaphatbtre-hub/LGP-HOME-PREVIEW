@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#070d16">
-<title>Khái toán chi phí xây nhà trọn gói | Xây nhà trọn gói Bến Tre – Lâm Gia Phát</title>
+<title>Tính chi phí xây nhà trọn gói | Xây nhà trọn gói Bến Tre – Lâm Gia Phát</title>
 <link rel="icon" href="images/logo-lgp.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -387,7 +387,7 @@ button { font: inherit; cursor: pointer; }
         display: block;
         margin-bottom: 4px;
         color: var(--lgp-muted);
-        font-size: 11px;
+        font-size: 12.5px;
         font-weight: 600;
         text-align: center;
     }
@@ -419,7 +419,7 @@ button { font: inherit; cursor: pointer; }
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Lâm Gia Phát">
-<meta property="og:title" content="Khái toán chi phí xây nhà trọn gói | Xây nhà trọn gói Bến Tre – Lâm Gia Phát">
+<meta property="og:title" content="Tính chi phí xây nhà trọn gói | Xây nhà trọn gói Bến Tre – Lâm Gia Phát">
 <meta property="og:description" content="Tính nhanh chi phí xây nhà trọn gói tại Bến Tre: nhập kích thước từng tầng, chọn mái bằng hoặc mái Thái, xem ngay giá 3 gói Kinh tế, Trung cấp, Cao cấp. Miễn phí.">
 <meta property="og:url" content="https://lamgiaphatbtre-hub.github.io/LGP-HOME-PREVIEW/khaitoan.html">
 <meta property="og:image" content="https://lamgiaphatbtre-hub.github.io/LGP-HOME-PREVIEW/images/slider/house-01.jpg">
@@ -449,8 +449,8 @@ button { font: inherit; cursor: pointer; }
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
             Trang chủ
         </a>
-        <h1>Khái toán <em>xây dựng trọn gói</em></h1>
-        <p>Nhập kích thước từng tầng, hệ thống tự tính tổng diện tích và chi phí cho cả 3 gói để bạn so sánh.</p>
+        <h1>Tính chi phí <em>xây nhà</em></h1>
+        <p>Chỉ 3 bước: chọn kiểu nhà, nhập chiều ngang và chiều dài từng tầng. Giá của cả 3 gói hiện ra ngay bên dưới.</p>
     </section>
 
     <div class="layout">
@@ -459,15 +459,15 @@ button { font: inherit; cursor: pointer; }
         <div>
 
             <section class="card">
-                <h2 class="card-title"><b>1</b> Thông tin công trình</h2>
+                <h2 class="card-title"><b>1</b> Nhà của bạn</h2>
 
                 <div class="field">
-                    <label class="label" for="customerName">Tên khách hàng (không bắt buộc)</label>
+                    <label class="label" for="customerName">Tên của bạn (có thể bỏ trống)</label>
                     <input class="input" type="text" id="customerName" placeholder="VD: Anh Minh – Bến Tre" autocomplete="name">
                 </div>
 
                 <div class="field">
-                    <span class="label" id="roofLabel">Kiểu mái nhà</span>
+                    <span class="label" id="roofLabel">Bạn muốn làm mái gì?</span>
                     <div class="chips" role="radiogroup" aria-labelledby="roofLabel" id="roofChips">
                         <button type="button" class="chip" role="radio" data-roof="flat">Nhà mái bằng</button>
                         <button type="button" class="chip" role="radio" data-roof="thai">Nhà mái Thái</button>
@@ -475,7 +475,7 @@ button { font: inherit; cursor: pointer; }
                 </div>
 
                 <div class="field">
-                    <span class="label" id="floorLabel">Quy mô xây dựng</span>
+                    <span class="label" id="floorLabel">Nhà bạn mấy tầng?</span>
                     <div class="chips" role="radiogroup" aria-labelledby="floorLabel" id="floorChips">
                         <button type="button" class="chip" role="radio" data-floors="1">Cấp 4 (1 trệt)</button>
                         <button type="button" class="chip" role="radio" data-floors="2">1 trệt 1 lầu</button>
@@ -487,7 +487,7 @@ button { font: inherit; cursor: pointer; }
             </section>
 
             <section class="card">
-                <h2 class="card-title"><b>2</b> Kích thước từng tầng (mét)</h2>
+                <h2 class="card-title"><b>2</b> Nhập kích thước từng tầng (mét)</h2>
 
                 <div class="dim-head" aria-hidden="true">
                     <span>Tầng</span><span>Ngang</span><span></span><span>Dài</span><span></span><span>Diện tích</span>
@@ -504,7 +504,7 @@ button { font: inherit; cursor: pointer; }
                     <strong id="totalArea">0 m²</strong>
                 </div>
 
-                <p class="hint">Diện tích mỗi tầng = Ngang × Dài. Có thể nhập số lẻ, ví dụ 5,5.</p>
+                <p class="hint"><b>Ngang</b> là bề rộng mặt tiền, <b>Dài</b> là chiều sâu từ trước ra sau. Số lẻ thì gõ dấu phẩy, ví dụ 5,5. Chưa có số chính xác thì nhập gần đúng cũng được.</p>
             </section>
 
         </div>
@@ -512,7 +512,7 @@ button { font: inherit; cursor: pointer; }
         <!-- ================= CỘT KẾT QUẢ ================= -->
         <aside class="results" id="results">
             <section class="card">
-                <h2 class="card-title"><b>3</b> Chi phí dự kiến</h2>
+                <h2 class="card-title"><b>3</b> Chi phí dự kiến – bấm để chọn gói</h2>
 
                 <div class="result-list" role="radiogroup" aria-label="Chọn gói">
                     <button type="button" class="result" role="radio" data-package="standard">
@@ -538,19 +538,19 @@ button { font: inherit; cursor: pointer; }
                 <div class="result-actions">
                     <button type="button" class="btn btn-gold btn-wide" id="sendZalo">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>
-                        Gửi khái toán qua Zalo
+                        Gửi kết quả qua Zalo để được tư vấn
                     </button>
-                    <a class="btn btn-ghost" id="exploreLink" href="preview.html">Xem chi tiết gói</a>
+                    <a class="btn btn-ghost" id="exploreLink" href="preview.html">Xem vật tư của gói</a>
                     <button type="button" class="btn btn-ghost" onclick="window.print()">In / Lưu PDF</button>
                 </div>
 
                 <div class="mini-actions">
-                    <button type="button" class="mini" id="copyBtn">Sao chép</button>
-                    <button type="button" class="mini" id="resetBtn">Nhập lại</button>
+                    <button type="button" class="mini" id="copyBtn">Sao chép kết quả</button>
+                    <button type="button" class="mini" id="resetBtn">Xóa, nhập lại</button>
                 </div>
 
                 <p class="notice">
-                    Giá trị khái toán mang tính tham khảo, tính theo tổng diện tích xây dựng × đơn giá gói.
+                    Số tiền trên chỉ để tham khảo: bằng tổng diện tích các tầng × giá của gói.
                     Giá trị hợp đồng chính thức được xác định sau khi khảo sát, thiết kế và thống nhất phạm vi công việc.
                 </p>
             </section>
@@ -661,14 +661,14 @@ function renderFloors() {
         html += `
         <div class="floor" data-i="${i}">
             <span class="floor-name">${floorNames[i]}</span>
-            <label class="floor-w"><span class="floor-unit">Ngang (m)</span>
+            <label class="floor-w"><span class="floor-unit">Ngang (mét)</span>
                 <input class="input" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next"
-                       data-key="w" value="${escapeAttr(state.dims[i].w)}" placeholder="0"
+                       data-key="w" value="${escapeAttr(state.dims[i].w)}" placeholder="VD: 5"
                        aria-label="Chiều ngang ${floorNames[i]} (mét)"></label>
             <span class="floor-x" aria-hidden="true">×</span>
-            <label class="floor-l"><span class="floor-unit">Dài (m)</span>
+            <label class="floor-l"><span class="floor-unit">Dài (mét)</span>
                 <input class="input" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next"
-                       data-key="l" value="${escapeAttr(state.dims[i].l)}" placeholder="0"
+                       data-key="l" value="${escapeAttr(state.dims[i].l)}" placeholder="VD: 20"
                        aria-label="Chiều dài ${floorNames[i]} (mét)"></label>
             <span class="floor-x floor-eq" aria-hidden="true">=</span>
             <span class="floor-area" data-area>0 m²</span>
@@ -812,7 +812,7 @@ function buildText() {
     const prices = priceData[state.roof];
     const lines = [
         "LÂM GIA PHÁT",
-        "BẢNG KHÁI TOÁN XÂY DỰNG TRỌN GÓI",
+        "CHI PHÍ XÂY NHÀ TRỌN GÓI (THAM KHẢO)",
         "",
         "Khách hàng: " + (state.name.trim() || "Chưa nhập"),
         "Loại mái: " + roofNames[state.roof],
@@ -832,7 +832,7 @@ function buildText() {
     lines.push(
         "",
         "Công thức: Tổng diện tích × Đơn giá.",
-        "Giá trị khái toán tham khảo.",
+        "Số tiền chỉ để tham khảo.",
         "Hotline/Zalo: 0986 681 897",
         "LÂM GIA PHÁT – UY TÍN TẠO NIỀM TIN"
     );
@@ -867,7 +867,7 @@ function needArea() {
 
 document.getElementById("copyBtn").addEventListener("click", async () => {
     if (needArea()) return;
-    toast(await copyText(buildText()) ? "Đã sao chép khái toán" : "Trình duyệt chưa cho phép sao chép");
+    toast(await copyText(buildText()) ? "Đã sao chép kết quả" : "Trình duyệt chưa cho phép sao chép");
 });
 
 document.getElementById("sendZalo").addEventListener("click", async () => {

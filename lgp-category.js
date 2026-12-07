@@ -221,7 +221,7 @@
             '<div class="cat-cta">' +
             '<p><strong>Muốn biết chi phí cho ngôi nhà của bạn?</strong>Tính nhanh theo diện tích và gói đang xem.</p>' +
             '<div class="cat-cta-actions">' +
-            '<a class="cat-btn cat-btn-gold" data-calc>' + SVG.calc + 'Tính khái toán</a>' +
+            '<a class="cat-btn cat-btn-gold" data-calc>' + SVG.calc + 'Tính chi phí</a>' +
             '<a class="cat-btn cat-btn-ghost" href="https://zalo.me/0986681897" target="_blank" rel="noopener noreferrer">' + SVG.chat + 'Hỏi qua Zalo</a>' +
             '</div></div></section>'
         );

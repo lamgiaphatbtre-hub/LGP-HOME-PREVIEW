@@ -596,7 +596,7 @@ body.lgp-cat .footer {
     body.lgp-cat .switch-area { margin-bottom: 12px !important; padding: 5px !important; border-radius: 16px !important; }
     body.lgp-cat .package-button { min-height: 52px !important; padding: 6px 4px !important; }
     body.lgp-cat .package-button strong { font-size: 12px !important; letter-spacing: .03em !important; }
-    body.lgp-cat .package-button span { font-size: 11px !important; }
+    body.lgp-cat .package-button span { font-size: 12.5px !important; }
 
     /* Ảnh tràn sát mép màn hình */
     body.lgp-cat .image-panel {

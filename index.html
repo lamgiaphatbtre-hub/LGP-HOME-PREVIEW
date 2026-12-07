@@ -680,7 +680,7 @@ button { font: inherit; cursor: pointer; }
     .header-inner { height: 64px; }
     .brand img { width: 40px; height: 40px; }
     .brand-name { font-size: 15px; }
-    .brand-slogan { font-size: 9px; letter-spacing: .08em; }
+    .brand-slogan { font-size: 10px; letter-spacing: .08em; }
 
     .hero { min-height: calc(100svh - var(--lgp-nav-h)); }
     .hero-content { padding-top: 100px; }
@@ -693,7 +693,7 @@ button { font: inherit; cursor: pointer; }
         width: 100%;
         gap: 10px;
     }
-    .hero-stat span { font-size: 11px; line-height: 1.35; }
+    .hero-stat span { font-size: 12.5px; line-height: 1.35; }
     .slider-controls { width: 100%; justify-content: center; }
     .slider-dots { width: 100%; justify-content: space-between; }
     .slider-dot { flex: 1; width: auto; height: 32px; }
@@ -812,7 +812,7 @@ button { font: inherit; cursor: pointer; }
         <nav class="main-nav" aria-label="Menu chính">
             <a href="#chon-goi">Gói xây dựng</a>
             <a href="#hang-muc">Hạng mục</a>
-            <a href="khaitoan.html" data-keep-choice>Tính khái toán</a>
+            <a href="khaitoan.html" data-keep-choice>Tính chi phí</a>
             <a href="ykienkhachhang.html">Khách hàng</a>
         </nav>
 
@@ -844,18 +844,18 @@ button { font: inherit; cursor: pointer; }
     </div>
 
     <div class="container hero-content">
-        <span class="eyebrow">LGP Home Preview</span>
+        <span class="eyebrow">Xây nhà trọn gói · Bến Tre</span>
 
         <h1>Xem trước nhà.<br><span>Rồi mới chọn.</span></h1>
 
         <p>
-            Trải nghiệm không gian kiến trúc, khám phá giải pháp xây dựng
-            và lựa chọn gói thi công phù hợp với ngôi nhà mơ ước của bạn.
+            Lâm Gia Phát nhận xây nhà trọn gói. Tại đây bạn xem trước vật tư của từng gói
+            và tự tính chi phí xây nhà – miễn phí, không cần đăng ký.
         </p>
 
         <div class="hero-actions">
             <a class="btn btn-gold" href="#chon-goi">
-                Chọn gói xây dựng
+                Xem bảng giá
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
             </a>
             <a class="btn btn-ghost" href="ykienkhachhang.html">
@@ -866,9 +866,9 @@ button { font: inherit; cursor: pointer; }
 
         <div class="hero-bottom">
             <div class="hero-stats">
-                <div class="hero-stat"><strong>3</strong><span>Gói xây dựng minh bạch</span></div>
-                <div class="hero-stat"><strong>2</strong><span>Kiểu mái: bằng &amp; Thái</span></div>
-                <div class="hero-stat"><strong>6</strong><span>Nhóm hạng mục trực quan</span></div>
+                <div class="hero-stat"><strong>3</strong><span>Gói, giá ghi rõ từng m²</span></div>
+                <div class="hero-stat"><strong>1 phút</strong><span>Tự tính ra chi phí</span></div>
+                <div class="hero-stat"><strong>0 đ</strong><span>Tư vấn miễn phí qua Zalo</span></div>
             </div>
 
             <div class="slider-controls">
@@ -893,12 +893,12 @@ button { font: inherit; cursor: pointer; }
 
         <div class="section-head reveal">
             <div>
-                <span class="eyebrow">Bước 1 · Cấu hình ngôi nhà</span>
+                <span class="eyebrow">Bước 1 · Chọn kiểu nhà và gói</span>
                 <h2 class="section-title">Chọn gói <em>phù hợp</em> với bạn</h2>
             </div>
             <p class="section-lead">
-                Đơn giá tính theo m² sàn xây dựng. Chọn kiểu mái và gói thi công,
-                mọi trang hạng mục sẽ hiển thị đúng cấu hình bạn đã chọn.
+                Giá tính trên mỗi m² sàn, tức là cộng diện tích của tất cả các tầng.
+                Ví dụ: nhà 1 trệt 1 lầu, mỗi tầng 100 m² thì tính 200 m².
             </p>
         </div>
 
@@ -911,6 +911,11 @@ button { font: inherit; cursor: pointer; }
                     <button type="button" role="radio" data-roof="flat" aria-checked="true">Nhà mái bằng</button>
                     <button type="button" role="radio" data-roof="thai" aria-checked="false">Nhà mái Thái</button>
                 </div>
+
+                <p style="margin:10px 2px 0;color:var(--lgp-muted);font-size:14px;line-height:1.6">
+                    <b style="color:#e8ecf1">Mái bằng:</b> mái đổ bê tông phẳng, có sân thượng.<br>
+                    <b style="color:#e8ecf1">Mái Thái:</b> mái dốc lợp ngói.
+                </p>
             </div>
 
             <div class="reveal">
@@ -956,10 +961,10 @@ button { font: inherit; cursor: pointer; }
                 <div class="summary-actions">
                     <a class="btn btn-ghost" id="calcLink" href="khaitoan.html">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>
-                        Tính khái toán
+                        Tính chi phí nhà tôi
                     </a>
                     <a class="btn btn-gold" id="exploreLink" href="preview.html">
-                        Khám phá ngôi nhà
+                        Xem vật tư từng gói
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
                 </div>
@@ -978,7 +983,7 @@ button { font: inherit; cursor: pointer; }
 
         <div class="section-head reveal">
             <div>
-                <span class="eyebrow">Bước 2 · Khám phá giải pháp</span>
+                <span class="eyebrow">Bước 2 · Xem vật tư thật</span>
                 <h2 class="section-title">Xem tận mắt <em>từng hạng mục</em></h2>
             </div>
             <p class="section-lead">
@@ -1024,7 +1029,7 @@ button { font: inherit; cursor: pointer; }
             </div>
             <div class="step reveal">
                 <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></div>
-                <h3>Khái toán &amp; tư vấn</h3>
+                <h3>Tính chi phí &amp; tư vấn</h3>
                 <p>Ước tính chi phí theo diện tích, nhận tư vấn chi tiết qua Zalo.</p>
             </div>
         </div>

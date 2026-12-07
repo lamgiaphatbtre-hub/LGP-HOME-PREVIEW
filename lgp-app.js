@@ -69,7 +69,7 @@
               active: file === "index.html" },
             { key: "grid", label: "Hạng mục", href: "preview.html?" + q, icon: ICONS.grid,
               active: CATEGORY_PAGES.includes(file) },
-            { key: "calc", label: "Khái toán", href: "khaitoan.html?" + q, icon: ICONS.calc,
+            { key: "calc", label: "Tính giá", href: "khaitoan.html?" + q, icon: ICONS.calc,
               active: file === "khaitoan.html" },
             { key: "star", label: "Khách hàng", href: "ykienkhachhang.html", icon: ICONS.star,
               active: file === "ykienkhachhang.html" },
