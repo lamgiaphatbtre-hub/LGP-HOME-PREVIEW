@@ -137,7 +137,8 @@
 
     function applyRoofPrices() {
         const file = currentFile();
-        if (file === "index.html" || file === "khaitoan.html") return;
+        /* Các trang này tự tính giá theo loại mái */
+        if (["index.html", "khaitoan.html", "preview.html"].includes(file)) return;
 
         const roof = readChoice("roof", ["flat", "thai"], "flat");
         if (roof === "flat") return;

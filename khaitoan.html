@@ -1,2264 +1,909 @@
-
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
+<meta name="theme-color" content="#070d16">
 <title>Khái toán xây dựng | Lâm Gia Phát</title>
+<link rel="icon" href="images/logo-lgp.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="lgp-app.css">
 
 <style>
+/* ==========================================
+   TRANG KHÁI TOÁN XÂY DỰNG
+========================================== */
 
-/* =========================================
-   01. THIẾT LẬP CHUNG
-========================================= */
-
-:root{
-    --gold:#d6ae65;
-    --gold-light:#f5d79e;
-    --dark:#0d131c;
-    --panel:#141c27;
-    --white:#ffffff;
-}
-
-*{
-    box-sizing:border-box;
-}
-
-body{
-    margin:0;
-    font-family:"Times New Roman",Times,serif;
-    color:var(--white);
+body {
+    margin: 0;
     background:
-        linear-gradient(
-            rgba(9,14,21,.93),
-            rgba(9,14,21,.96)
-        ),
-        url("images/background-home.jpg")
-        center/cover fixed;
+        radial-gradient(90% 60% at 100% 0%, rgba(214,170,96,.10), rgba(214,170,96,0) 60%),
+        var(--lgp-bg);
+    color: var(--lgp-text);
+    --hdr: 68px;
 }
 
-button,input,select,a{
-    font-family:inherit;
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+.wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(14px, 3vw, 32px);
 }
 
-button,a{
-    -webkit-tap-highlight-color:transparent;
+/* ---------- HEADER ---------- */
+
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: rgba(7,13,22,.8);
+    backdrop-filter: saturate(160%) blur(18px);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    border-bottom: 1px solid var(--lgp-line);
+}
+.top-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: var(--hdr); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand img { width: 40px; height: 40px; object-fit: contain; }
+.brand b { display: block; font-size: 15px; font-weight: 800; letter-spacing: .12em; white-space: nowrap; }
+.brand small { display: block; margin-top: 2px; color: var(--lgp-gold-2); font-size: 10px; letter-spacing: .14em; }
+.top-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 40px; padding: 0 14px;
+    border-radius: 999px; border: 1px solid var(--lgp-line);
+    background: rgba(255,255,255,.05);
+    font-size: 13px; font-weight: 600;
+}
+.top-link svg { width: 15px; height: 15px; }
+
+/* ---------- TIÊU ĐỀ ---------- */
+
+.head { padding: 22px 0 18px; }
+.crumb { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--lgp-gold-2); font-size: 13px; font-weight: 600; }
+.crumb svg { width: 16px; height: 16px; }
+.head h1 {
+    margin: 2px 0 6px;
+    font-family: var(--lgp-display) !important;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 700;
+    line-height: 1.1;
+}
+.head h1 em { font-style: normal; color: var(--lgp-gold); }
+.head p { margin: 0; max-width: 640px; color: var(--lgp-muted); font-size: 15px; line-height: 1.65; }
+
+/* ---------- BỐ CỤC 2 CỘT ---------- */
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr);
+    gap: 20px;
+    align-items: start;
 }
 
-/* =========================================
-   02. HEADER
-========================================= */
+.card {
+    padding: clamp(18px, 2.4vw, 26px);
+    border-radius: 22px;
+    border: 1px solid var(--lgp-line);
+    background: rgba(255,255,255,.04);
+}
+.card + .card { margin-top: 16px; }
 
-header{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:15px;
-    padding:15px 4%;
-    background:#0b1119;
-    border-bottom:1px solid #d6ae6540;
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    font-size: 17px;
+    font-weight: 800;
+}
+.card-title b {
+    display: grid; place-items: center;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: rgba(214,170,96,.15);
+    border: 1px solid var(--lgp-line-gold);
+    color: var(--lgp-gold-2);
+    font-size: 13px;
 }
 
-.brand{
-    display:flex;
-    align-items:center;
-    gap:12px;
+.field { margin-bottom: 18px; }
+.field:last-child { margin-bottom: 0; }
+.label {
+    display: block;
+    margin-bottom: 8px;
+    color: #cfd6df;
+    font-size: 13px;
+    font-weight: 600;
 }
 
-.brand img{
-    width:55px;
-    height:55px;
-    object-fit:contain;
+.input {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(7,13,22,.6);
+    color: #fff;
+    font-size: 16px; /* 16px: iPhone không tự phóng to khi nhập */
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+.input::placeholder { color: #6f7b89; }
+.input:focus { border-color: var(--lgp-gold); box-shadow: 0 0 0 3px rgba(214,170,96,.2); }
+
+/* Nút chọn dạng viên thuốc */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.04);
+    color: #d6dce4;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background .2s, border-color .2s, color .2s;
+}
+.chip:hover { border-color: rgba(214,170,96,.5); }
+.chip[aria-checked="true"] {
+    border-color: transparent;
+    background: var(--lgp-gold-grad);
+    color: #121212;
+    font-weight: 700;
 }
 
-.brand-name{
-    font-size:21px;
-    font-weight:bold;
-    letter-spacing:2px;
+/* ---------- KÍCH THƯỚC TỪNG TẦNG ---------- */
+
+.floors { display: grid; gap: 10px; }
+
+.floor {
+    display: grid;
+    grid-template-columns: 100px 1fr auto 1fr auto 110px;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--lgp-line);
+    background: rgba(7,13,22,.45);
+}
+.floor-name { font-size: 14px; font-weight: 700; }
+.floor .input { min-height: 46px; padding: 0 12px; text-align: center; }
+.floor-x { color: var(--lgp-muted); font-size: 14px; }
+.floor-area { text-align: right; color: var(--lgp-gold-2); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.floor-unit { display: none; }
+
+.dim-head {
+    display: grid;
+    grid-template-columns: 100px 1fr auto 1fr auto 110px;
+    gap: 10px;
+    padding: 0 14px 6px;
+    color: var(--lgp-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+.dim-head span:nth-child(2), .dim-head span:nth-child(4) { text-align: center; }
+.dim-head span:last-child { text-align: right; }
+
+.link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px dashed rgba(214,170,96,.5);
+    background: transparent;
+    color: var(--lgp-gold-2);
+    font-size: 13px;
+    font-weight: 600;
+}
+.link-btn svg { width: 16px; height: 16px; }
+
+.area-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(214,170,96,.1);
+    border: 1px solid var(--lgp-line-gold);
+}
+.area-total span { font-size: 14px; font-weight: 600; color: #e3e8ee; }
+.area-total strong { font-size: 24px; font-weight: 800; color: var(--lgp-gold-2); white-space: nowrap; }
+
+.hint { margin: 12px 2px 0; color: var(--lgp-muted); font-size: 13px; line-height: 1.6; }
+
+/* ---------- KẾT QUẢ ---------- */
+
+.results { position: sticky; top: calc(var(--hdr) + 16px); scroll-margin-top: calc(var(--hdr) + 12px); }
+
+.result-list { display: grid; gap: 10px; }
+
+.result {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 18px;
+    border: 1px solid var(--lgp-line);
+    background: rgba(7,13,22,.45);
+    color: #fff;
+    text-align: left;
+    transition: border-color .2s, background .2s;
+}
+.result > span { display: block; }
+.result:hover { border-color: rgba(214,170,96,.45); }
+.result.active {
+    border-color: var(--lgp-gold);
+    background: linear-gradient(180deg, rgba(214,170,96,.16), rgba(214,170,96,.04));
+}
+.result .result-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.result-name { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: #dfe4ea; }
+.result.active .result-name { color: var(--lgp-gold-2); }
+.result-rate { margin-top: 2px; color: var(--lgp-muted); font-size: 13px; font-weight: 600; }
+.result-money {
+    margin-top: 8px;
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 800;
+    letter-spacing: -.01em;
+}
+.result-short { margin-top: 2px; color: var(--lgp-gold-2); font-size: 13px; font-weight: 600; min-height: 1em; }
+.result-check {
+    display: grid; place-items: center;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,.3);
+    color: transparent;
+}
+.result-check svg { width: 12px; height: 12px; }
+.result.active .result-check { background: var(--lgp-gold); border-color: var(--lgp-gold); color: #121212; }
+
+.result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.btn svg { width: 17px; height: 17px; }
+.btn-gold { background: var(--lgp-gold-grad); color: #121212; }
+.btn-ghost { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.05); color: #fff; }
+.btn-wide { grid-column: 1 / -1; }
+
+.mini-actions { display: flex; justify-content: center; gap: 4px; margin-top: 8px; }
+.mini {
+    min-height: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--lgp-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+.mini:hover { color: #fff; background: rgba(255,255,255,.06); }
+
+.notice { margin: 14px 2px 0; color: #8793a1; font-size: 12.5px; line-height: 1.6; }
+
+/* ---------- THANH TỔNG DÍNH DƯỚI (IPAD / ĐIỆN THOẠI) ---------- */
+
+.sumbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--lgp-nav-h);
+    z-index: 1500;
+    display: none;
+    padding: 10px clamp(14px, 3vw, 32px);
+    background: rgba(12,20,31,.94);
+    backdrop-filter: saturate(160%) blur(18px);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    border-top: 1px solid var(--lgp-line-gold);
+}
+.sumbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 900px; margin: 0 auto; }
+.sumbar-inner > div { min-width: 0; }
+.sumbar small { display: block; color: var(--lgp-muted); font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sumbar strong { display: block; font-size: 19px; font-weight: 800; color: var(--lgp-gold-2); white-space: nowrap; }
+.sumbar .btn { min-height: 44px; padding: 0 18px; flex: none; }
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--lgp-nav-h) + 90px);
+    z-index: 3000;
+    max-width: calc(100% - 32px);
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: #f0d098;
+    color: #121212;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    transform: translate(-50%, 20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s, transform .25s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.copyright { padding: 20px 16px 22px; color: #7f8b99; font-size: 12px; text-align: center; }
+
+/* ---------- IPAD ---------- */
+
+@media (max-width: 1024px) {
+    .layout { grid-template-columns: 1fr; }
+    .results { position: static; }
+    .sumbar { display: block; }
+    body { padding-bottom: calc(var(--lgp-nav-h) + 72px); }
+    .lgp-totop { bottom: calc(var(--lgp-nav-h) + 86px) !important; }
 }
 
-.brand-sub{
-    color:var(--gold);
-    font-size:12px;
-    margin-top:5px;
-}
+/* ---------- ĐIỆN THOẠI ---------- */
 
-/* =========================================
-   03. NỘI DUNG CHÍNH
-========================================= */
+@media (max-width: 650px) {
+    body { --hdr: 58px; }
+    .brand img { width: 34px; height: 34px; }
+    .brand b { font-size: 13px; letter-spacing: .08em; }
+    .brand small { display: none; }
+    .top-link { min-height: 36px; padding: 0 12px; font-size: 12px; }
 
-main{
-    width:min(1350px,94%);
-    margin:auto;
-    padding:35px 0;
-}
+    .head { padding: 14px 0 14px; }
+    .head p { font-size: 14px; }
 
-.page-title{
-    text-align:center;
-    margin-bottom:30px;
-}
+    .card { padding: 18px 14px; border-radius: 18px; }
+    .chip { flex: 1 1 auto; padding: 0 12px; font-size: 13px; }
 
-.page-title h1{
-    margin:0;
-    font-size:clamp(25px,4vw,38px);
-    color:var(--gold-light);
-}
-
-.gold-line{
-    width:75px;
-    height:4px;
-    background:var(--gold);
-    border-radius:10px;
-    margin:18px auto;
-}
-
-.page-title p{
-    color:#c6cdd6;
-    line-height:1.6;
-    font-size:16px;
-}
-
-.panel{
-    background:rgba(14,20,29,.95);
-    border:1px solid #d6ae6550;
-    border-radius:18px;
-    padding:25px;
-    margin-bottom:22px;
-}
-
-.panel-title{
-    color:var(--gold-light);
-    font-size:21px;
-    margin:0 0 20px;
-}
-
-/* =========================================
-   04. THÔNG TIN CÔNG TRÌNH
-========================================= */
-
-.form-grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:18px;
-}
-
-.form-group label{
-    display:block;
-    font-size:14px;
-    font-weight:bold;
-    color:var(--gold-light);
-    margin-bottom:10px;
-}
-
-input,select{
-    width:100%;
-    min-height:48px;
-    border:1px solid #d6ae6550;
-    border-radius:9px;
-    background:#19222e;
-    color:white;
-    padding:12px;
-    font-size:17px;
-    outline:none;
-}
-
-input:focus,select:focus{
-    border-color:var(--gold);
-    box-shadow:0 0 0 3px #d6ae6515;
-}
-
-select{
-    cursor:pointer;
-}
-
-select option{
-    background:#19222e;
-    color:white;
-}
-
-#roofType{
-    border-color:var(--gold);
-    color:var(--gold-light);
-    font-weight:bold;
-}
-
-/* =========================================
-   05. THÔNG BÁO LOẠI MÁI
-========================================= */
-
-.roof-summary{
-    margin-top:20px;
-    padding:16px;
-    border:1px solid #d6ae6550;
-    border-radius:10px;
-    background:#d6ae650b;
-    text-align:center;
-    color:var(--gold-light);
-    font-size:17px;
-    font-weight:bold;
-}
-
-.formula-note{
-    margin:15px 0 20px;
-    padding:13px 16px;
-    border-left:3px solid var(--gold);
-    background:#d6ae650b;
-    color:#c6cdd6;
-    font-size:15px;
-    line-height:1.7;
-}
-
-/* =========================================
-   06. BẢNG TÍNH DIỆN TÍCH
-========================================= */
-
-.table-wrap{
-    width:100%;
-    overflow-x:auto;
-    -webkit-overflow-scrolling:touch;
-}
-
-table{
-    width:100%;
-    min-width:800px;
-    border-collapse:collapse;
-}
-
-th,td{
-    border:1px solid #ffffff18;
-    padding:13px 10px;
-    text-align:center;
-}
-
-th{
-    background:#252c34;
-    color:var(--gold-light);
-    font-size:14px;
-}
-
-td{
-    font-size:16px;
-    background:#111923;
-}
-
-td input{
-    min-width:75px;
-    text-align:center;
-    font-size:17px;
-}
-
-.floor-name{
-    font-weight:bold;
-    color:var(--gold-light);
-    white-space:nowrap;
-}
-
-.area-cell{
-    color:#f4d49b;
-    font-weight:bold;
-}
-
-tfoot td{
-    background:#332b20;
-    color:var(--gold-light);
-    font-weight:bold;
-}
-
-/* =========================================
-   07. TỔNG DIỆN TÍCH
-========================================= */
-
-.total-area{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-    padding:20px;
-    margin-top:20px;
-    background:#1a222c;
-    border:1px solid #d6ae6550;
-    border-radius:12px;
-}
-
-.total-area span{
-    font-weight:bold;
-}
-
-.total-area strong{
-    font-size:30px;
-    color:var(--gold-light);
-}
-
-/* =========================================
-   08. KẾT QUẢ BA GÓI XÂY DỰNG
-========================================= */
-
-.result-grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:18px;
-}
-
-.result-card{
-    position:relative;
-    padding:28px 18px;
-    background:linear-gradient(
-        145deg,#1b2532,#101720
-    );
-    border:1px solid #d6ae6580;
-    border-radius:15px;
-    text-align:center;
-    transition:.3s;
-}
-
-.result-card:hover{
-    transform:translateY(-4px);
-    border-color:var(--gold-light);
-}
-
-.result-card.featured{
-    background:linear-gradient(
-        145deg,#393022,#171b22
-    );
-    border-color:var(--gold);
-}
-
-.result-name{
-    color:var(--gold-light);
-    font-size:23px;
-    font-weight:bold;
-}
-
-.unit-price{
-    margin-top:12px;
-    color:#c5cbd3;
-    font-size:16px;
-}
-
-.result-divider{
-    height:1px;
-    background:#d6ae6540;
-    margin:22px 0;
-}
-
-.result-money{
-    color:var(--gold-light);
-    font-size:clamp(21px,2.2vw,34px);
-    font-weight:bold;
-    overflow-wrap:anywhere;
-}
-
-.result-note{
-    font-size:13px;
-    color:#b9c2cd;
-    margin-top:10px;
-}
-
-.result-formula{
-    margin-top:12px;
-    font-size:14px;
-    line-height:1.5;
-    color:#c5cbd3;
-}
-
-.detail-button{
-    display:block;
-    padding:13px 10px;
-    margin-top:24px;
-    border:1px solid var(--gold);
-    border-radius:9px;
-    text-decoration:none;
-    color:var(--gold-light);
-    font-weight:bold;
-    background:#d6ae6510;
-}
-
-.detail-button:hover{
-    color:#111923;
-    background:var(--gold);
-}
-
-/* =========================================
-   09. NÚT CHỨC NĂNG
-========================================= */
-
-.actions{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-top:25px;
-}
-
-.action-button{
-    padding:13px 22px;
-    border:1px solid var(--gold);
-    border-radius:9px;
-    background:#1a222e;
-    color:var(--gold-light);
-    font-size:14px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.25s;
-}
-
-.action-button:hover{
-    background:var(--gold);
-    color:#101720;
-}
-
-.primary-button{
-    background:linear-gradient(
-        135deg,#ebcc91,#b58b45
-    );
-    color:#101720;
-}
-
-.notice{
-    color:#bfc7d0;
-    font-size:14px;
-    line-height:1.7;
-    text-align:center;
-    margin-top:25px;
-}
-
-/* =========================================
-   10. ĐIỀU HƯỚNG
-========================================= */
-
-.navigation{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:12px;
-    margin:30px 0;
-}
-
-.nav-button{
-    display:inline-block;
-    padding:12px 22px;
-    background:#19212c;
-    color:white;
-    border:1px solid #d6ae6580;
-    border-radius:30px;
-    text-decoration:none;
-    font-size:14px;
-    font-weight:bold;
-}
-
-.nav-button:hover{
-    color:var(--gold-light);
-    border-color:var(--gold-light);
-}
-
-footer{
-    text-align:center;
-    color:#aeb8c5;
-    font-size:13px;
-    padding:20px;
-}
-
-/* =========================================
-   11. RESPONSIVE TABLET
-========================================= */
-
-@media(max-width:900px){
-
-    .form-grid{
-        grid-template-columns:1fr;
+    .dim-head { display: none; }
+    .floor {
+        grid-template-columns: 1fr auto 1fr;
+        grid-template-areas:
+            "name name area"
+            "w    x    l";
+        gap: 8px;
+        padding: 12px;
+    }
+    .floor-name { grid-area: name; }
+    .floor-area { grid-area: area; }
+    .floor-w { grid-area: w; }
+    .floor-l { grid-area: l; }
+    .floor-x { grid-area: x; align-self: end; padding-bottom: 14px; }
+    .floor-eq { display: none; }
+    .floor-unit {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--lgp-muted);
+        font-size: 11px;
+        font-weight: 600;
+        text-align: center;
     }
 
-    .result-grid{
-        grid-template-columns:1fr;
-    }
-
-    .panel{
-        padding:18px;
-    }
-
-    .result-money{
-        font-size:32px;
-    }
-
+    .area-total strong { font-size: 21px; }
+    .result-actions { grid-template-columns: 1fr; }
 }
 
-/* =========================================
-   12. RESPONSIVE ĐIỆN THOẠI
-========================================= */
+/* ---------- IN / LƯU PDF ---------- */
 
-@media(max-width:500px){
-
-    main{
-        width:95%;
-        padding:22px 0;
-    }
-
-    .brand-name{
-        font-size:15px;
-    }
-
-    .brand-sub{
-        font-size:10px;
-    }
-
-    .brand img{
-        width:42px;
-        height:42px;
-    }
-
-    .panel-title{
-        font-size:18px;
-    }
-
-    .total-area{
-        padding:14px;
-    }
-
-    .total-area span{
-        font-size:13px;
-    }
-
-    .total-area strong{
-        font-size:23px;
-        white-space:nowrap;
-    }
-
-    .action-button{
-        flex:1 1 100%;
-    }
-
-    .roof-summary{
-        font-size:15px;
-    }
-
-    .formula-note{
-        font-size:13px;
-    }
-
-    .result-card{
-        padding:24px 15px;
-    }
-
-    .result-money{
-        font-size:29px;
-    }
-
-    .navigation{
-        gap:8px;
-    }
-
-    .nav-button{
-        font-size:12px;
-        padding:12px 15px;
-    }
-
+@media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+    .top, .crumb, .lgp-tabbar, .lgp-fab, .lgp-totop, .sumbar, .toast, .copyright,
+    #lgp-social-global, .result-actions, .mini-actions, .link-btn, .hint,
+    .chip:not([aria-checked="true"]) { display: none !important; }
+    .layout { grid-template-columns: 1fr 1fr; }
+    .card, .result, .floor, .area-total { background: #fff !important; color: #000 !important; border-color: #999 !important; }
+    .input { border: 0 !important; background: #fff !important; color: #000 !important; box-shadow: none !important; }
+    .head h1, .head h1 em, .head p, .result-short, .floor-area, .area-total strong, .area-total span,
+    .result-name, .result-rate, .label, .notice { color: #000 !important; }
+    .chip[aria-checked="true"] { background: #fff !important; border: 1px solid #000 !important; color: #000 !important; }
+    .results { position: static; }
 }
-
-/* =========================================
-   13. IN BẢNG KHÁI TOÁN
-========================================= */
-
-@media print{
-
-    @page{
-        size:A4 landscape;
-        margin:10mm;
-    }
-
-    body{
-        background:white!important;
-        color:black!important;
-    }
-
-    header{
-        background:white!important;
-        color:black!important;
-    }
-
-    main{
-        width:100%;
-        padding:10px 0;
-    }
-
-    .panel,
-    .result-card,
-    .total-area,
-    .roof-summary,
-    .formula-note{
-        background:white!important;
-        color:black!important;
-        border:1px solid #aaa!important;
-        box-shadow:none!important;
-        break-inside:avoid;
-    }
-
-    h1,h2,label,strong,
-    .brand-sub,.floor-name,
-    .area-cell,.result-name,
-    .result-money,.unit-price,
-    .result-note,.result-formula,
-    .notice,.page-title p,
-    footer{
-        color:black!important;
-    }
-
-    th,td,tfoot td{
-        background:white!important;
-        color:black!important;
-        border:1px solid #aaa!important;
-    }
-
-    input,select,#roofType{
-        color:black!important;
-        background:white!important;
-        border:0!important;
-    }
-
-    table{
-        min-width:0;
-    }
-
-    .table-wrap{
-        overflow:visible;
-    }
-
-    .form-grid,.result-grid{
-        grid-template-columns:repeat(3,1fr);
-    }
-
-    .result-money{
-        font-size:24px!important;
-    }
-
-    .actions,.navigation,
-    .detail-button,.social-section,
-    #social-footer,.social-footer{
-        display:none!important;
-    }
-
-}
-
 </style>
-
-<link rel="stylesheet" href="lgp-responsive.css">
-
-<link rel="stylesheet" href="lgp-app.css">
 </head>
 
 <body>
 
-<!-- =========================================
-     HEADER
-========================================= -->
-
-<header>
-
-    <div class="brand">
-
-        <img
-            src="images/logo-lgp.png"
-            alt="Logo Lâm Gia Phát"
-        >
-
-        <div>
-
-            <div class="brand-name">
-                LÂM GIA PHÁT
-            </div>
-
-            <div class="brand-sub">
-                LGP HOME PREVIEW
-            </div>
-
-        </div>
-
+<header class="top">
+    <div class="wrap top-inner">
+        <a class="brand" href="index.html" aria-label="Về trang chủ Lâm Gia Phát">
+            <img src="images/logo-lgp.png" alt="Logo Lâm Gia Phát" width="40" height="40">
+            <span><b>LÂM GIA PHÁT</b><small>LGP HOME PREVIEW</small></span>
+        </a>
+        <a class="top-link" id="exploreTop" href="preview.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+            Xem hạng mục
+        </a>
     </div>
-
 </header>
 
-<main>
-
-    <!-- =====================================
-         TIÊU ĐỀ
-    ====================================== -->
-
-    <section class="page-title">
-
-        <h1>
-            BẢNG KHÁI TOÁN XÂY DỰNG TRỌN GÓI
-        </h1>
-
-        <div class="gold-line"></div>
-
-        <p>
-            Chủ động tính toán ngân sách xây dựng
-            và lựa chọn gói đầu tư phù hợp
-            cùng Lâm Gia Phát.
-        </p>
-
-    </section>
-
-    <!-- =====================================
-         01. THÔNG TIN CÔNG TRÌNH
-    ====================================== -->
-
-    <section class="panel">
-
-        <h2 class="panel-title">
-            01. THÔNG TIN CÔNG TRÌNH
-        </h2>
-
-        <div class="form-grid">
-
-            <!-- TÊN KHÁCH HÀNG -->
-
-            <div class="form-group">
-
-                <label for="customerName">
-                    TÊN KHÁCH HÀNG
-                </label>
-
-                <input
-                    type="text"
-                    id="customerName"
-                    placeholder="Nhập tên khách hàng"
-                >
-
-            </div>
-
-            <!-- LỰA CHỌN LOẠI MÁI -->
-
-            <div class="form-group">
-
-                <label for="roofType">
-                    LOẠI MÁI NHÀ
-                </label>
-
-                <select
-                    id="roofType"
-                    onchange="changeRoof()"
-                >
-
-                    <option value="flat">
-                        NHÀ MÁI BẰNG
-                    </option>
-
-                    <option value="thai">
-                        NHÀ MÁI THÁI
-                    </option>
-
-                </select>
-
-            </div>
-
-            <!-- QUY MÔ XÂY DỰNG -->
-
-            <div class="form-group">
-
-                <label for="floorCount">
-                    QUY MÔ XÂY DỰNG
-                </label>
-
-                <select
-                    id="floorCount"
-                    onchange="renderFloors()"
-                >
-
-                    <option value="1">
-                        NHÀ CẤP 4 – 1 TRỆT
-                    </option>
-
-                    <option value="2" selected>
-                        1 TRỆT 1 LẦU
-                    </option>
-
-                    <option value="3">
-                        1 TRỆT 2 LẦU
-                    </option>
-
-                    <option value="4">
-                        1 TRỆT 3 LẦU
-                    </option>
-
-                    <option value="5">
-                        1 TRỆT 4 LẦU
-                    </option>
-
-                </select>
-
-            </div>
-
-        </div>
-
-        <!-- HIỂN THỊ LOẠI MÁI ĐANG TÍNH -->
-
-
-
-    </section>
-
-    <!-- =====================================
-         02. NHẬP KÍCH THƯỚC XÂY DỰNG
-    ====================================== -->
-
-    <section class="panel">
-
-        <h2 class="panel-title">
-            02. NHẬP KÍCH THƯỚC XÂY DỰNG
-        </h2>
-
-        <div class="formula-note">
-
-            Diện tích từng tầng =
-            Chiều ngang × Chiều dài.
-
-            <br>
-
-            Tổng kinh phí =
-            Tổng diện tích xây dựng × Đơn giá gói.
-
-        </div>
-
-        <div class="table-wrap">
-
-            <table>
-
-                <thead>
-
-                    <tr>
-
-                        <th>VỊ TRÍ</th>
-
-                        <th>NGANG (M)</th>
-
-                        <th>DÀI (M)</th>
-
-                        <th>DIỆN TÍCH (M²)</th>
-
-                        <th>KINH TẾ</th>
-
-                        <th>TRUNG CẤP</th>
-
-                        <th>CAO CẤP</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody id="floorRows"></tbody>
-
-                <tfoot>
-
-                    <tr>
-
-                        <td colspan="3">
-                            TỔNG CỘNG
-                        </td>
-
-                        <td id="tableTotalArea">
-                            0
-                        </td>
-
-                        <td id="tableStandard">
-                            0
-                        </td>
-
-                        <td id="tablePlus">
-                            0
-                        </td>
-
-                        <td id="tablePremium">
-                            0
-                        </td>
-
-                    </tr>
-
-                </tfoot>
-
-            </table>
-
-        </div>
-
-        <!-- SAO CHÉP KÍCH THƯỚC TẦNG TRỆT -->
-
-        <div class="actions">
-
-            <button
-                type="button"
-                class="action-button"
-                onclick="copyGroundDimensions()"
-            >
-                ÁP DỤNG KÍCH THƯỚC TRỆT CHO CÁC LẦU
-            </button>
-
-        </div>
-
-        <!-- TỔNG DIỆN TÍCH -->
-
-        <div class="total-area">
-
-            <span>
-                TỔNG DIỆN TÍCH XÂY DỰNG
-            </span>
-
-            <strong id="totalArea">
-                0 m²
-            </strong>
-
-        </div>
-
-    </section>
-
-    <!-- =====================================
-         03. KẾT QUẢ KHÁI TOÁN
-    ====================================== -->
-
-    <section class="panel">
-
-        <h2 class="panel-title">
-            03. SO SÁNH TỔNG MỨC ĐẦU TƯ
-        </h2>
-
-        <div class="result-grid">
-
-            <!-- =============================
-                 GÓI KINH TẾ
-            ============================== -->
-
-            <div class="result-card">
-
-                <div class="result-name">
-                    GÓI KINH TẾ
-                </div>
-
-                <div
-                    class="unit-price"
-                    id="standardRate"
-                >
-                    8.500.000 đ/m²
-                </div>
-
-                <div class="result-divider"></div>
-
-                <div
-                    class="result-money"
-                    id="standardTotal"
-                >
-                    0 đ
-                </div>
-
-                <div class="result-note">
-                    TỔNG GIÁ TRỊ KHÁI TOÁN
-                </div>
-
-                <div
-                    class="result-formula"
-                    id="standardFormula"
-                >
-                    0 m² × 8.500.000 đ/m²
-                </div>
-
-                <a
-                    class="detail-button"
-                    data-package="standard"
-                    href="preview.html?package=standard"
-                >
-                    KHÁM PHÁ GÓI KINH TẾ →
-                </a>
-
-            </div>
-
-            <!-- =============================
-                 GÓI TRUNG CẤP
-            ============================== -->
-
-            <div class="result-card featured">
-
-                <div class="result-name">
-                    GÓI TRUNG CẤP
-                </div>
-
-                <div
-                    class="unit-price"
-                    id="plusRate"
-                >
-                    10.000.000 đ/m²
-                </div>
-
-                <div class="result-divider"></div>
-
-                <div
-                    class="result-money"
-                    id="plusTotal"
-                >
-                    0 đ
-                </div>
-
-                <div class="result-note">
-                    TỔNG GIÁ TRỊ KHÁI TOÁN
-                </div>
-
-                <div
-                    class="result-formula"
-                    id="plusFormula"
-                >
-                    0 m² × 10.000.000 đ/m²
-                </div>
-
-                <a
-                    class="detail-button"
-                    data-package="plus"
-                    href="preview.html?package=plus"
-                >
-                    KHÁM PHÁ GÓI TRUNG CẤP →
-                </a>
-
-            </div>
-
-            <!-- =============================
-                 GÓI CAO CẤP
-            ============================== -->
-
-            <div class="result-card">
-
-                <div class="result-name">
-                    GÓI CAO CẤP
-                </div>
-
-                <div
-                    class="unit-price"
-                    id="premiumRate"
-                >
-                    12.000.000 đ/m²
-                </div>
-
-                <div class="result-divider"></div>
-
-                <div
-                    class="result-money"
-                    id="premiumTotal"
-                >
-                    0 đ
-                </div>
-
-                <div class="result-note">
-                    TỔNG GIÁ TRỊ KHÁI TOÁN
-                </div>
-
-                <div
-                    class="result-formula"
-                    id="premiumFormula"
-                >
-                    0 m² × 12.000.000 đ/m²
-                </div>
-
-                <a
-                    class="detail-button"
-                    data-package="premium"
-                    href="preview.html?package=premium"
-                >
-                    KHÁM PHÁ GÓI CAO CẤP →
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- =================================
-             CÁC NÚT CHỨC NĂNG
-        ================================== -->
-
-        <div class="actions">
-
-            <button
-                type="button"
-                class="action-button primary-button"
-                onclick="window.print()"
-            >
-                IN / LƯU BẢNG KHÁI TOÁN
-            </button>
-
-            <button
-                type="button"
-                class="action-button"
-                onclick="copyEstimate()"
-            >
-                SAO CHÉP KHÁI TOÁN
-            </button>
-
-            <button
-                type="button"
-                class="action-button"
-                onclick="resetEstimate()"
-            >
-                NHẬP LẠI
-            </button>
-
-        </div>
-
-        <p class="notice">
-
-            Bảng khái toán được tính dựa trên
-            tổng diện tích xây dựng và đơn giá
-            tương ứng với loại mái nhà đã chọn.
-
-            Giá trị hợp đồng chính thức sẽ được
-            xác định sau khi khảo sát, thiết kế
-            và thống nhất phạm vi công việc thực tế.
-
-        </p>
-
-    </section>
-
-    <!-- =====================================
-         ĐIỀU HƯỚNG
-    ====================================== -->
-
-    <div class="navigation">
-
-        <a
-            class="nav-button"
-            id="backPreview"
-            href="preview.html"
-        >
-            ← QUAY LẠI XEM GÓI
+<main class="wrap">
+
+    <section class="head">
+        <a class="crumb" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            Trang chủ
         </a>
+        <h1>Khái toán <em>xây dựng trọn gói</em></h1>
+        <p>Nhập kích thước từng tầng, hệ thống tự tính tổng diện tích và chi phí cho cả 3 gói để bạn so sánh.</p>
+    </section>
 
-        <a
-            class="nav-button"
-            id="backHome"
-            href="index.html"
-        >
-            ⌂ TRANG CHỌN GÓI
-        </a>
+    <div class="layout">
+
+        <!-- ================= CỘT NHẬP LIỆU ================= -->
+        <div>
+
+            <section class="card">
+                <h2 class="card-title"><b>1</b> Thông tin công trình</h2>
+
+                <div class="field">
+                    <label class="label" for="customerName">Tên khách hàng (không bắt buộc)</label>
+                    <input class="input" type="text" id="customerName" placeholder="VD: Anh Minh – Bến Tre" autocomplete="name">
+                </div>
+
+                <div class="field">
+                    <span class="label" id="roofLabel">Kiểu mái nhà</span>
+                    <div class="chips" role="radiogroup" aria-labelledby="roofLabel" id="roofChips">
+                        <button type="button" class="chip" role="radio" data-roof="flat">Nhà mái bằng</button>
+                        <button type="button" class="chip" role="radio" data-roof="thai">Nhà mái Thái</button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <span class="label" id="floorLabel">Quy mô xây dựng</span>
+                    <div class="chips" role="radiogroup" aria-labelledby="floorLabel" id="floorChips">
+                        <button type="button" class="chip" role="radio" data-floors="1">Cấp 4 (1 trệt)</button>
+                        <button type="button" class="chip" role="radio" data-floors="2">1 trệt 1 lầu</button>
+                        <button type="button" class="chip" role="radio" data-floors="3">1 trệt 2 lầu</button>
+                        <button type="button" class="chip" role="radio" data-floors="4">1 trệt 3 lầu</button>
+                        <button type="button" class="chip" role="radio" data-floors="5">1 trệt 4 lầu</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 class="card-title"><b>2</b> Kích thước từng tầng (mét)</h2>
+
+                <div class="dim-head" aria-hidden="true">
+                    <span>Tầng</span><span>Ngang</span><span></span><span>Dài</span><span></span><span>Diện tích</span>
+                </div>
+                <div class="floors" id="floors"></div>
+
+                <button type="button" class="link-btn" id="copyGround">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Dùng kích thước tầng trệt cho các lầu
+                </button>
+
+                <div class="area-total">
+                    <span>Tổng diện tích xây dựng</span>
+                    <strong id="totalArea">0 m²</strong>
+                </div>
+
+                <p class="hint">Diện tích mỗi tầng = Ngang × Dài. Có thể nhập số lẻ, ví dụ 5,5.</p>
+            </section>
+
+        </div>
+
+        <!-- ================= CỘT KẾT QUẢ ================= -->
+        <aside class="results" id="results">
+            <section class="card">
+                <h2 class="card-title"><b>3</b> Chi phí dự kiến</h2>
+
+                <div class="result-list" role="radiogroup" aria-label="Chọn gói">
+                    <button type="button" class="result" role="radio" data-package="standard">
+                        <span class="result-top"><span class="result-name">GÓI KINH TẾ</span><span class="result-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+                        <span class="result-rate" data-rate></span>
+                        <span class="result-money" data-money>0 đ</span>
+                        <span class="result-short" data-short></span>
+                    </button>
+                    <button type="button" class="result" role="radio" data-package="plus">
+                        <span class="result-top"><span class="result-name">GÓI TRUNG CẤP</span><span class="result-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+                        <span class="result-rate" data-rate></span>
+                        <span class="result-money" data-money>0 đ</span>
+                        <span class="result-short" data-short></span>
+                    </button>
+                    <button type="button" class="result" role="radio" data-package="premium">
+                        <span class="result-top"><span class="result-name">GÓI CAO CẤP</span><span class="result-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></span>
+                        <span class="result-rate" data-rate></span>
+                        <span class="result-money" data-money>0 đ</span>
+                        <span class="result-short" data-short></span>
+                    </button>
+                </div>
+
+                <div class="result-actions">
+                    <button type="button" class="btn btn-gold btn-wide" id="sendZalo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>
+                        Gửi khái toán qua Zalo
+                    </button>
+                    <a class="btn btn-ghost" id="exploreLink" href="preview.html">Xem chi tiết gói</a>
+                    <button type="button" class="btn btn-ghost" onclick="window.print()">In / Lưu PDF</button>
+                </div>
+
+                <div class="mini-actions">
+                    <button type="button" class="mini" id="copyBtn">Sao chép</button>
+                    <button type="button" class="mini" id="resetBtn">Nhập lại</button>
+                </div>
+
+                <p class="notice">
+                    Giá trị khái toán mang tính tham khảo, tính theo tổng diện tích xây dựng × đơn giá gói.
+                    Giá trị hợp đồng chính thức được xác định sau khi khảo sát, thiết kế và thống nhất phạm vi công việc.
+                </p>
+            </section>
+        </aside>
 
     </div>
 
 </main>
 
-<footer>
-    © 2026 Lâm Gia Phát • LGP HOME PREVIEW
-</footer>
+<!-- THANH TỔNG DÍNH DƯỚI CHO IPAD / ĐIỆN THOẠI -->
+<div class="sumbar" id="sumbar">
+    <div class="sumbar-inner">
+        <div>
+            <small id="sumLabel">0 m² · Gói trung cấp</small>
+            <strong id="sumMoney">0 đ</strong>
+        </div>
+        <a class="btn btn-gold" href="#results">Xem 3 gói</a>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="copyright">© 2026 Lâm Gia Phát · LGP HOME PREVIEW</footer>
 
 <script>
 
-/* =========================================
-   01. BẢNG ĐƠN GIÁ XÂY DỰNG
-
-   KHI THAY ĐỔI GIÁ SAU NÀY
-   CHỈ CẦN CHỈNH SỬA TẠI ĐÂY
-========================================= */
+/* ==========================================
+   01. BẢNG ĐƠN GIÁ (ĐỒNG/M²)
+   KHI THAY ĐỔI GIÁ: sửa tại đây
+   + bảng giá ở index.html + lgp-app.js
+========================================== */
 
 const priceData = {
-
-    /* NHÀ MÁI BẰNG */
-
-    flat:{
-
-        standard:8500000,
-
-        plus:10000000,
-
-        premium:12000000
-
-    },
-
-    /* NHÀ MÁI THÁI */
-
-    thai:{
-
-        standard:9500000,
-
-        plus:11000000,
-
-        premium:13000000
-
-    }
-
+    flat: { standard: 8500000, plus: 10000000, premium: 12000000 },   /* NHÀ MÁI BẰNG */
+    thai: { standard: 9500000, plus: 11000000, premium: 13000000 }    /* NHÀ MÁI THÁI */
 };
 
-/* =========================================
-   02. DANH SÁCH LOẠI MÁI
-========================================= */
+const roofNames = { flat: "Nhà mái bằng", thai: "Nhà mái Thái" };
+const packageNames = { standard: "Kinh tế", plus: "Trung cấp", premium: "Cao cấp" };
+const floorNames = ["Tầng trệt", "Lầu 1", "Lầu 2", "Lầu 3", "Lầu 4"];
+const floorLabels = ["Nhà cấp 4 – 1 trệt", "1 trệt 1 lầu", "1 trệt 2 lầu", "1 trệt 3 lầu", "1 trệt 4 lầu"];
+const STORE_KEY = "lgpEstimate";
 
-const roofNames = {
+/* ==========================================
+   02. TRẠNG THÁI
+========================================== */
 
-    flat:"NHÀ MÁI BẰNG",
+function readStore(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function writeStore(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+}
 
-    thai:"NHÀ MÁI THÁI"
+const params = new URLSearchParams(location.search);
 
-};
+let state = { roof: "flat", pkg: "plus", floors: 2, name: "", dims: [] };
 
-const validRoofs = [
-
-    "flat",
-
-    "thai"
-
-];
-
-const validPackages = [
-
-    "standard",
-
-    "plus",
-
-    "premium"
-
-];
-
-/* =========================================
-   03. DANH SÁCH TẦNG
-========================================= */
-
-const floorNames = [
-
-    "TẦNG TRỆT",
-
-    "TẦNG LẦU 1",
-
-    "TẦNG LẦU 2",
-
-    "TẦNG LẦU 3",
-
-    "TẦNG LẦU 4"
-
-];
-
-let floorData = Array.from(
-
-    {length:5},
-
-    ()=>({
-
-        width:"",
-
-        length:""
-
-    })
-
-);
-
-/* =========================================
-   04. LƯU KẾT QUẢ KHÁI TOÁN
-========================================= */
-
-let estimate = {
-
-    area:0,
-
-    standard:0,
-
-    plus:0,
-
-    premium:0
-
-};
-
-let currentPackage = "plus";
-
-let currentRoof = "flat";
-
-/* =========================================
-   05. ĐỌC LOẠI MÁI VÀ GÓI TỪ INDEX
-========================================= */
-
-function normalizeRoof(value){
-
-    /* TƯƠNG THÍCH VỚI ĐƯỜNG DẪN CŨ */
-
-    if(value === "tile"){
-
-        return "thai";
-
+try {
+    const saved = JSON.parse(readStore(STORE_KEY) || "null");
+    if (saved && typeof saved === "object") {
+        if (saved.floors >= 1 && saved.floors <= 5) state.floors = Number(saved.floors);
+        if (typeof saved.name === "string") state.name = saved.name;
+        if (Array.isArray(saved.dims)) state.dims = saved.dims;
     }
+} catch (e) {}
 
-    return validRoofs.includes(value)
-        ? value
-        : null;
-
+const wantRoof = params.get("roof") || readStore("lgpRoof");
+if (priceData[wantRoof]) state.roof = wantRoof;
+const wantPkg = params.get("package") || readStore("lgpPackage");
+if (priceData.flat[wantPkg]) state.pkg = wantPkg;
+for (let i = 0; i < 5; i++) {
+    const d = state.dims[i] || {};
+    state.dims[i] = { w: String(d.w || ""), l: String(d.l || "") };
 }
 
-function loadSelections(){
+function save() {
+    writeStore(STORE_KEY, JSON.stringify({ floors: state.floors, name: state.name, dims: state.dims }));
+    writeStore("lgpRoof", state.roof);
+    writeStore("lgpPackage", state.pkg);
+}
 
-    const params = new URLSearchParams(
-        window.location.search
-    );
+/* ==========================================
+   03. ĐỊNH DẠNG SỐ
+========================================== */
 
-    let savedRoof = null;
+function toNumber(text) {
+    const n = parseFloat(String(text).replace(/\s/g, "").replace(",", "."));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+}
+function money(n) { return Math.round(n).toLocaleString("vi-VN") + " đ"; }
+function area(n) { return n.toLocaleString("vi-VN", { maximumFractionDigits: 2 }); }
+function shortMoney(n) {
+    if (n <= 0) return "";
+    if (n >= 1e9) return "≈ " + (n / 1e9).toLocaleString("vi-VN", { maximumFractionDigits: 2 }) + " tỷ đồng";
+    return "≈ " + Math.round(n / 1e6).toLocaleString("vi-VN") + " triệu đồng";
+}
+function escapeAttr(s) { return String(s).replace(/[&"<>]/g, c => ({ "&": "&amp;", '"': "&quot;", "<": "&lt;", ">": "&gt;" }[c])); }
 
-    let savedPackage = null;
+/* ==========================================
+   04. VẼ Ô NHẬP KÍCH THƯỚC
+========================================== */
 
-    try{
-
-        savedRoof =
-            localStorage.getItem("lgpRoof");
-
-        savedPackage =
-            localStorage.getItem("lgpPackage");
-
-    }catch(error){}
-
-    /* ƯU TIÊN LOẠI MÁI TỪ TRANG INDEX */
-
-    currentRoof =
-
-        normalizeRoof(params.get("roof")) ||
-
-        normalizeRoof(savedRoof) ||
-
-        "flat";
-
-    /* ƯU TIÊN GÓI ĐƯỢC TRUYỀN QUA URL */
-
-    const urlPackage = params.get("package");
-
-    if(validPackages.includes(urlPackage)){
-
-        currentPackage = urlPackage;
-
-    }else if(validPackages.includes(savedPackage)){
-
-        currentPackage = savedPackage;
-
-    }else{
-
-        currentPackage = "plus";
-
+function renderFloors() {
+    const box = document.getElementById("floors");
+    let html = "";
+    for (let i = 0; i < state.floors; i++) {
+        html += `
+        <div class="floor" data-i="${i}">
+            <span class="floor-name">${floorNames[i]}</span>
+            <label class="floor-w"><span class="floor-unit">Ngang (m)</span>
+                <input class="input" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next"
+                       data-key="w" value="${escapeAttr(state.dims[i].w)}" placeholder="0"
+                       aria-label="Chiều ngang ${floorNames[i]} (mét)"></label>
+            <span class="floor-x" aria-hidden="true">×</span>
+            <label class="floor-l"><span class="floor-unit">Dài (m)</span>
+                <input class="input" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next"
+                       data-key="l" value="${escapeAttr(state.dims[i].l)}" placeholder="0"
+                       aria-label="Chiều dài ${floorNames[i]} (mét)"></label>
+            <span class="floor-x floor-eq" aria-hidden="true">=</span>
+            <span class="floor-area" data-area>0 m²</span>
+        </div>`;
     }
-
-    document.getElementById(
-        "roofType"
-    ).value = currentRoof;
-
-    saveSelections();
-
-}
-
-/* =========================================
-   06. LƯU LỰA CHỌN
-========================================= */
-
-function saveSelections(){
-
-    try{
-
-        localStorage.setItem(
-
-            "lgpRoof",
-
-            currentRoof
-
-        );
-
-        localStorage.setItem(
-
-            "lgpPackage",
-
-            currentPackage
-
-        );
-
-    }catch(error){}
-
-}
-
-/* =========================================
-   07. ĐỊNH DẠNG SỐ TIỀN
-========================================= */
-
-function formatMoney(number){
-
-    return Math.round(number)
-        .toLocaleString("vi-VN");
-
-}
-
-function formatArea(number){
-
-    return number.toLocaleString(
-
-        "vi-VN",
-
-        {
-
-            maximumFractionDigits:4
-
-        }
-
-    );
-
-}
-
-function positiveNumber(value){
-
-    const number = Number(value);
-
-    return Number.isFinite(number)
-
-        ? Math.max(0,number)
-
-        : 0;
-
-}
-
-/* =========================================
-   08. THAY ĐỔI LOẠI MÁI
-========================================= */
-
-function changeRoof(){
-
-    const selectedRoof =
-
-        document.getElementById(
-            "roofType"
-        ).value;
-
-    currentRoof =
-
-        normalizeRoof(selectedRoof) || "flat";
-
-    document.getElementById(
-        "roofType"
-    ).value = currentRoof;
-
-    saveSelections();
-
+    box.innerHTML = html;
+    document.getElementById("copyGround").style.display = state.floors > 1 ? "" : "none";
     calculate();
-
 }
 
-/* =========================================
-   09. TẠO CÁC TẦNG THEO QUY MÔ
-========================================= */
-
-function renderFloors(){
-
-    const count = Number(
-
-        document.getElementById(
-            "floorCount"
-        ).value
-
-    );
-
-    const tbody = document.getElementById(
-        "floorRows"
-    );
-
-    tbody.innerHTML = "";
-
-    for(let i=0;i<count;i++){
-
-        const row = document.createElement("tr");
-
-        row.innerHTML = `
-
-            <td class="floor-name">
-
-                ${floorNames[i]}
-
-            </td>
-
-            <td>
-
-                <input
-
-                    type="number"
-
-                    min="0"
-
-                    step="any"
-
-                    inputmode="decimal"
-
-                    id="width${i}"
-
-                    aria-label="Chiều ngang ${floorNames[i]}"
-
-                    placeholder="0"
-
-                    oninput="updateFloor(${i},'width',this.value)"
-
-                >
-
-            </td>
-
-            <td>
-
-                <input
-
-                    type="number"
-
-                    min="0"
-
-                    step="any"
-
-                    inputmode="decimal"
-
-                    id="length${i}"
-
-                    aria-label="Chiều dài ${floorNames[i]}"
-
-                    placeholder="0"
-
-                    oninput="updateFloor(${i},'length',this.value)"
-
-                >
-
-            </td>
-
-            <td
-
-                class="area-cell"
-
-                id="area${i}"
-
-            >
-
-                0
-
-            </td>
-
-            <td id="standard${i}">
-
-                0
-
-            </td>
-
-            <td id="plus${i}">
-
-                0
-
-            </td>
-
-            <td id="premium${i}">
-
-                0
-
-            </td>
-
-        `;
-
-        tbody.appendChild(row);
-
-        document.getElementById(
-
-            "width"+i
-
-        ).value = floorData[i].width;
-
-        document.getElementById(
-
-            "length"+i
-
-        ).value = floorData[i].length;
-
-    }
-
+document.getElementById("floors").addEventListener("input", e => {
+    const input = e.target.closest("input[data-key]");
+    if (!input) return;
+    const i = Number(input.closest(".floor").dataset.i);
+    const clean = input.value.replace(/[^\d.,]/g, "");
+    if (input.value !== clean) input.value = clean;
+    state.dims[i][input.dataset.key] = clean;
     calculate();
-
-}
-
-/* =========================================
-   10. CẬP NHẬT KÍCH THƯỚC
-========================================= */
-
-function updateFloor(index,key,value){
-
-    if(!floorData[index]){
-
-        return;
-
-    }
-
-    if(!["width","length"].includes(key)){
-
-        return;
-
-    }
-
-    floorData[index][key] =
-
-        value === ""
-
-        ? ""
-
-        : positiveNumber(value);
-
-    calculate();
-
-}
-
-/* =========================================
-   11. CÔNG THỨC TÍNH KHÁI TOÁN
-
-   DIỆN TÍCH TẦNG = NGANG × DÀI
-
-   TỔNG DIỆN TÍCH =
-   DIỆN TÍCH TRỆT + CÁC TẦNG LẦU
-
-   TỔNG TIỀN =
-   TỔNG DIỆN TÍCH × ĐƠN GIÁ LOẠI MÁI
-========================================= */
-
-function calculate(){
-
-    const roof = normalizeRoof(
-
-        document.getElementById(
-            "roofType"
-        ).value
-
-    ) || "flat";
-
-    currentRoof = roof;
-
-    const count = Number(
-
-        document.getElementById(
-            "floorCount"
-        ).value
-
-    );
-
-    const prices = priceData[roof];
-
-    let totalArea = 0;
-
-    /* TÍNH RIÊNG TỪNG TẦNG */
-
-    for(let i=0;i<count;i++){
-
-        const width = positiveNumber(
-
-            floorData[i].width
-
-        );
-
-        const length = positiveNumber(
-
-            floorData[i].length
-
-        );
-
-        /* DIỆN TÍCH TỪNG TẦNG */
-
-        const area = width * length;
-
-        /* THÀNH TIỀN TỪNG GÓI */
-
-        const standard =
-
-            area * prices.standard;
-
-        const plus =
-
-            area * prices.plus;
-
-        const premium =
-
-            area * prices.premium;
-
-        /* CỘNG TỔNG DIỆN TÍCH */
-
-        totalArea += area;
-
-        /* HIỂN THỊ DIỆN TÍCH */
-
-        document.getElementById(
-
-            "area"+i
-
-        ).textContent = formatArea(area);
-
-        /* HIỂN THỊ TIỀN GÓI KINH TẾ */
-
-        document.getElementById(
-
-            "standard"+i
-
-        ).textContent = formatMoney(standard);
-
-        /* HIỂN THỊ TIỀN GÓI TRUNG CẤP */
-
-        document.getElementById(
-
-            "plus"+i
-
-        ).textContent = formatMoney(plus);
-
-        /* HIỂN THỊ TIỀN GÓI CAO CẤP */
-
-        document.getElementById(
-
-            "premium"+i
-
-        ).textContent = formatMoney(premium);
-
-    }
-
-    /* =====================================
-       TỔNG GIÁ TRỊ KHÁI TOÁN
-    ====================================== */
-
-    const totalStandard =
-
-        totalArea * prices.standard;
-
-    const totalPlus =
-
-        totalArea * prices.plus;
-
-    const totalPremium =
-
-        totalArea * prices.premium;
-
-    estimate = {
-
-        area:totalArea,
-
-        standard:totalStandard,
-
-        plus:totalPlus,
-
-        premium:totalPremium
-
-    };
-
-    /* =====================================
-       HIỂN THỊ LOẠI MÁI ĐANG ÁP DỤNG
-    ====================================== */
-
-    const roofSummaryElement =
-        document.getElementById("roofSummary");
-
-    if (roofSummaryElement) {
-
-        roofSummaryElement.textContent =
-            "ĐƠN GIÁ ÁP DỤNG: "+roofNames[roof];
-
-    }
-
-    /* =====================================
-       HIỂN THỊ TỔNG DIỆN TÍCH
-    ====================================== */
-
-    document.getElementById(
-
-        "totalArea"
-
-    ).textContent =
-
-        formatArea(totalArea)+" m²";
-
-    document.getElementById(
-
-        "tableTotalArea"
-
-    ).textContent =
-
-        formatArea(totalArea);
-
-    /* =====================================
-       TỔNG TIỀN TRONG BẢNG
-    ====================================== */
-
-    document.getElementById(
-
-        "tableStandard"
-
-    ).textContent =
-
-        formatMoney(totalStandard);
-
-    document.getElementById(
-
-        "tablePlus"
-
-    ).textContent =
-
-        formatMoney(totalPlus);
-
-    document.getElementById(
-
-        "tablePremium"
-
-    ).textContent =
-
-        formatMoney(totalPremium);
-
-    /* =====================================
-       HIỂN THỊ ĐƠN GIÁ
-    ====================================== */
-
-    document.getElementById(
-
-        "standardRate"
-
-    ).textContent =
-
-        formatMoney(prices.standard)+" đ/m²";
-
-    document.getElementById(
-
-        "plusRate"
-
-    ).textContent =
-
-        formatMoney(prices.plus)+" đ/m²";
-
-    document.getElementById(
-
-        "premiumRate"
-
-    ).textContent =
-
-        formatMoney(prices.premium)+" đ/m²";
-
-    /* =====================================
-       HIỂN THỊ TỔNG KINH PHÍ
-    ====================================== */
-
-    document.getElementById(
-
-        "standardTotal"
-
-    ).textContent =
-
-        formatMoney(totalStandard)+" đ";
-
-    document.getElementById(
-
-        "plusTotal"
-
-    ).textContent =
-
-        formatMoney(totalPlus)+" đ";
-
-    document.getElementById(
-
-        "premiumTotal"
-
-    ).textContent =
-
-        formatMoney(totalPremium)+" đ";
-
-    /* =====================================
-       HIỂN THỊ CÔNG THỨC TỪNG GÓI
-    ====================================== */
-
-    document.getElementById(
-
-        "standardFormula"
-
-    ).textContent =
-
-        formatArea(totalArea)+" m² × "+
-
-        formatMoney(prices.standard)+" đ/m²";
-
-    document.getElementById(
-
-        "plusFormula"
-
-    ).textContent =
-
-        formatArea(totalArea)+" m² × "+
-
-        formatMoney(prices.plus)+" đ/m²";
-
-    document.getElementById(
-
-        "premiumFormula"
-
-    ).textContent =
-
-        formatArea(totalArea)+" m² × "+
-
-        formatMoney(prices.premium)+" đ/m²";
-
-    /* CẬP NHẬT ĐƯỜNG DẪN */
-
-    setupNavigation();
-
-}
-
-/* =========================================
-   12. SAO CHÉP KÍCH THƯỚC TẦNG TRỆT
-========================================= */
-
-function copyGroundDimensions(){
-
-    const count = Number(
-
-        document.getElementById(
-            "floorCount"
-        ).value
-
-    );
-
-    for(let i=1;i<count;i++){
-
-        floorData[i] = {
-
-            width:floorData[0].width,
-
-            length:floorData[0].length
-
-        };
-
-    }
-
-    renderFloors();
-
-}
-
-/* =========================================
-   13. SAO CHÉP BẢNG KHÁI TOÁN
-========================================= */
-
-async function copyEstimate(){
-
-    calculate();
-
-    const customer = document.getElementById(
-
-        "customerName"
-
-    ).value.trim();
-
-    const roof = document.getElementById(
-
-        "roofType"
-
-    );
-
-    const floor = document.getElementById(
-
-        "floorCount"
-
-    );
-
-    const count = Number(floor.value);
-
-    const prices = priceData[currentRoof];
-
-    const lines = [
-
-        "LÂM GIA PHÁT",
-
-        "BẢNG KHÁI TOÁN XÂY DỰNG TRỌN GÓI",
-
-        "",
-
-        "Khách hàng: "+(customer || "Chưa nhập"),
-
-        "Loại mái: "+roofNames[currentRoof],
-
-        "Quy mô: "+
-
-        floor.options[floor.selectedIndex].text.trim(),
-
-        "",
-
-        "DIỆN TÍCH XÂY DỰNG:"
-
-    ];
-
-    /* DIỆN TÍCH TỪNG TẦNG */
-
-    for(let i=0;i<count;i++){
-
-        const width = positiveNumber(
-
-            floorData[i].width
-
-        );
-
-        const length = positiveNumber(
-
-            floorData[i].length
-
-        );
-
-        lines.push(
-
-            floorNames[i]+": "+
-
-            formatArea(width)+" m × "+
-
-            formatArea(length)+" m = "+
-
-            formatArea(width*length)+" m²"
-
-        );
-
-    }
-
-    lines.push(
-
-        "",
-
-        "TỔNG DIỆN TÍCH: "+
-
-        formatArea(estimate.area)+" m²",
-
-        "",
-
-        "01. GÓI KINH TẾ",
-
-        "Đơn giá: "+
-
-        formatMoney(prices.standard)+" đ/m²",
-
-        "Tổng tiền: "+
-
-        formatMoney(estimate.standard)+" đ",
-
-        "",
-
-        "02. GÓI TRUNG CẤP",
-
-        "Đơn giá: "+
-
-        formatMoney(prices.plus)+" đ/m²",
-
-        "Tổng tiền: "+
-
-        formatMoney(estimate.plus)+" đ",
-
-        "",
-
-        "03. GÓI CAO CẤP",
-
-        "Đơn giá: "+
-
-        formatMoney(prices.premium)+" đ/m²",
-
-        "Tổng tiền: "+
-
-        formatMoney(estimate.premium)+" đ",
-
-        "",
-
-        "Công thức: Tổng diện tích × Đơn giá.",
-
-        "Giá trị khái toán tham khảo.",
-
-        "",
-
-        "LÂM GIA PHÁT – UY TÍN TẠO NIỀM TIN"
-
-    );
-
-    const content = lines.join("\n");
-
-    try{
-
-        await navigator.clipboard.writeText(
-
-            content
-
-        );
-
-        alert(
-
-            "Đã sao chép bảng khái toán!"
-
-        );
-
-    }catch(error){
-
-        const textarea =
-
-            document.createElement("textarea");
-
-        textarea.value = content;
-
-        textarea.style.position = "fixed";
-
-        textarea.style.opacity = "0";
-
-        document.body.appendChild(textarea);
-
-        textarea.select();
-
-        let copied = false;
-
-        try{
-
-            copied = document.execCommand("copy");
-
-        }catch(error){}
-
-        textarea.remove();
-
-        if(copied){
-
-            alert(
-
-                "Đã sao chép bảng khái toán!"
-
-            );
-
-        }else{
-
-            alert(
-
-                "Trình duyệt chưa cho phép sao chép. "+
-
-                "Anh có thể sử dụng chức năng in."
-
-            );
-
-        }
-
-    }
-
-}
-
-/* =========================================
-   14. NHẬP LẠI TOÀN BỘ
-
-   GIỮ NGUYÊN LOẠI MÁI ĐANG CHỌN
-========================================= */
-
-function resetEstimate(){
-
-    document.getElementById(
-
-        "customerName"
-
-    ).value = "";
-
-    document.getElementById(
-
-        "roofType"
-
-    ).value = currentRoof;
-
-    document.getElementById(
-
-        "floorCount"
-
-    ).value = "2";
-
-    floorData = Array.from(
-
-        {length:5},
-
-        ()=>({
-
-            width:"",
-
-            length:""
-
-        })
-
-    );
-
-    renderFloors();
-
-}
-
-/* =========================================
-   15. ĐỒNG BỘ ĐƯỜNG DẪN
-========================================= */
-
-function setupNavigation(){
-
-    /* NÚT QUAY LẠI XEM GÓI */
-
-    const backPreview =
-
-        document.getElementById("backPreview");
-
-    if(backPreview){
-
-        backPreview.href =
-
-            "preview.html?package="+
-
-            encodeURIComponent(currentPackage)+
-
-            "&roof="+
-
-            encodeURIComponent(currentRoof);
-
-    }
-
-    /* NÚT QUAY VỀ INDEX */
-
-    const backHome =
-
-        document.getElementById("backHome");
-
-    if(backHome){
-
-        backHome.href = "index.html";
-
-    }
-
-    /* NÚT KHÁM PHÁ TỪNG GÓI */
-
-    document.querySelectorAll(
-
-        ".detail-button[data-package]"
-
-    ).forEach(link=>{
-
-        const packageType =
-
-            link.dataset.package;
-
-        link.href =
-
-            "preview.html?package="+
-
-            encodeURIComponent(packageType)+
-
-            "&roof="+
-
-            encodeURIComponent(currentRoof);
-
+});
+
+/* Nhấn Enter: chuyển sang ô tiếp theo */
+document.getElementById("floors").addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    const inputs = Array.from(document.querySelectorAll("#floors input"));
+    const next = inputs[inputs.indexOf(e.target) + 1];
+    e.preventDefault();
+    if (next) next.focus(); else e.target.blur();
+});
+
+/* ==========================================
+   05. TÍNH TOÁN
+========================================== */
+
+let estimate = { area: 0, standard: 0, plus: 0, premium: 0 };
+
+function calculate() {
+    let total = 0;
+    document.querySelectorAll("#floors .floor").forEach(row => {
+        const d = state.dims[Number(row.dataset.i)];
+        const a = toNumber(d.w) * toNumber(d.l);
+        total += a;
+        row.querySelector("[data-area]").textContent = area(a) + " m²";
     });
 
+    const prices = priceData[state.roof];
+    estimate = {
+        area: total,
+        standard: total * prices.standard,
+        plus: total * prices.plus,
+        premium: total * prices.premium
+    };
+
+    document.getElementById("totalArea").textContent = area(total) + " m²";
+
+    document.querySelectorAll(".result").forEach(card => {
+        const key = card.dataset.package;
+        const on = key === state.pkg;
+        card.classList.toggle("active", on);
+        card.setAttribute("aria-checked", String(on));
+        card.querySelector("[data-rate]").textContent = prices[key].toLocaleString("vi-VN") + " đ/m² · " + roofNames[state.roof];
+        card.querySelector("[data-money]").textContent = money(estimate[key]);
+        card.querySelector("[data-short]").textContent = shortMoney(estimate[key]);
+    });
+
+    document.getElementById("sumLabel").textContent =
+        area(total) + " m² · Gói " + packageNames[state.pkg].toLowerCase();
+    document.getElementById("sumMoney").textContent = money(estimate[state.pkg]);
+
+    const q = "package=" + state.pkg + "&roof=" + state.roof;
+    document.getElementById("exploreLink").href = "preview.html?" + q;
+    document.getElementById("exploreTop").href = "preview.html?" + q;
+    document.querySelectorAll(".lgp-tabbar a").forEach(a => {
+        const h = a.getAttribute("href") || "";
+        if (/^(preview|khaitoan)\.html/.test(h)) a.setAttribute("href", h.split("?")[0] + "?" + q);
+    });
+
+    save();
 }
 
-/* =========================================
-   16. KHỞI ĐỘNG WEBSITE
-========================================= */
+/* ==========================================
+   06. CHỌN MÁI / QUY MÔ / GÓI
+========================================== */
 
-function initializeEstimate(){
+function updateChips() {
+    document.querySelectorAll("#roofChips .chip").forEach(c =>
+        c.setAttribute("aria-checked", String(c.dataset.roof === state.roof)));
+    document.querySelectorAll("#floorChips .chip").forEach(c =>
+        c.setAttribute("aria-checked", String(Number(c.dataset.floors) === state.floors)));
+}
 
-    /* NHẬN LOẠI MÁI TỪ INDEX */
+document.getElementById("roofChips").addEventListener("click", e => {
+    const c = e.target.closest("[data-roof]");
+    if (!c) return;
+    state.roof = c.dataset.roof;
+    updateChips();
+    calculate();
+});
 
-    loadSelections();
-
-    /* TẠO BẢNG NHẬP KÍCH THƯỚC */
-
+document.getElementById("floorChips").addEventListener("click", e => {
+    const c = e.target.closest("[data-floors]");
+    if (!c) return;
+    state.floors = Number(c.dataset.floors);
+    updateChips();
     renderFloors();
+});
 
-    /* ĐỒNG BỘ CÁC ĐƯỜNG DẪN */
+document.querySelectorAll(".result").forEach(card => {
+    card.addEventListener("click", () => {
+        state.pkg = card.dataset.package;
+        calculate();
+    });
+});
 
-    setupNavigation();
+document.getElementById("customerName").addEventListener("input", e => {
+    state.name = e.target.value;
+    save();
+});
 
+/* ==========================================
+   07. DÙNG KÍCH THƯỚC TRỆT CHO CÁC LẦU
+========================================== */
+
+document.getElementById("copyGround").addEventListener("click", () => {
+    const g = state.dims[0];
+    if (!toNumber(g.w) || !toNumber(g.l)) {
+        toast("Vui lòng nhập kích thước tầng trệt trước");
+        const first = document.querySelector("#floors input");
+        if (first) first.focus();
+        return;
+    }
+    for (let i = 1; i < state.floors; i++) state.dims[i] = { w: g.w, l: g.l };
+    renderFloors();
+    toast("Đã áp dụng kích thước trệt cho các lầu");
+});
+
+/* ==========================================
+   08. SAO CHÉP / GỬI ZALO / NHẬP LẠI
+========================================== */
+
+function buildText() {
+    const prices = priceData[state.roof];
+    const lines = [
+        "LÂM GIA PHÁT",
+        "BẢNG KHÁI TOÁN XÂY DỰNG TRỌN GÓI",
+        "",
+        "Khách hàng: " + (state.name.trim() || "Chưa nhập"),
+        "Loại mái: " + roofNames[state.roof],
+        "Quy mô: " + floorLabels[state.floors - 1],
+        "",
+        "DIỆN TÍCH:"
+    ];
+    for (let i = 0; i < state.floors; i++) {
+        const w = toNumber(state.dims[i].w), l = toNumber(state.dims[i].l);
+        lines.push("- " + floorNames[i] + ": " + area(w) + " × " + area(l) + " = " + area(w * l) + " m²");
+    }
+    lines.push("Tổng diện tích: " + area(estimate.area) + " m²", "");
+    ["standard", "plus", "premium"].forEach(k => {
+        lines.push((k === state.pkg ? "★ " : "- ") + "Gói " + packageNames[k] + ": " +
+            money(estimate[k]) + " (" + prices[k].toLocaleString("vi-VN") + " đ/m²)");
+    });
+    lines.push(
+        "",
+        "Công thức: Tổng diện tích × Đơn giá.",
+        "Giá trị khái toán tham khảo.",
+        "Hotline/Zalo: 0986 681 897",
+        "LÂM GIA PHÁT – UY TÍN TẠO NIỀM TIN"
+    );
+    return lines.join("\n");
 }
 
-initializeEstimate();
+async function copyText(text) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch (e) {
+        const t = document.createElement("textarea");
+        t.value = text;
+        t.setAttribute("readonly", "");
+        t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(t);
+        t.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) {}
+        t.remove();
+        return ok;
+    }
+}
+
+function needArea() {
+    if (estimate.area > 0) return false;
+    toast("Vui lòng nhập kích thước ít nhất 1 tầng");
+    const first = document.querySelector("#floors input");
+    if (first) first.focus();
+    return true;
+}
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+    if (needArea()) return;
+    toast(await copyText(buildText()) ? "Đã sao chép khái toán" : "Trình duyệt chưa cho phép sao chép");
+});
+
+document.getElementById("sendZalo").addEventListener("click", async () => {
+    if (needArea()) return;
+    /* Mở cửa sổ ngay khi bấm để không bị chặn popup */
+    const win = window.open("https://zalo.me/0986681897", "_blank");
+    if (win) win.opener = null;
+    const copied = await copyText(buildText());
+    toast(copied ? "Đã sao chép – dán vào khung chat Zalo" : "Hãy chụp màn hình gửi qua Zalo");
+    if (!win) location.href = "https://zalo.me/0986681897";
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+    if (!confirm("Xóa toàn bộ kích thước đã nhập?")) return;
+    state.dims = Array.from({ length: 5 }, () => ({ w: "", l: "" }));
+    state.name = "";
+    document.getElementById("customerName").value = "";
+    renderFloors();
+    const first = document.querySelector("#floors input");
+    if (first) first.focus();
+});
+
+/* ==========================================
+   09. THÔNG BÁO NHỎ
+========================================== */
+
+let toastTimer = null;
+function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+/* ==========================================
+   10. KHỞI ĐỘNG
+========================================== */
+
+document.getElementById("customerName").value = state.name;
+updateChips();
+renderFloors();
+window.addEventListener("load", calculate);
 
 </script>
 
-<!-- =========================================
-     MẠNG XÃ HỘI DÙNG CHUNG
-========================================= -->
-
 <script src="social-footer.js"></script>
-
 <script src="lgp-app.js"></script>
-</body>
 
+</body>
 </html>
