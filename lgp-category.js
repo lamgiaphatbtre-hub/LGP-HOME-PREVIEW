@@ -250,10 +250,27 @@
         bottom.querySelector("[data-calc]").href = "khaitoan.html?package=" + pkg + "&roof=" + roof();
     }
 
+    /* ---------- BẤM LOGO: VỀ TRANG CHỦ ---------- */
+
+    function linkBrand() {
+        const brand = document.querySelector(".header .brand");
+        if (!brand || brand.tagName === "A") return;
+        const a = document.createElement("a");
+        a.className = brand.className;
+        a.href = "index.html";
+        a.setAttribute("aria-label", "Về trang chủ Lâm Gia Phát");
+        a.style.color = "inherit";
+        a.style.textDecoration = "none";
+        a.style.cursor = "pointer";
+        while (brand.firstChild) a.appendChild(brand.firstChild);
+        brand.replaceWith(a);
+    }
+
     /* ---------- KHỞI ĐỘNG ---------- */
 
     function init() {
         if (!document.body.classList.contains("lgp-cat")) return;
+        linkBrand();
         const info = findGroup();
         moveSwitcher();
         addCrumb(info);
