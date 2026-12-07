@@ -122,7 +122,63 @@
         }, { passive: true });
     }
 
+    /* ==============================================
+       ĐƠN GIÁ THEO LOẠI MÁI (TRIỆU/M²)
+       Trang con ghi sẵn giá NHÀ MÁI BẰNG.
+       Nếu khách chọn NHÀ MÁI THÁI, tự đổi sang giá mái Thái.
+       Khi đổi giá: sửa bảng này + trang chủ (index.html)
+       + trang khái toán (khaitoan.html).
+    ============================================== */
+
+    const ROOF_PRICES = {
+        flat: { standard: "8,5", plus: "10", premium: "12" },
+        thai: { standard: "9,5", plus: "11", premium: "13" }
+    };
+
+    function applyRoofPrices() {
+        const file = currentFile();
+        if (file === "index.html" || file === "khaitoan.html") return;
+
+        const roof = readChoice("roof", ["flat", "thai"], "flat");
+        if (roof === "flat") return;
+
+        /* Bảng chuyển: giá mái bằng -> giá mái đang chọn */
+        const map = {};
+        Object.keys(ROOF_PRICES.flat).forEach(function (pkg) {
+            map[ROOF_PRICES.flat[pkg]] = ROOF_PRICES[roof][pkg];
+        });
+
+        const pattern = /(^|[^\d,])(8,5|10|12)(\s*TRIỆU\/M²)/gi;
+
+        function fixNode(node) {
+            const text = node.nodeValue;
+            if (!text || text.indexOf("/M²") === -1 && text.indexOf("/m²") === -1) return;
+            const next = text.replace(pattern, function (m, pre, value, unit) {
+                return pre + map[value] + unit;
+            });
+            if (next !== text) node.nodeValue = next;
+        }
+
+        function walk(root) {
+            if (root.nodeType === 3) { fixNode(root); return; }
+            const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            let n;
+            while ((n = w.nextNode())) fixNode(n);
+        }
+
+        walk(document.body);
+
+        /* Trang con đổi giá bằng JavaScript khi khách bấm chuyển gói */
+        new MutationObserver(function (mutations) {
+            mutations.forEach(function (m) {
+                if (m.type === "characterData") fixNode(m.target);
+                m.addedNodes.forEach(walk);
+            });
+        }).observe(document.body, { childList: true, characterData: true, subtree: true });
+    }
+
     function init() {
+        applyRoofPrices();
         buildTabbar();
         buildFab();
         buildToTop();
