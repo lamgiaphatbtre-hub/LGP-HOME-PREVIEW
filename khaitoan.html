@@ -5,7 +5,7 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
 <title>Khái toán xây dựng | Lâm Gia Phát</title>
 
@@ -36,7 +36,7 @@ body{
             rgba(9,14,21,.93),
             rgba(9,14,21,.96)
         ),
-        url("images/background-home.png")
+        url("images/background-home.jpg")
         center/cover fixed;
 }
 
@@ -645,6 +645,7 @@ footer{
 
 <link rel="stylesheet" href="lgp-responsive.css">
 
+<link rel="stylesheet" href="lgp-app.css">
 </head>
 
 <body>
@@ -1731,13 +1732,15 @@ function calculate(){
        HIỂN THỊ LOẠI MÁI ĐANG ÁP DỤNG
     ====================================== */
 
-    document.getElementById(
+    const roofSummaryElement =
+        document.getElementById("roofSummary");
 
-        "roofSummary"
+    if (roofSummaryElement) {
 
-    ).textContent =
+        roofSummaryElement.textContent =
+            "ĐƠN GIÁ ÁP DỤNG: "+roofNames[roof];
 
-        "ĐƠN GIÁ ÁP DỤNG: "+roofNames[roof];
+    }
 
     /* =====================================
        HIỂN THỊ TỔNG DIỆN TÍCH
@@ -2255,6 +2258,7 @@ initializeEstimate();
 
 <script src="social-footer.js"></script>
 
+<script src="lgp-app.js"></script>
 </body>
 
 </html>

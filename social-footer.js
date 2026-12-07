@@ -13,7 +13,8 @@
         tiktok: "https://www.tiktok.com/@lamgiaphatbtre",
         youtube:
             "https://www.youtube.com/@Xaydungtrongoilamgiaphat-1985/shorts",
-        zaloPhone: "0986681897 (Trần Thanh Lâm)",
+        zaloPhone: "0986681897",
+        zaloName: "Trần Thanh Lâm",
     };
 
     const FOOTER_ID = "lgp-social-global";
@@ -220,14 +221,10 @@
 
         const phoneLink = document.createElement("a");
 
-        phoneLink.href =
-            "https://zalo.me/" + CONFIG.zaloPhone;
-
-        phoneLink.target = "_blank";
-        phoneLink.rel = "noopener noreferrer";
+        phoneLink.href = "tel:" + CONFIG.zaloPhone;
 
         phoneLink.textContent =
-            "HOTLINE: " + CONFIG.zaloPhone;
+            "HOTLINE: 0986 681 897 (" + CONFIG.zaloName + ")";
 
         phone.appendChild(phoneLink);
 

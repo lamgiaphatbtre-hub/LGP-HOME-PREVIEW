@@ -68,11 +68,11 @@
                 },
                 {
                     name: "CHỐNG THẤM CỔ ỐNG",
-                    file: "VITRICOONG.html"
+                    file: "vitricoong.html"
                 },
                 {
                     name: "CHÂN TƯỜNG CHỐNG THẤM",
-                    file: "CHANTUONG.html"
+                    file: "chantuong.html"
                 }
             ]
         },
@@ -84,15 +84,15 @@
             items: [
                 {
                     name: "ĐÈN CHIẾU SÁNG",
-                    file: "Lighting.html"
+                    file: "lighting.html"
                 },
                 {
                     name: "CÔNG TẮC – Ổ CẮM",
                     file: "congtacocam.html"
                 },
                 {
-                    name: "HỆ THÔNG ĐIỆN",
-                    file: "HETHONGDIEN.html"
+                    name: "HỆ THỐNG ĐIỆN",
+                    file: "hethongdien.html"
                 },
                 {
                     name: "HỆ THỐNG NƯỚC",
@@ -144,7 +144,7 @@
                 },
                 {
                     name: "NỘI THẤT",
-                    file: "INTERIOR.html"
+                    file: "interior.html"
                 },
                 {
                     name: "BỂ TỰ HOẠI",

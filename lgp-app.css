@@ -1,0 +1,388 @@
+/* ==================================================
+   LÂM GIA PHÁT - LGP HOME PREVIEW
+   GIAO DIỆN HIỆN ĐẠI DÙNG CHUNG CHO TẤT CẢ CÁC TRANG
+   - Font chữ hiện đại, hỗ trợ tiếng Việt
+   - Header dính trên cùng, hiệu ứng kính mờ
+   - Thanh điều hướng dưới đáy cho iPad / điện thoại
+   - Nút bấm đủ lớn cho ngón tay (tối thiểu 44px)
+================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap");
+
+:root {
+    --lgp-bg: #070d16;
+    --lgp-bg-2: #0c1522;
+    --lgp-surface: rgba(255,255,255,.045);
+    --lgp-surface-2: rgba(255,255,255,.08);
+    --lgp-line: rgba(255,255,255,.10);
+    --lgp-line-gold: rgba(214,170,96,.38);
+    --lgp-gold: #d6aa60;
+    --lgp-gold-2: #f0d098;
+    --lgp-gold-grad: linear-gradient(135deg, #f3d9a4 0%, #d6aa60 45%, #a87b35 100%);
+    --lgp-text: #f5f7fa;
+    --lgp-muted: #a9b4c2;
+    --lgp-radius: 20px;
+    --lgp-radius-sm: 12px;
+    --lgp-shadow: 0 24px 60px rgba(0,0,0,.45);
+    --lgp-font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --lgp-display: "Playfair Display", "Times New Roman", serif;
+    --lgp-nav-h: 0px;
+    --lgp-ease: cubic-bezier(.22,1,.36,1);
+}
+
+/* ---------- NỀN TẢNG ---------- */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+html body,
+html body button,
+html body input,
+html body select,
+html body textarea,
+html body a,
+html body h1, html body h2, html body h3,
+html body h4, html body h5, html body h6,
+html body p, html body span, html body div,
+html body small, html body strong, html body li,
+html body label, html body td, html body th {
+    font-family: var(--lgp-font) !important;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    padding-bottom: var(--lgp-nav-h);
+}
+
+img, video {
+    max-width: 100%;
+}
+
+::selection {
+    background: rgba(214,170,96,.35);
+    color: #fff;
+}
+
+:focus-visible {
+    outline: 2px solid var(--lgp-gold-2) !important;
+    outline-offset: 3px !important;
+}
+
+/* Hiệu ứng mở trang mượt
+   (chỉ đổi độ mờ - KHÔNG dùng transform trên body
+   vì sẽ làm header / thanh điều hướng mất tác dụng "dính") */
+@media (prefers-reduced-motion: no-preference) {
+    body { animation: lgpFadeIn .4s ease-out; }
+}
+@keyframes lgpFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ---------- HEADER CÁC TRANG CON: DÍNH TRÊN CÙNG ---------- */
+
+body:not(.lgp-home) > header,
+body:not(.lgp-home) > .header,
+body:not(.lgp-home) > .page > header,
+body:not(.lgp-home) > .page > .header {
+    position: sticky !important;
+    top: 0;
+    z-index: 900 !important;
+    background: rgba(7,13,22,.78) !important;
+    backdrop-filter: saturate(160%) blur(18px);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    border-bottom: 1px solid var(--lgp-line) !important;
+    box-shadow: none !important;
+}
+
+body:not(.lgp-home) .brand { cursor: pointer; }
+
+/* Tiêu đề trang con gọn gàng, hiện đại hơn */
+body:not(.lgp-home) .intro h1,
+body:not(.lgp-home) main h1 {
+    letter-spacing: -.01em !important;
+    font-weight: 800 !important;
+}
+
+/* Khung ảnh & bảng thông tin bo góc mềm */
+body:not(.lgp-home) .image-panel,
+body:not(.lgp-home) .info-panel,
+body:not(.lgp-home) .switch-area,
+body:not(.lgp-home) .viewer,
+body:not(.lgp-home) .panel {
+    border-radius: var(--lgp-radius) !important;
+}
+
+/* Gói đang chọn: nổi bật bằng viền vàng sáng */
+body:not(.lgp-home) .package-button,
+body:not(.lgp-home) .package-option {
+    border-radius: 14px !important;
+    transition: transform .2s var(--lgp-ease), border-color .2s, background .2s !important;
+}
+body:not(.lgp-home) .package-button:active,
+body:not(.lgp-home) .package-option:active {
+    transform: scale(.98);
+}
+
+/* Nút điều hướng cuối trang */
+body:not(.lgp-home) .nav-button,
+body:not(.lgp-home) .back-home {
+    border-radius: 999px !important;
+}
+
+/* ---------- MÀN HÌNH CẢM ỨNG: NÚT ĐỦ LỚN ---------- */
+
+@media (pointer: coarse) {
+    body button,
+    body .nav-button,
+    body .package-button,
+    body .package-option,
+    body .category-btn,
+    body select {
+        min-height: 44px;
+    }
+}
+
+/* ---------- THANH ĐIỀU HƯỚNG DƯỚI ĐÁY (IPAD / ĐIỆN THOẠI) ---------- */
+
+.lgp-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2000;
+    display: none;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: rgba(7,13,22,.86);
+    backdrop-filter: saturate(170%) blur(20px);
+    -webkit-backdrop-filter: saturate(170%) blur(20px);
+    border-top: 1px solid var(--lgp-line);
+}
+
+.lgp-tabbar-inner {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0,1fr));
+    max-width: 640px;
+    margin: 0 auto;
+    gap: 4px;
+}
+
+.lgp-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 52px;
+    padding: 4px 2px;
+    border-radius: 14px;
+    color: var(--lgp-muted) !important;
+    text-decoration: none !important;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+    transition: color .2s, background .2s;
+}
+
+.lgp-tab svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.lgp-tab.is-active {
+    color: var(--lgp-gold-2) !important;
+    background: rgba(214,170,96,.12);
+}
+
+.lgp-tab.is-cta {
+    color: #111 !important;
+    background: var(--lgp-gold-grad);
+}
+
+@media (max-width: 1024px) {
+    .lgp-tabbar { display: block; }
+    :root { --lgp-nav-h: calc(70px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- NÚT ZALO NỔI (MÁY TÍNH) ---------- */
+
+.lgp-fab {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 1900;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px 12px 12px;
+    border-radius: 999px;
+    background: var(--lgp-gold-grad);
+    color: #121212 !important;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+    box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 0 0 rgba(214,170,96,.6);
+    animation: lgpPulse 2.8s infinite;
+    transition: transform .2s var(--lgp-ease);
+}
+
+.lgp-fab:hover { transform: translateY(-3px); }
+
+.lgp-fab-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #0b1420;
+    color: var(--lgp-gold-2);
+}
+
+.lgp-fab-icon svg { width: 18px; height: 18px; }
+
+@keyframes lgpPulse {
+    0%   { box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 0 0 rgba(214,170,96,.55); }
+    70%  { box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 0 14px rgba(214,170,96,0); }
+    100% { box-shadow: 0 14px 34px rgba(0,0,0,.45), 0 0 0 0 rgba(214,170,96,0); }
+}
+
+@media (max-width: 1024px) {
+    .lgp-fab { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lgp-fab { animation: none; }
+    html { scroll-behavior: auto; }
+}
+
+/* ---------- NÚT LÊN ĐẦU TRANG ---------- */
+
+.lgp-totop {
+    position: fixed;
+    right: 22px;
+    bottom: calc(var(--lgp-nav-h) + 86px);
+    z-index: 1900;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--lgp-line-gold);
+    background: rgba(7,13,22,.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--lgp-gold-2);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity .25s, transform .25s var(--lgp-ease), visibility .25s;
+}
+
+.lgp-totop.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.lgp-totop svg { width: 20px; height: 20px; }
+
+@media (max-width: 1024px) {
+    .lgp-totop {
+        right: 14px;
+        bottom: calc(var(--lgp-nav-h) + 14px);
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* ---------- FOOTER MẠNG XÃ HỘI (social-footer.js) ---------- */
+
+#lgp-social-global {
+    margin-top: 40px !important;
+    padding: 36px 16px 28px !important;
+    border-top: 1px solid var(--lgp-line) !important;
+}
+
+#lgp-social-global .lgp-social-title {
+    font-size: 15px !important;
+    letter-spacing: .18em !important;
+    font-weight: 700 !important;
+}
+
+#lgp-social-global .lgp-social-links {
+    gap: 12px !important;
+}
+
+#lgp-social-global .lgp-social-link {
+    flex-direction: row !important;
+    gap: 10px !important;
+    min-height: 48px;
+    padding: 10px 18px 10px 10px !important;
+    border: 1px solid var(--lgp-line) !important;
+    border-radius: 999px !important;
+    background: var(--lgp-surface) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: .04em;
+}
+
+#lgp-social-global .lgp-social-link:hover {
+    border-color: var(--lgp-line-gold) !important;
+    background: rgba(214,170,96,.1) !important;
+}
+
+#lgp-social-global .lgp-social-icon {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 50%;
+    background: rgba(214,170,96,.14);
+    font-size: 16px !important;
+}
+
+#lgp-social-global .lgp-social-phone {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+@media (max-width: 650px) {
+    #lgp-social-global .lgp-social-links {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+        gap: 10px !important;
+    }
+    #lgp-social-global .lgp-social-link {
+        justify-content: flex-start;
+        font-size: 12px !important;
+    }
+}
+
+/* ---------- MENU HẠNG MỤC (lgp-category-menu.js) TRÊN ĐIỆN THOẠI ---------- */
+
+@media (max-width: 650px) {
+    #lgp-category-menu-dropdown {
+        position: fixed !important;
+        top: auto !important;
+        left: 12px !important;
+        right: 12px !important;
+        bottom: calc(var(--lgp-nav-h) + 12px) !important;
+        width: auto !important;
+        max-height: 60vh !important;
+        border-radius: 20px !important;
+    }
+    #lgp-category-menu-dropdown .lgp-menu-link {
+        min-height: 48px;
+    }
+}

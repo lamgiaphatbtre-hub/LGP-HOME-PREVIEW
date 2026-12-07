@@ -31,7 +31,7 @@ body {
             rgba(7,13,21,.92),
             rgba(7,13,21,.94)
         ),
-        url("images/background-home.png")
+        url("images/background-home.jpg")
         center / cover fixed no-repeat !important;
 }
 
