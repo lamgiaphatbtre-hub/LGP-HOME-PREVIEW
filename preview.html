@@ -169,9 +169,24 @@ button { font: inherit; cursor: pointer; }
 .pkg span { font-size: 12px; font-weight: 600; opacity: .85; }
 .pkg.active, .pkg.active:hover { background: transparent; color: #121212; }
 
+/* Máy tính: 3 gói xếp dọc trong khung bên trái, viên vàng trượt lên xuống */
+@media (min-width: 861px) {
+    .pkg-bar { grid-template-columns: 1fr; }
+    .pkg-glider {
+        right: 6px;
+        width: auto;
+        height: calc((100% - 24px) / 3);
+        bottom: auto;
+        transform: translateY(calc(var(--i, 1) * (100% + 6px)));
+    }
+    .pkg { flex-direction: row; justify-content: space-between; min-height: 48px; padding: 0 16px; }
+    .pkg strong { font-size: 14px; }
+    .pkg span { font-size: 13px; }
+}
+
 .pkg-desc {
     min-height: 22px;
-    margin: 0 2px 24px;
+    margin: 0 2px;
     color: var(--lgp-muted);
     font-size: 14px;
     line-height: 1.5;
@@ -179,35 +194,55 @@ button { font: inherit; cursor: pointer; }
 .pkg-desc b { color: var(--lgp-gold-2); font-weight: 700; }
 .pkg-desc.swap { animation: fadeUp .4s var(--lgp-ease) both; }
 
+/* ---------- BỐ CỤC: BÊN TRÁI CHỌN, BÊN PHẢI XEM ---------- */
+
+.layout {
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+.panel {
+    position: sticky;
+    top: calc(var(--hdr) + 16px);
+    display: grid;
+    gap: 20px;
+    padding: 18px;
+    border-radius: 22px;
+    border: 1px solid var(--lgp-line);
+    background: rgba(255,255,255,.03);
+}
+.result { min-width: 0; }
+.step-hint { color: var(--lgp-muted); font-weight: 500; font-size: 13px; }
+
 /* ---------- NHÓM HẠNG MỤC (Ô CHỌN) ---------- */
 
 .tabs {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0,1fr));
-    gap: 8px;
-    margin-bottom: 22px;
+    grid-template-columns: 1fr;
+    gap: 6px;
 }
 .tab {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 78px;
-    padding: 10px 6px;
-    border-radius: 16px;
+    gap: 12px;
+    min-height: 46px;
+    padding: 8px 14px;
+    border-radius: 14px;
     border: 1px solid var(--lgp-line);
     background: rgba(255,255,255,.035);
     color: #d6dce4;
-    font-size: 13px;
+    font-size: 14.5px;
     font-weight: 700;
-    text-align: center;
+    text-align: left;
     -webkit-tap-highlight-color: transparent;
     transition: border-color .25s, background .25s, color .25s, box-shadow .25s, transform .15s;
 }
-.tab-ico { font-size: 22px; line-height: 1; }
+.tab-ico { font-size: 20px; line-height: 1; }
+.tab-count { margin-left: auto; color: var(--lgp-muted); font-size: 12px; font-weight: 600; }
+.tab.active .tab-count { color: var(--lgp-gold-2); }
 .tab:hover { border-color: rgba(214,170,96,.45); }
-.tab:active { transform: scale(.95); }
+.tab:active { transform: scale(.97); }
 .tab.active {
     border-color: var(--lgp-gold);
     background: linear-gradient(180deg, rgba(214,170,96,.22), rgba(214,170,96,.08));
@@ -221,21 +256,15 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- NỘI DUNG NHÓM ---------- */
 
-.stage {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 18px;
-    align-items: start;
-}
-
 .cover {
     position: relative;
     overflow: hidden;
+    margin-bottom: 14px;
     border-radius: 22px;
     border: 1px solid var(--lgp-line);
     background: #0c1522;
     isolation: isolate;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 7 / 2;
     view-transition-name: lgp-cover;
     touch-action: pan-y;
 }
@@ -288,17 +317,7 @@ html[data-dir="prev"]::view-transition-new(lgp-cover) { animation-name: vtInPrev
 .cover h2 { margin: 0 0 8px; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; line-height: 1.2; }
 .cover p { margin: 0; color: #d0d7e0; font-size: 14.5px; line-height: 1.6; max-width: 560px; }
 
-.items-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 4px 2px 12px;
-}
-.items-head strong { display: flex; align-items: center; gap: 9px; font-size: 14.5px; font-weight: 700; }
-.items-head span { color: var(--lgp-muted); font-size: 13px; }
-
-.items { display: grid; gap: 10px; }
+.items { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
 
 .item {
     display: flex;
@@ -378,7 +397,21 @@ html[data-dir="prev"]::view-transition-new(lgp-cover) { animation-name: vtInPrev
 
 /* ---------- IPAD ---------- */
 
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
+    .layout { grid-template-columns: 290px minmax(0, 1fr); gap: 18px; }
+    .panel { padding: 14px; }
+    .cover { aspect-ratio: 3 / 1; }
+    .cover p { display: none; }
+}
+
+/* Màn hình thấp: khung chọn không dính để không che mất */
+@media (max-height: 740px) { .panel { position: static; } }
+
+/* iPad dọc và nhỏ hơn: xếp 1 cột, thanh gói dính trên cùng */
+@media (max-width: 860px) {
+    /* Bỏ khung bao để thanh gói dính được suốt cả trang */
+    .layout, .panel, .panel-block { display: contents; }
+    .pkg-desc { margin-bottom: 20px; }
     .pkg-bar {
         position: sticky;
         top: calc(var(--hdr) + 6px);
@@ -387,8 +420,11 @@ html[data-dir="prev"]::view-transition-new(lgp-cover) { animation-name: vtInPrev
         backdrop-filter: saturate(160%) blur(16px);
         -webkit-backdrop-filter: saturate(160%) blur(16px);
     }
-    .stage { grid-template-columns: 1fr; }
-    .cover { aspect-ratio: 16 / 9; }
+    .result { display: block; }
+    .tabs { grid-template-columns: repeat(6, minmax(0,1fr)); gap: 8px; margin-bottom: 20px; }
+    .tab { flex-direction: column; justify-content: center; gap: 6px; min-height: 74px; padding: 8px 4px; font-size: 13px; text-align: center; }
+    .tab-ico { font-size: 22px; }
+    .tab-count { display: none; }
 }
 
 /* ---------- ĐIỆN THOẠI ---------- */
@@ -400,27 +436,28 @@ html[data-dir="prev"]::view-transition-new(lgp-cover) { animation-name: vtInPrev
     .brand small { display: none; }
     .roof-pill { min-height: 36px; padding: 0 12px; font-size: 12.5px; }
 
-    .head { padding: 14px 0 12px; }
+    .head { padding: 10px 0 14px; }
+    .crumb { display: none; }
+    .head h1 { font-size: 27px; }
     .head p { font-size: 14px; }
 
     .pkg { min-height: 52px; padding: 6px 4px; }
     .pkg strong { font-size: 12px; letter-spacing: .03em; }
     .pkg span { font-size: 12.5px; }
 
-    .pkg-desc { margin-bottom: 20px; font-size: 13.5px; }
+    .pkg-desc { margin-bottom: 18px; font-size: 13.5px; }
     .step-label { font-size: 14px; }
 
-    /* Nhóm hạng mục: 6 ô hiện đủ (3 x 2), không phải vuốt ngang */
-    .tabs { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-bottom: 20px; }
-    .tab { min-height: 66px; padding: 8px 4px; gap: 5px; font-size: 12.5px; border-radius: 14px; }
-    .tab-ico { font-size: 20px; }
+    /* Nhóm hạng mục: 6 ô gọn (3 x 2), không phải vuốt ngang */
+    .tabs { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; margin-bottom: 18px; }
+    .tab { flex-direction: row; justify-content: center; min-height: 48px; padding: 6px 5px; gap: 5px; font-size: 12px; white-space: nowrap; letter-spacing: -.01em; border-radius: 13px; }
+    .tab-ico { font-size: 16px; }
 
-    .cover { aspect-ratio: 12 / 5; border-radius: 18px; }
-    .cover-body { padding: 14px 16px; }
-    .cover-num { margin-bottom: 6px; }
-    .cover h2 { font-size: 20px; }
-    .cover p { display: none; }
-    .cover h2 { margin: 0; }
+    /* Ảnh nhóm: dải mỏng, chỉ còn tên nhóm */
+    .cover { aspect-ratio: auto; height: 78px; margin-bottom: 12px; border-radius: 16px; }
+    .cover::after { background: linear-gradient(90deg, rgba(7,13,22,.92) 0%, rgba(7,13,22,.55) 60%, rgba(7,13,22,.2) 100%); }
+    .cover-body { top: 0; display: flex; align-items: center; padding: 0 16px; }
+    .cover h2 { margin: 0; font-size: 19px; }
 
     .item { min-height: 66px; }
     .item-ico { width: 44px; height: 44px; font-size: 20px; }
@@ -476,39 +513,40 @@ html[data-dir="prev"]::view-transition-new(lgp-cover) { animation-name: vtInPrev
         <p>Làm theo 3 bước bên dưới. Đổi gói là thấy ngay khác nhau ở đâu.</p>
     </section>
 
-    <!-- BƯỚC 1: CHỌN GÓI -->
-    <div class="step-label"><span class="step-num">1</span>Chọn gói</div>
-    <div class="pkg-bar" id="pkgBar" role="radiogroup" aria-label="Gói xây dựng">
-        <span class="pkg-glider" aria-hidden="true"></span>
-        <button type="button" class="pkg" role="radio" data-package="standard"><strong>KINH TẾ</strong><span data-price></span></button>
-        <button type="button" class="pkg" role="radio" data-package="plus"><strong>TRUNG CẤP</strong><span data-price></span></button>
-        <button type="button" class="pkg" role="radio" data-package="premium"><strong>CAO CẤP</strong><span data-price></span></button>
-    </div>
-    <p class="pkg-desc" id="pkgDesc" aria-live="polite"></p>
+    <div class="layout">
 
-    <!-- BƯỚC 2: CHỌN PHẦN NHÀ -->
-    <div class="step-label"><span class="step-num">2</span>Chọn phần nhà muốn xem</div>
-    <nav class="tabs" id="tabs" role="tablist" aria-label="Nhóm hạng mục"></nav>
-
-    <!-- NỘI DUNG NHÓM -->
-    <section class="stage" aria-live="polite">
-        <div class="cover">
-            <img id="coverImg" src="images/preview/ket-cau.jpg" alt="">
-            <div class="cover-body">
-                <span class="cover-num" id="coverNum">01 / 06</span>
-                <h2 id="coverTitle"></h2>
-                <p id="coverDesc"></p>
+        <!-- BÊN TRÁI: CHỌN GÓI + CHỌN PHẦN NHÀ -->
+        <aside class="panel">
+            <div class="panel-block">
+                <div class="step-label"><span class="step-num">1</span>Chọn gói</div>
+                <div class="pkg-bar" id="pkgBar" role="radiogroup" aria-label="Gói xây dựng">
+                    <span class="pkg-glider" aria-hidden="true"></span>
+                    <button type="button" class="pkg" role="radio" data-package="standard"><strong>KINH TẾ</strong><span data-price></span></button>
+                    <button type="button" class="pkg" role="radio" data-package="plus"><strong>TRUNG CẤP</strong><span data-price></span></button>
+                    <button type="button" class="pkg" role="radio" data-package="premium"><strong>CAO CẤP</strong><span data-price></span></button>
+                </div>
+                <p class="pkg-desc" id="pkgDesc" aria-live="polite"></p>
             </div>
-        </div>
+            <div class="panel-block">
+                <div class="step-label"><span class="step-num">2</span>Chọn phần nhà</div>
+                <nav class="tabs" id="tabs" role="tablist" aria-label="Nhóm hạng mục"></nav>
+            </div>
+        </aside>
 
-        <div>
-            <div class="items-head">
-                <strong><span class="step-num">3</span>Bấm để xem chi tiết</strong>
-                <span id="itemCount"></span>
+        <!-- BÊN PHẢI: CHI TIẾT -->
+        <section class="result" aria-live="polite">
+            <div class="step-label"><span class="step-num">3</span>Bấm vào mục để xem chi tiết <span class="step-hint" id="itemCount"></span></div>
+            <div class="cover">
+                <img id="coverImg" src="images/preview/ket-cau.jpg" alt="">
+                <div class="cover-body">
+                    <h2 id="coverTitle"></h2>
+                    <p id="coverDesc"></p>
+                </div>
             </div>
             <div class="items" id="items"></div>
-        </div>
-    </section>
+        </section>
+
+    </div>
 
     <section class="cta">
         <p><strong>Muốn biết giá nhà bạn?</strong>Nhập kích thước, giá hiện ra ngay.</p>
@@ -675,7 +713,7 @@ function renderTabs() {
     tabs.innerHTML = CAT_KEYS.map(key => {
         const c = categories[key];
         return `<button type="button" class="tab" role="tab" data-category="${key}">
-                    <span class="tab-ico" aria-hidden="true">${c.icon}</span>${c.name}
+                    <span class="tab-ico" aria-hidden="true">${c.icon}</span>${c.name}<span class="tab-count">${c.items.length} mục</span>
                 </button>`;
     }).join("");
     tabs.querySelectorAll(".tab").forEach(btn => {
@@ -700,10 +738,9 @@ function openCategory(key, userAction) {
         const img = document.getElementById("coverImg");
         img.src = c.image;
         img.alt = c.title;
-        document.getElementById("coverNum").textContent = String(to + 1).padStart(2, "0") + " / 06";
         document.getElementById("coverTitle").textContent = c.title;
         document.getElementById("coverDesc").textContent = c.description;
-        document.getElementById("itemCount").textContent = c.items.length + " hạng mục";
+        document.getElementById("itemCount").textContent = "· " + c.items.length + " mục";
         renderItems();
         if (img.decode) { try { await img.decode(); } catch (e) {} }
     };
