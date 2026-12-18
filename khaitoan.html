@@ -132,6 +132,8 @@ button { font: inherit; cursor: pointer; }
     transition: border-color .2s, box-shadow .2s;
 }
 .input::placeholder { color: #6f7b89; }
+.input.same::placeholder { color: #c9d2dc; }
+.same-note { margin: 14px 2px 0; padding: 10px 12px; border-radius: 12px; background: rgba(214,170,96,.1); border: 1px solid rgba(214,170,96,.25); color: #e9d3a8; font-size: 13.5px; line-height: 1.55; }
 .input:focus { border-color: var(--lgp-gold); box-shadow: 0 0 0 3px rgba(214,170,96,.2); }
 
 /* Nút chọn dạng viên thuốc */
@@ -439,7 +441,7 @@ button { font: inherit; cursor: pointer; }
         </a>
         <a class="top-link" id="exploreTop" href="preview.html">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-            Xem hạng mục
+            Xem vật tư
         </a>
     </div>
 </header>
@@ -496,10 +498,7 @@ button { font: inherit; cursor: pointer; }
                 </div>
                 <div class="floors" id="floors"></div>
 
-                <button type="button" class="link-btn" id="copyGround">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    Dùng kích thước tầng trệt cho các lầu
-                </button>
+                <p class="same-note" id="copyGround">Lầu nào để trống sẽ tính bằng kích thước tầng trệt. Lầu nhỏ hơn thì nhập lại.</p>
 
                 <div class="area-total">
                     <span>Tổng diện tích</span>
@@ -639,6 +638,13 @@ function toNumber(text) {
     const n = parseFloat(String(text).replace(/\s/g, "").replace(",", "."));
     return Number.isFinite(n) && n > 0 ? n : 0;
 }
+/* Lầu để trống thì lấy theo tầng trệt */
+function dimsOf(i) {
+    const d = state.dims[i], g = state.dims[0];
+    let w = toNumber(d.w), l = toNumber(d.l);
+    if (i > 0) { if (!w) w = toNumber(g.w); if (!l) l = toNumber(g.l); }
+    return { w, l };
+}
 function money(n) { return Math.round(n).toLocaleString("vi-VN") + " đ"; }
 function area(n) { return n.toLocaleString("vi-VN", { maximumFractionDigits: 2 }); }
 function shortMoney(n) {
@@ -705,10 +711,20 @@ let estimate = { area: 0, standard: 0, plus: 0, premium: 0 };
 function calculate() {
     let total = 0;
     document.querySelectorAll("#floors .floor").forEach(row => {
-        const d = state.dims[Number(row.dataset.i)];
-        const a = toNumber(d.w) * toNumber(d.l);
+        const i = Number(row.dataset.i);
+        const d = dimsOf(i);
+        const a = d.w * d.l;
         total += a;
         row.querySelector("[data-area]").textContent = area(a) + " m²";
+        if (i > 0) {
+            const g = state.dims[0];
+            row.querySelectorAll("input[data-key]").forEach(inp => {
+                const k = inp.dataset.key;
+                const same = !state.dims[i][k] && toNumber(g[k]) > 0;
+                inp.placeholder = same ? g[k] : (k === "w" ? "VD: 5" : "VD: 20");
+                inp.classList.toggle("same", same);
+            });
+        }
     });
 
     const prices = priceData[state.roof];
@@ -786,23 +802,6 @@ document.getElementById("customerName").addEventListener("input", e => {
 });
 
 /* ==========================================
-   07. DÙNG KÍCH THƯỚC TRỆT CHO CÁC LẦU
-========================================== */
-
-document.getElementById("copyGround").addEventListener("click", () => {
-    const g = state.dims[0];
-    if (!toNumber(g.w) || !toNumber(g.l)) {
-        toast("Vui lòng nhập kích thước tầng trệt trước");
-        const first = document.querySelector("#floors input");
-        if (first) first.focus();
-        return;
-    }
-    for (let i = 1; i < state.floors; i++) state.dims[i] = { w: g.w, l: g.l };
-    renderFloors();
-    toast("Đã áp dụng kích thước trệt cho các lầu");
-});
-
-/* ==========================================
    08. SAO CHÉP / GỬI ZALO / NHẬP LẠI
 ========================================== */
 
@@ -818,7 +817,7 @@ function buildText() {
         "DIỆN TÍCH:"
     ];
     for (let i = 0; i < state.floors; i++) {
-        const w = toNumber(state.dims[i].w), l = toNumber(state.dims[i].l);
+        const { w, l } = dimsOf(i);
         lines.push("- " + floorNames[i] + ": " + area(w) + " × " + area(l) + " = " + area(w * l) + " m²");
     }
     lines.push("Tổng diện tích: " + area(estimate.area) + " m²", "");

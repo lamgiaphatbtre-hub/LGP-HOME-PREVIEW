@@ -67,7 +67,7 @@
         const tabs = [
             { key: "home", label: "Trang chủ", href: "index.html", icon: ICONS.home,
               active: file === "index.html" },
-            { key: "grid", label: "Hạng mục", href: "preview.html?" + q, icon: ICONS.grid,
+            { key: "grid", label: "Vật tư", href: "preview.html?" + q, icon: ICONS.grid,
               active: CATEGORY_PAGES.includes(file) },
             { key: "calc", label: "Tính giá", href: "khaitoan.html?" + q, icon: ICONS.calc,
               active: file === "khaitoan.html" },
