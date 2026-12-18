@@ -642,3 +642,29 @@ body.lgp-cat .info-panel h2#packageName::after { content: " gồm:"; font-weight
 body.lgp-cat .upgrade-box { margin-top: 16px !important; padding: 12px 14px !important; }
 body.lgp-cat .upgrade-box strong { font-size: 12px !important; }
 body.lgp-cat .upgrade-box p { font-size: 13.5px !important; line-height: 1.55 !important; }
+
+/* Câu tóm tắt dễ hiểu cho từng gói */
+body.lgp-cat .cat-plain {
+    margin: 0 0 18px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(214, 170, 96, .1);
+    border: 1px solid rgba(214, 170, 96, .32);
+    border-left: 4px solid var(--lgp-gold, #d6aa60);
+}
+body.lgp-cat .cat-plain b {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--lgp-gold, #d6aa60);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+body.lgp-cat .cat-plain p {
+    margin: 0;
+    color: var(--lgp-text, #fff);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}
