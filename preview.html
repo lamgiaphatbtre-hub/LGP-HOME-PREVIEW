@@ -96,17 +96,57 @@ button { font: inherit; cursor: pointer; }
 .head h1 em { font-style: normal; color: var(--lgp-gold); }
 .head p { margin: 0; max-width: 620px; color: var(--lgp-muted); font-size: 15px; line-height: 1.65; }
 
-/* ---------- THANH CHỌN GÓI ---------- */
+/* ---------- NHÃN BƯỚC 1 - 2 - 3 ---------- */
+
+.step-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 2px 10px;
+    color: #e7ecf2;
+    font-size: 14.5px;
+    font-weight: 700;
+}
+.step-num {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--lgp-line-gold);
+    background: rgba(214,170,96,.16);
+    color: var(--lgp-gold-2);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* ---------- THANH CHỌN GÓI (VIÊN VÀNG TRƯỢT) ---------- */
 
 .pkg-bar {
+    position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: repeat(3, minmax(0,1fr));
     gap: 6px;
     padding: 6px;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
     border-radius: 18px;
     border: 1px solid var(--lgp-line);
     background: rgba(255,255,255,.05);
+}
+.pkg-glider {
+    position: absolute;
+    z-index: -1;
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    width: calc((100% - 24px) / 3);
+    border-radius: 13px;
+    background: var(--lgp-gold-grad);
+    box-shadow: 0 8px 24px rgba(214,170,96,.32), inset 0 1px 0 rgba(255,255,255,.35);
+    transform: translateX(calc(var(--i, 1) * (100% + 6px)));
+    transition: transform .55s cubic-bezier(.34, 1.36, .64, 1);
 }
 .pkg {
     display: flex;
@@ -120,24 +160,32 @@ button { font: inherit; cursor: pointer; }
     border-radius: 13px;
     background: transparent;
     color: #cfd6df;
-    transition: background .2s, color .2s;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .2s, color .3s, transform .15s;
 }
 .pkg:hover { background: rgba(255,255,255,.06); }
+.pkg:active { transform: scale(.96); }
 .pkg strong { font-size: 13px; font-weight: 800; letter-spacing: .06em; }
 .pkg span { font-size: 12px; font-weight: 600; opacity: .85; }
-.pkg.active {
-    background: var(--lgp-gold-grad);
-    color: #121212;
-    box-shadow: 0 8px 22px rgba(214,170,96,.28);
-}
+.pkg.active, .pkg.active:hover { background: transparent; color: #121212; }
 
-/* ---------- NHÓM HẠNG MỤC (TAB) ---------- */
+.pkg-desc {
+    min-height: 22px;
+    margin: 0 2px 24px;
+    color: var(--lgp-muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+.pkg-desc b { color: var(--lgp-gold-2); font-weight: 700; }
+.pkg-desc.swap { animation: fadeUp .4s var(--lgp-ease) both; }
+
+/* ---------- NHÓM HẠNG MỤC (Ô CHỌN) ---------- */
 
 .tabs {
     display: grid;
     grid-template-columns: repeat(6, minmax(0,1fr));
     gap: 8px;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
 }
 .tab {
     display: flex;
@@ -154,15 +202,22 @@ button { font: inherit; cursor: pointer; }
     font-size: 13px;
     font-weight: 700;
     text-align: center;
-    transition: border-color .2s, background .2s, color .2s;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color .25s, background .25s, color .25s, box-shadow .25s, transform .15s;
 }
 .tab-ico { font-size: 22px; line-height: 1; }
 .tab:hover { border-color: rgba(214,170,96,.45); }
+.tab:active { transform: scale(.95); }
 .tab.active {
     border-color: var(--lgp-gold);
-    background: rgba(214,170,96,.14);
+    background: linear-gradient(180deg, rgba(214,170,96,.22), rgba(214,170,96,.08));
     color: var(--lgp-gold-2);
+    box-shadow: 0 10px 26px rgba(214,170,96,.18), inset 0 1px 0 rgba(255,255,255,.08);
 }
+.tab.active .tab-ico { animation: pop .5s cubic-bezier(.34, 1.56, .64, 1); }
+
+@keyframes pop { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } }
 
 /* ---------- NỘI DUNG NHÓM ---------- */
 
@@ -181,7 +236,20 @@ button { font: inherit; cursor: pointer; }
     background: #0c1522;
     isolation: isolate;
     aspect-ratio: 4 / 3;
+    view-transition-name: lgp-cover;
+    touch-action: pan-y;
 }
+
+/* Hiệu ứng chuyển nhóm (View Transitions): ảnh trượt theo hướng bấm */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(lgp-cover) { animation: vtOutNext .3s ease both; }
+::view-transition-new(lgp-cover) { animation: vtInNext .5s var(--lgp-ease) both; }
+html[data-dir="prev"]::view-transition-old(lgp-cover) { animation-name: vtOutPrev; }
+html[data-dir="prev"]::view-transition-new(lgp-cover) { animation-name: vtInPrev; }
+@keyframes vtOutNext { to { opacity: 0; transform: translateX(-28px) scale(.98); } }
+@keyframes vtInNext  { from { opacity: 0; transform: translateX(28px) scale(1.02); } }
+@keyframes vtOutPrev { to { opacity: 0; transform: translateX(28px) scale(.98); } }
+@keyframes vtInPrev  { from { opacity: 0; transform: translateX(-28px) scale(1.02); } }
 .cover img {
     position: absolute;
     inset: 0;
@@ -227,7 +295,7 @@ button { font: inherit; cursor: pointer; }
     gap: 10px;
     margin: 4px 2px 12px;
 }
-.items-head strong { font-size: 15px; font-weight: 700; }
+.items-head strong { display: flex; align-items: center; gap: 9px; font-size: 14.5px; font-weight: 700; }
 .items-head span { color: var(--lgp-muted); font-size: 13px; }
 
 .items { display: grid; gap: 10px; }
@@ -242,7 +310,10 @@ button { font: inherit; cursor: pointer; }
     border: 1px solid var(--lgp-line);
     background: rgba(255,255,255,.04);
     transition: border-color .2s, background .2s, transform .2s var(--lgp-ease);
+    animation: itemIn .5s var(--lgp-ease) backwards;
+    animation-delay: calc(var(--n, 0) * 55ms);
 }
+@keyframes itemIn { from { opacity: 0; transform: translateY(12px); } }
 .item:hover { border-color: var(--lgp-line-gold); background: rgba(214,170,96,.08); transform: translateX(3px); }
 .item:active { transform: scale(.99); }
 .item-ico {
@@ -257,7 +328,7 @@ button { font: inherit; cursor: pointer; }
 }
 .item-txt { flex: 1; min-width: 0; }
 .item-txt b { display: block; font-size: 15.5px; font-weight: 700; }
-.item-txt small { display: block; margin-top: 2px; color: var(--lgp-muted); font-size: 12.5px; }
+.item-txt small { display: block; margin-top: 3px; color: #c3ccd6; font-size: 13.5px; line-height: 1.45; }
 .item-arrow {
     display: grid;
     place-items: center;
@@ -316,7 +387,6 @@ button { font: inherit; cursor: pointer; }
         backdrop-filter: saturate(160%) blur(16px);
         -webkit-backdrop-filter: saturate(160%) blur(16px);
     }
-    .tabs { grid-template-columns: repeat(3, minmax(0,1fr)); }
     .stage { grid-template-columns: 1fr; }
     .cover { aspect-ratio: 16 / 9; }
 }
@@ -337,41 +407,33 @@ button { font: inherit; cursor: pointer; }
     .pkg strong { font-size: 12px; letter-spacing: .03em; }
     .pkg span { font-size: 12.5px; }
 
-    /* Nhóm hạng mục: thanh cuộn ngang */
-    .tabs {
-        display: flex;
-        gap: 8px;
-        margin: 0 -14px 14px;
-        padding: 0 14px 4px;
-        overflow-x: auto;
-        scroll-snap-type: x proximity;
-        scrollbar-width: none;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab {
-        flex: 0 0 auto;
-        flex-direction: row;
-        min-height: 46px;
-        padding: 0 16px;
-        border-radius: 999px;
-        scroll-snap-align: start;
-        white-space: nowrap;
-    }
-    .tab-ico { font-size: 18px; }
+    .pkg-desc { margin-bottom: 20px; font-size: 13.5px; }
+    .step-label { font-size: 14px; }
 
-    .cover {
-        margin: 0 -14px;
-        border-radius: 0;
-        border-left: 0;
-        border-right: 0;
-        aspect-ratio: 4 / 3;
-    }
+    /* Nhóm hạng mục: 6 ô hiện đủ (3 x 2), không phải vuốt ngang */
+    .tabs { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-bottom: 20px; }
+    .tab { min-height: 66px; padding: 8px 4px; gap: 5px; font-size: 12.5px; border-radius: 14px; }
+    .tab-ico { font-size: 20px; }
+
+    .cover { aspect-ratio: 12 / 5; border-radius: 18px; }
+    .cover-body { padding: 14px 16px; }
+    .cover-num { margin-bottom: 6px; }
+    .cover h2 { font-size: 20px; }
+    .cover p { display: none; }
+    .cover h2 { margin: 0; }
 
     .item { min-height: 66px; }
     .item-ico { width: 44px; height: 44px; font-size: 20px; }
 
     .cta-actions, .cta-actions .btn { width: 100%; }
     .cta-actions { display: grid; }
+}
+
+/* Người dùng tắt hiệu ứng chuyển động trong máy: bỏ hiệu ứng */
+@media (prefers-reduced-motion: reduce) {
+    .pkg-glider, .pkg, .tab, .item { transition: none; }
+    .item, .tab.active .tab-ico, .pkg-desc.swap { animation: none; }
+    ::view-transition-old(lgp-cover), ::view-transition-new(lgp-cover) { animation: none; }
 }
 </style>
 <!-- LGP SEO -->
@@ -411,17 +473,21 @@ button { font: inherit; cursor: pointer; }
             Trang chủ
         </a>
         <h1>Xem <em>vật tư từng hạng mục</em></h1>
-        <p>Chọn gói, rồi bấm vào hạng mục muốn xem.</p>
+        <p>Làm theo 3 bước bên dưới. Đổi gói là thấy ngay khác nhau ở đâu.</p>
     </section>
 
-    <!-- CHỌN GÓI -->
-    <div class="pkg-bar" role="radiogroup" aria-label="Gói xây dựng">
+    <!-- BƯỚC 1: CHỌN GÓI -->
+    <div class="step-label"><span class="step-num">1</span>Chọn gói</div>
+    <div class="pkg-bar" id="pkgBar" role="radiogroup" aria-label="Gói xây dựng">
+        <span class="pkg-glider" aria-hidden="true"></span>
         <button type="button" class="pkg" role="radio" data-package="standard"><strong>KINH TẾ</strong><span data-price></span></button>
         <button type="button" class="pkg" role="radio" data-package="plus"><strong>TRUNG CẤP</strong><span data-price></span></button>
         <button type="button" class="pkg" role="radio" data-package="premium"><strong>CAO CẤP</strong><span data-price></span></button>
     </div>
+    <p class="pkg-desc" id="pkgDesc" aria-live="polite"></p>
 
-    <!-- 6 NHÓM HẠNG MỤC -->
+    <!-- BƯỚC 2: CHỌN PHẦN NHÀ -->
+    <div class="step-label"><span class="step-num">2</span>Chọn phần nhà muốn xem</div>
     <nav class="tabs" id="tabs" role="tablist" aria-label="Nhóm hạng mục"></nav>
 
     <!-- NỘI DUNG NHÓM -->
@@ -437,7 +503,7 @@ button { font: inherit; cursor: pointer; }
 
         <div>
             <div class="items-head">
-                <strong>Bấm vào để xem</strong>
+                <strong><span class="step-num">3</span>Bấm để xem chi tiết</strong>
                 <span id="itemCount"></span>
             </div>
             <div class="items" id="items"></div>
@@ -462,6 +528,7 @@ button { font: inherit; cursor: pointer; }
 
 <footer class="copyright">© 2026 Lâm Gia Phát · LGP HOME PREVIEW</footer>
 
+<script src="lgp-plain.js"></script>
 <script>
 
 /* ==========================================
@@ -589,6 +656,20 @@ function updateURL() {
    4. VẼ NHÓM HẠNG MỤC
 ========================================== */
 
+const PACKAGE_KEYS = ["standard", "plus", "premium"];
+const PACKAGE_NAMES = { standard: "Kinh tế", plus: "Trung cấp", premium: "Cao cấp" };
+const PACKAGE_DESC = {
+    standard: "Bền chắc, tiết kiệm.",
+    plus: "Bền, đẹp, vật tư tốt hơn.",
+    premium: "Vật tư, thiết bị tốt nhất."
+};
+
+/* Máy đang bật chế độ giảm chuyển động thì không chạy hiệu ứng */
+const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Tải trước ảnh 6 nhóm để chuyển nhóm không bị trống ảnh */
+CAT_KEYS.forEach(k => { const i = new Image(); i.src = categories[k].image; });
+
 function renderTabs() {
     const tabs = document.getElementById("tabs");
     tabs.innerHTML = CAT_KEYS.map(key => {
@@ -603,7 +684,9 @@ function renderTabs() {
 }
 
 function openCategory(key, userAction) {
-    if (!categories[key]) return;
+    if (!categories[key] || (userAction && key === currentCategory)) return;
+    const from = CAT_KEYS.indexOf(currentCategory);
+    const to = CAT_KEYS.indexOf(key);
     currentCategory = key;
     const c = categories[key];
 
@@ -611,34 +694,41 @@ function openCategory(key, userAction) {
         const on = btn.dataset.category === key;
         btn.classList.toggle("active", on);
         btn.setAttribute("aria-selected", String(on));
-        if (on && userAction) btn.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
     });
 
-    const img = document.getElementById("coverImg");
-    img.style.opacity = "0";
-    setTimeout(() => {
+    const paint = async () => {
+        const img = document.getElementById("coverImg");
         img.src = c.image;
         img.alt = c.title;
-        img.onload = () => { img.style.opacity = "1"; };
-        if (img.complete) img.style.opacity = "1";
-    }, 150);
+        document.getElementById("coverNum").textContent = String(to + 1).padStart(2, "0") + " / 06";
+        document.getElementById("coverTitle").textContent = c.title;
+        document.getElementById("coverDesc").textContent = c.description;
+        document.getElementById("itemCount").textContent = c.items.length + " hạng mục";
+        renderItems();
+        if (img.decode) { try { await img.decode(); } catch (e) {} }
+    };
 
-    document.getElementById("coverNum").textContent =
-        String(CAT_KEYS.indexOf(key) + 1).padStart(2, "0") + " / 06";
-    document.getElementById("coverTitle").textContent = c.title;
-    document.getElementById("coverDesc").textContent = c.description;
-    document.getElementById("itemCount").textContent = c.items.length + " hạng mục";
-
-    renderItems();
+    /* Hiệu ứng chuyển cảnh mới của trình duyệt (View Transitions); máy cũ thì đổi bình thường */
+    if (userAction && document.startViewTransition && !reduceMotion) {
+        document.documentElement.dataset.dir = to > from ? "next" : "prev";
+        document.startViewTransition(paint);
+    } else {
+        paint();
+    }
     updateURL();
+}
+
+function summary(page) {
+    const list = (window.LGP_PLAIN || {})[page];
+    return (list && list[PACKAGE_KEYS.indexOf(currentPackage)]) || "Xem chi tiết theo gói đang chọn";
 }
 
 function renderItems() {
     const c = categories[currentCategory];
-    document.getElementById("items").innerHTML = c.items.map(it => `
-        <a class="item" href="${it.page}?package=${currentPackage}">
+    document.getElementById("items").innerHTML = c.items.map((it, n) => `
+        <a class="item" href="${it.page}?package=${currentPackage}" style="--n:${n}">
             <span class="item-ico" aria-hidden="true">${it.icon}</span>
-            <span class="item-txt"><b>${it.name}</b><small>Xem chi tiết theo gói đang chọn</small></span>
+            <span class="item-txt"><b>${it.name}</b><small>${summary(it.page)}</small></span>
             <span class="item-arrow">${ARROW}</span>
         </a>`).join("");
 }
@@ -647,7 +737,7 @@ function renderItems() {
    5. CHỌN GÓI
 ========================================== */
 
-function updatePackages() {
+function updatePackages(renderList) {
     document.querySelectorAll(".pkg").forEach(btn => {
         const key = btn.dataset.package;
         const on = key === currentPackage;
@@ -655,14 +745,24 @@ function updatePackages() {
         btn.setAttribute("aria-checked", String(on));
         btn.querySelector("[data-price]").textContent = ROOF_PRICES[currentRoof][key] + " TRIỆU/M²";
     });
+    /* Viên vàng trượt tới gói đang chọn */
+    document.getElementById("pkgBar").style.setProperty("--i", PACKAGE_KEYS.indexOf(currentPackage));
+
+    const desc = document.getElementById("pkgDesc");
+    desc.innerHTML = "<b>Gói " + PACKAGE_NAMES[currentPackage] + ":</b> " + PACKAGE_DESC[currentPackage];
+    desc.classList.remove("swap");
+    void desc.offsetWidth;
+    desc.classList.add("swap");
+
     document.getElementById("roofText").textContent = ROOF_NAMES[currentRoof];
     document.getElementById("calcLink").href =
         "khaitoan.html?package=" + currentPackage + "&roof=" + currentRoof;
-    renderItems();
+    if (renderList !== false) renderItems();
 }
 
 document.querySelectorAll(".pkg").forEach(btn => {
     btn.addEventListener("click", () => {
+        if (btn.dataset.package === currentPackage) return;
         currentPackage = btn.dataset.package;
         store("lgpPackage", currentPackage);
         updatePackages();
@@ -671,12 +771,31 @@ document.querySelectorAll(".pkg").forEach(btn => {
 });
 
 /* ==========================================
-   6. KHỞI ĐỘNG
+   6. VUỐT ẢNH TRÁI / PHẢI ĐỂ ĐỔI NHÓM
+========================================== */
+
+(function () {
+    const cover = document.querySelector(".cover");
+    let x0 = null, y0 = 0;
+    cover.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    cover.addEventListener("touchend", e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        const dy = e.changedTouches[0].clientY - y0;
+        x0 = null;
+        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        const i = CAT_KEYS.indexOf(currentCategory) + (dx < 0 ? 1 : -1);
+        if (i >= 0 && i < CAT_KEYS.length) openCategory(CAT_KEYS[i], true);
+    }, { passive: true });
+})();
+
+/* ==========================================
+   7. KHỞI ĐỘNG
 ========================================== */
 
 renderTabs();
+updatePackages(false);
 openCategory(currentCategory, false);
-updatePackages();
 
 </script>
 
